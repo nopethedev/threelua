@@ -1,0 +1,138 @@
+# Builds ThreeLua for Windows and Linux and publishes a GitHub release.
+#
+# Push a tag such as v0.3.0 that matches the version in Cargo.toml, or press "Run workflow" on
+# the Actions page, which makes the tag itself. The release text comes from CHANGELOG.md.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the release (off only builds and tests)
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      tag: ${{ steps.v.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: v
+        env:
+          PUBLISH: ${{ github.event_name == 'push' || inputs.publish }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)"
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "$tag" ]; then
+            echo "::error::The tag is $GITHUB_REF_NAME but Cargo.toml says $tag"; exit 1
+          fi
+          if [ "$PUBLISH" = true ]; then
+            grep -q "^## ${tag#v}$" CHANGELOG.md || { echo "::error::CHANGELOG.md has no section for ${tag#v}"; exit 1; }
+            if gh release view "$tag" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+              echo "::error::$tag is released already. Raise the version in Cargo.toml"; exit 1
+            fi
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+  windows:
+    needs: version
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    env:
+      # No Visual C++ runtime to install for players.
+      RUSTFLAGS: -C target-feature=+crt-static
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v5
+      - run: rustup update stable --no-self-update && rustup default stable
+      - run: cargo build --release --locked
+      - run: cargo test --release --locked --lib --test engine
+      - name: Run the finished program
+        run: |
+          ./target/release/threelua.exe test samples/Moonfall --seconds 3
+          ./target/release/threelua.exe build samples/Moonfall --separate --out out/Moonfall.exe
+          test -f out/data/project.json
+      - name: Pack
+        run: |
+          d=ThreeLua-windows-x64
+          mkdir -p $d/samples
+          cp target/release/threelua.exe $d/ThreeLua.exe
+          cp -r docs $d/
+          cp -r samples/Moonfall $d/samples/
+          7z a -tzip -bso0 $d.zip $d
+      - uses: actions/upload-artifact@v5
+        with:
+          name: windows
+          path: ThreeLua-windows-x64.zip
+          if-no-files-found: error
+
+  linux:
+    needs: version
+    # An older system, so the program also starts on older distributions.
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - name: System packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libasound2-dev pkg-config mesa-vulkan-drivers
+      - run: rustup update stable --no-self-update && rustup default stable
+      - run: cargo test --locked
+      - run: cargo build --release --locked
+      - run: ./target/release/threelua test samples/Moonfall --seconds 3
+      - name: Pack
+        run: |
+          d=ThreeLua-linux-x64
+          mkdir -p $d/samples
+          cp target/release/threelua $d/
+          cp -r docs $d/
+          cp -r samples/Moonfall $d/samples/
+          tar czf $d.tar.gz $d
+      - uses: actions/upload-artifact@v5
+        with:
+          name: linux
+          path: ThreeLua-linux-x64.tar.gz
+          if-no-files-found: error
+
+  release:
+    needs: [version, windows, linux]
+    if: github.event_name == 'push' || inputs.publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with:
+          path: files
+          merge-multiple: true
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.version.outputs.tag }}
+        run: |
+          awk -v h="## ${TAG#v}" '$0 == h { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md > notes.md
+          cat >> notes.md <<'END'
+
+          **Windows:** unzip `ThreeLua-windows-x64.zip` and run `ThreeLua.exe`. It is not signed, so SmartScreen may show a warning.
+          **Linux:** unpack `ThreeLua-linux-x64.tar.gz` and run `./threelua`.
+          END
+          gh release create "$TAG" files/* --target "$GITHUB_SHA" --title "ThreeLua ${TAG#v}" --notes-file notes.md

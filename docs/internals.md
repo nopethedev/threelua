@@ -53,3 +53,10 @@ To refresh the pictures in `docs/images` and the logo files:
 ```bash
 THREELUA_DOCS=1 cargo test
 ```
+
+## Releases
+
+1. Raise `version` in `Cargo.toml`, run `cargo build` so `Cargo.lock` follows, and describe the changes in `CHANGELOG.md` under `## <version>`.
+2. Push a tag with the same version, such as `v0.3.0`, or press **Run workflow** under Actions > Release.
+
+GitHub then builds and tests both systems and publishes the release. Turn **Publish** off to only build and test.
