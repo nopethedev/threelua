@@ -2,7 +2,7 @@
 use crate::art;
 use crate::mesh::{self, Vertex};
 use crate::project::Files;
-use anyhow::{anyhow, Result};
+use anyhow::{anyhow, bail, Result};
 use glam::Vec2;
 use image::RgbaImage;
 use std::collections::HashMap;
@@ -31,9 +31,24 @@ impl Gpu {
                 compatible_surface: surface,
             }))
         };
-        let adapter = ask(false)
-            .or_else(|_| ask(true))
-            .map_err(|e| anyhow!("no graphics device found. ThreeLua needs Vulkan, DirectX 12 or Metal ({e})"))?;
+        // The system's preferred device first. Some drivers show up and then fail, so the others are tried too.
+        let mut all: Vec<Adapter> = ask(false).into_iter().chain(ask(true)).collect();
+        all.extend(instance.enumerate_adapters(Backends::all()).into_iter().filter(|a| surface.is_none_or(|s| a.is_surface_supported(s))));
+        let (mut tried, mut problems) = (vec![], String::new());
+        for adapter in all {
+            let info = adapter.get_info();
+            if tried.contains(&info) {
+                continue;
+            }
+            match Self::open(&adapter) {
+                Ok((device, queue)) => return Ok(Gpu { instance, adapter, device, queue }),
+                Err(e) => problems += &format!("\n{} ({:?}): {e}", info.name, info.backend),
+            }
+            tried.push(info);
+        }
+        bail!("no usable graphics device. ThreeLua needs Vulkan, DirectX 12 or Metal; updating the graphics driver often helps.{problems}")
+    }
+    fn open(adapter: &Adapter) -> Result<(Device, Queue)> {
         let have = adapter.limits();
         let limits = Limits {
             max_texture_dimension_2d: have.max_texture_dimension_2d.min(16384),
@@ -41,14 +56,12 @@ impl Gpu {
             max_buffer_size: have.max_buffer_size.min(1 << 30),
             ..Limits::default()
         };
-        let (device, queue) = pollster::block_on(adapter.request_device(&DeviceDescriptor {
+        Ok(pollster::block_on(adapter.request_device(&DeviceDescriptor {
             label: Some("ThreeLua"),
             required_features: Features::empty(),
             required_limits: limits,
             ..Default::default()
-        }))
-        .map_err(|e| anyhow!("the graphics device {} cannot run ThreeLua: {e}", adapter.get_info().name))?;
-        Ok(Gpu { instance, adapter, device, queue })
+        }))?)
     }
     pub fn name(&self) -> String {
         let i = self.adapter.get_info();
