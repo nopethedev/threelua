@@ -39,14 +39,14 @@
           "Props": {
             "MeshId": "assets/island1_rock.obj",
             "Position": [
-              0.618,
-              -19.738,
-              -0.165
+              0.348,
+              -19.482,
+              -0.747
             ],
             "Size": [
-              55.776,
-              31.875,
-              59.472
+              54.336,
+              32.385,
+              57.636
             ],
             "Anchored": true,
             "Material": "Slate",
@@ -93,13 +93,13 @@
             "MeshId": "assets/island2_rock.obj",
             "Position": [
               6.137,
-              -7.162,
-              -70.648
+              -7.009,
+              -70.652
             ],
             "Size": [
-              37.935,
-              19.125,
-              36.526
+              38.138,
+              19.431,
+              36.722
             ],
             "Anchored": true,
             "Rotation": [
@@ -150,14 +150,14 @@
           "Props": {
             "MeshId": "assets/island1_rock.obj",
             "Position": [
-              57.638,
-              -6.95,
-              -92.362
+              57.343,
+              -6.746,
+              -91.942
             ],
             "Size": [
-              44.621,
-              25.5,
-              47.578
+              43.469,
+              25.908,
+              46.109
             ],
             "Anchored": true,
             "Rotation": [
@@ -208,14 +208,14 @@
           "Props": {
             "MeshId": "assets/island2_rock.obj",
             "Position": [
-              33.533,
-              3.05,
-              -149.25
+              33.531,
+              3.254,
+              -149.246
             ],
             "Size": [
-              50.58,
-              25.5,
-              48.701
+              50.851,
+              25.908,
+              48.962
             ],
             "Anchored": true,
             "Rotation": [
@@ -261,14 +261,14 @@
           "Props": {
             "MeshId": "assets/island1_rock.obj",
             "Position": [
-              -119.3,
-              -36.263,
-              -150.187
+              -119.606,
+              -35.974,
+              -150.847
             ],
             "Size": [
-              63.213,
-              36.125,
-              67.402
+              61.581,
+              36.703,
+              65.321
             ],
             "Anchored": true,
             "Material": "Slate",
@@ -632,14 +632,14 @@
           "Props": {
             "MeshId": "assets/island2_rock.obj",
             "Position": [
-              150.027,
-              -4.688,
-              -60.809
+              150.026,
+              -4.5,
+              -60.814
             ],
             "Size": [
-              46.365,
-              23.375,
-              44.642
+              46.614,
+              23.749,
+              44.882
             ],
             "Anchored": true,
             "Rotation": [
@@ -1008,14 +1008,14 @@
           "Props": {
             "MeshId": "assets/island1_rock.obj",
             "Position": [
-              -90.36,
-              -2.05,
-              -260.773
+              -91.061,
+              -1.71,
+              -260.284
             ],
             "Size": [
-              74.368,
-              42.5,
-              79.296
+              72.448,
+              43.18,
+              76.848
             ],
             "Anchored": true,
             "Rotation": [
@@ -1384,14 +1384,14 @@
           "Props": {
             "MeshId": "assets/island2_rock.obj",
             "Position": [
-              128.325,
-              10.163,
-              -269.762
+              128.315,
+              10.553,
+              -269.759
             ],
             "Size": [
-              96.945,
-              48.875,
-              93.343
+              97.465,
+              49.657,
+              93.845
             ],
             "Anchored": true,
             "Rotation": [
@@ -1760,14 +1760,14 @@
           "Props": {
             "MeshId": "assets/island1_rock.obj",
             "Position": [
-              -150.35,
-              -7.425,
-              -19.756
+              -150.048,
+              -7.255,
+              -19.453
             ],
             "Size": [
-              37.184,
-              21.25,
-              39.648
+              36.224,
+              21.59,
+              38.424
             ],
             "Anchored": true,
             "Rotation": [
@@ -2136,14 +2136,14 @@
           "Props": {
             "MeshId": "assets/island2_rock.obj",
             "Position": [
-              20.686,
-              -68.675,
-              -327.902
+              20.691,
+              -68.165,
+              -327.89
             ],
             "Size": [
-              126.45,
-              63.75,
-              121.752
+              127.128,
+              64.77,
+              122.406
             ],
             "Anchored": true,
             "Rotation": [

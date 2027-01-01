@@ -502,11 +502,16 @@ mod tests {
         }
         for m in crate::types::MATERIALS {
             // Opposite edges continue into each other, so repeats have no seam.
-            for i in 0..32 {
-                let y = i as f32 / 32.0 + 0.003;
-                let (a, b) = (material(m, Vec2::new(0.0002, y)), material(m, Vec2::new(0.9998, y)));
-                assert!((a.c - b.c).length() < 0.25, "{m} has a seam at {y}: {} {}", a.c, b.c);
-            }
+            // Averaged, because cells and bricks have hard edges of their own everywhere.
+            let step = |x: f32| {
+                let d = |i: i32| {
+                    let y = i as f32 / 256.0 + 0.003;
+                    (material(m, Vec2::new(x + 0.0002, y)).c - material(m, Vec2::new((x - 0.0002).rem_euclid(1.0), y)).c).length()
+                };
+                (0..256).map(d).sum::<f32>() / 256.0
+            };
+            let (edge, inside) = (step(0.0), step(0.47).max(step(0.3)));
+            assert!(edge < inside + 0.06, "{m} has a seam: {edge} against {inside} elsewhere");
         }
     }
 }

@@ -1,7 +1,7 @@
 //! Command line entry point.
 use anyhow::{bail, Context, Result};
 use std::path::{Path, PathBuf};
-use threelua::{play, project::Project};
+use threelua::{app::player, play, project::Project};
 
 const HELP: &str = "ThreeLua - 3D game engine scripted in Lua
 
@@ -109,6 +109,16 @@ fn real_main() -> Result<()> {
             let out = a.opt("out").unwrap_or("screenshot.png");
             img.save(out).with_context(|| format!("cannot write {out}"))?;
             println!("{out}: {}x{} on {} in {} ms, {:?}", size.0, size.1, r.gpu.name(), t.elapsed().as_millis(), r.stats);
+        }
+        "run" => {
+            let project = open(&a.folder()?)?;
+            player::run(player::Setup {
+                project,
+                scene: a.opt("scene").map(String::from),
+                fullscreen: a.opt("fullscreen").is_some(),
+                size: a.opt("size").map(|_| a.size((0, 0))).transpose()?,
+                quality: a.opt("quality").map(String::from),
+            })?;
         }
         "version" => println!("ThreeLua {}", env!("CARGO_PKG_VERSION")),
         _ => println!("{HELP}"),
