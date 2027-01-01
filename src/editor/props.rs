@@ -375,6 +375,9 @@ impl Editor {
                 let t = if sel.len() > 1 { format!("{} objects", sel.len()) } else { c.name.to_string() };
                 ui.label(RichText::new(t).font(theme::bold(14.0))).on_hover_text(c.doc.replace('`', ""));
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                    if c.is_a("Animation") && !self.playing() && ui.button("Edit keyframes").clicked() {
+                        self.open_animation(first);
+                    }
                     if c.is_a("LuaSourceContainer") && ui.button("Edit script").clicked() {
                         self.open_script(first, None);
                     }
@@ -404,7 +407,7 @@ impl Editor {
                     .props
                     .iter()
                     .map(|p| &**p)
-                    .filter(|p| p.category == cat && p.id != P::Source && !matches!(p.id, P::ActiveScene | P::LocalPlayer))
+                    .filter(|p| p.category == cat && !matches!(p.id, P::Source | P::Tracks | P::ActiveScene | P::LocalPlayer))
                     .filter(|p| p.id.name().to_lowercase().contains(&filter))
                     .filter(|p| sel.iter().all(|i| self.cur.get(*i).is_some_and(|i| i.class.slot(p.id).is_some())))
                     .collect();

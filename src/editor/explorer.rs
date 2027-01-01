@@ -290,6 +290,8 @@ impl Editor {
         if resp.double_clicked() {
             if cls.is_a("LuaSourceContainer") {
                 self.open_script(r.id, None);
+            } else if cls.is_a("Animation") && !self.playing() {
+                self.open_animation(r.id);
             } else if cls.is_a("Scene") && r.id != self.scene {
                 self.open_scene(r.id);
                 self.sel = vec![r.id];

@@ -615,20 +615,21 @@ impl Editor {
                 });
             }
         });
-        // What is selected can be changed here.
+    }
+    /// Easing of the selected keys, or the name of the selected marker, above the track names.
+    fn pick_bar(&mut self, ui: &mut Ui, id: Id, a: &Anim) {
         let keys: Vec<(usize, usize)> = self.tl.picks.iter().filter_map(|p| if let Pick::Key(t, k) = p { Some((*t, *k)) } else { None }).filter(|(t, k)| a.tracks.get(*t).is_some_and(|t| *k < t.keys.len())).collect();
         if let Some((t, k)) = keys.first() {
-            ui.separator();
             let first = &a.tracks[*t].keys[*k];
             let (mut style, mut dir) = (first.style, first.dir);
             let styles = ENUMS.iter().find(|e| e.0 == "EasingStyle").unwrap().1;
-            ComboBox::from_id_salt("ease style").selected_text(style).width(92.0).show_ui(ui, |ui| {
+            ComboBox::from_id_salt("ease style").selected_text(style).width(84.0).show_ui(ui, |ui| {
                 for n in styles.iter().chain([&HOLD]) {
                     ui.selectable_value(&mut style, *n, *n);
                 }
             });
             if style != HOLD && style != "Linear" {
-                ComboBox::from_id_salt("ease dir").selected_text(dir).width(62.0).show_ui(ui, |ui| {
+                ComboBox::from_id_salt("ease dir").selected_text(dir).width(58.0).show_ui(ui, |ui| {
                     for n in ["In", "Out", "InOut"] {
                         ui.selectable_value(&mut dir, n, n);
                     }
@@ -647,9 +648,8 @@ impl Editor {
             }
         } else if let [Pick::Mark(m)] = self.tl.picks[..] {
             if let Some((_, n)) = a.markers.get(m) {
-                ui.separator();
                 let mut n = n.clone();
-                if ui.add(TextEdit::singleline(&mut n).desired_width(110.0).hint_text("Marker name")).on_hover_text("Scripts get this name from MarkerReached").changed() {
+                if ui.add(TextEdit::singleline(&mut n).desired_width(150.0).hint_text("Marker name")).on_hover_text("Scripts get this name from MarkerReached").changed() {
                     let mut a = a.clone();
                     a.markers[m].1 = n;
                     self.mark("marker name");
@@ -710,6 +710,15 @@ impl Editor {
             let k = (y - area.top() - RULER + e.tl.down) / ROW;
             (k >= 0.0 && y > area.top() + RULER).then_some(k as usize).filter(|k| *k < rows.len())
         };
+
+        let corner = Rect::from_min_size(all.min, vec2(NAMES, RULER));
+        ui.scope_builder(egui::UiBuilder::new().max_rect(corner.shrink2(vec2(8.0, 1.0))).layout(egui::Layout::left_to_right(egui::Align::Center)), |ui| {
+            ui.spacing_mut().item_spacing.x = 4.0;
+            ui.spacing_mut().interact_size.y = 20.0;
+            ui.spacing_mut().button_padding.y = 1.0;
+            self.pick_bar(ui, id, &a);
+        });
+        let Some((_, _, a)) = self.animation() else { return };
 
         // ---- names ----
         let clip = Rect::from_min_max(pos2(all.left(), all.top() + RULER), pos2(area.left(), all.bottom()));

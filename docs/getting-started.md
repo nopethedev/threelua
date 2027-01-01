@@ -2,7 +2,16 @@
 
 ## Windows
 
-Unzip the download anywhere and double-click `ThreeLua.exe`. It opens the editor's start screen, where you can create a project, open a folder or try the Moonfall sample. Nothing is installed.
+Unzip the download anywhere and double-click `ThreeLua.exe`. It opens the editor's start screen, where you choose what to start with. Nothing is installed.
+
+![The start screen](images/home.png)
+
+| | |
+|---|---|
+| **Blank** | A camera, the sun and the sky |
+| **Base** | Ground and a few things, without a character |
+| **Base with Player** | The same with a character that walks, jumps and has a camera behind it |
+| **Demo** | Your own copy of Moonfall, the sample game |
 
 ThreeLua needs a graphics driver with DirectX 12 or Vulkan.
 
@@ -18,7 +27,7 @@ On Linux you also need the ALSA development package (`libasound2-dev` on Ubuntu)
 
 ## Your first script
 
-1. Create a project. It starts with a `Scene1` that holds a ground, a spawn point, `Object1` and a `Lamp`.
+1. Create a **Base with Player** project. It starts with a `Scene1` that holds a ground, a spawn point, `Object1` and a `Lamp`.
 2. Select `Object1` in the Explorer, press the **+** next to it and choose **Script**. The script now lives inside the object.
 3. Double-click the script and write:
 

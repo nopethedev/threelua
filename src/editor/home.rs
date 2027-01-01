@@ -253,7 +253,7 @@ impl Home {
         }
         ui.add_space(10.0);
         let hint = self.suggested();
-        egui::Grid::new("new project").num_columns(2).spacing(vec2(14.0, 10.0)).show(ui, |ui| {
+        egui::Grid::new("new project").num_columns(2).min_row_height(30.0).spacing(vec2(14.0, 8.0)).show(ui, |ui| {
             ui.label("Name");
             let mut n = self.name.clone().unwrap_or(hint.clone());
             if ui.add(TextEdit::singleline(&mut n).desired_width(320.0).margin(vec2(8.0, 6.0))).changed() {
@@ -261,7 +261,7 @@ impl Home {
             }
             ui.end_row();
             ui.label("Folder");
-            ui.horizontal(|ui| {
+            ui.horizontal_centered(|ui| {
                 ui.add(TextEdit::singleline(&mut self.place).desired_width(320.0).margin(vec2(8.0, 6.0)));
                 if ui.button("Browse").clicked() {
                     if let Some(d) = rfd::FileDialog::new().pick_folder() {

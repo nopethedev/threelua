@@ -551,7 +551,20 @@ fn record_an_animation_by_dragging() {
     r.wait(2);
     let (_, _, k) = r.s.ed.animation().unwrap();
     assert!(k.track("", P::Color).is_some());
+    // Easing of a selected key is changed in the corner above the names.
+    let at = r.s.ed.timeline_at(2, 1.0);
+    r.click(at);
+    assert_eq!(r.s.ed.tl.picks, [Pick::Key(0, 2)]);
+    let corner = r.s.ed.ruler_at(0.0) - vec2(200.0, 0.0);
+    r.click(corner);
+    r.wait(3);
+    r.click(corner - vec2(0.0, 24.0));
+    r.wait(3);
+    assert_ne!(r.s.ed.animation().unwrap().2.tracks[0].keys[2].style, "Sine", "another easing was picked");
     r.s.ed.seek(0.5);
+    let at = r.s.ed.timeline_at(3, 1.0);
+    r.click(at);
+    r.s.ed.sel = vec![b];
     r.at(pos2(700.0, 300.0));
     r.shot("editor-animation");
 

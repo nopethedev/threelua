@@ -5,7 +5,7 @@
 - **Explorer** (left): all scenes, Storage and Global. Drag to move objects into each other, double-click a script to open it, right-click for more. The **+** on a row adds something inside it.
 - **Viewport** (middle): click to select, drag the arrows to move. Dragging the object itself slides it along surfaces.
 - **Properties** (right): everything about the selection. With several objects selected, a change applies to all of them.
-- **Output and Assets** (bottom): messages from scripts, and the project's files. Drop files on the window to import them, and drag assets into the scene.
+- **Output, Assets and Animation** (bottom): messages from scripts, the project's files, and the [timeline](animation.md). Drop files on the window to import them, and drag assets into the scene.
 
 ## Testing
 
@@ -43,4 +43,8 @@ See [Interface](ui.md).
 | F2, Delete | Rename, delete |
 | Ctrl+F, Ctrl+/ | In scripts: find, toggle comment |
 
-The light theme is in the View menu.
+## Settings
+
+**File > Project settings** belong to the game: name and icon, window, frame rate limit, graphics, volume, mouse, character. Scripts can change most of them while the game runs through [`GameSettings`](libraries.md#gamesettings), which is how you build an options menu.
+
+**File > Editor settings** are your own: theme, interface size, script text size, camera speed, autosave, AI connections.
