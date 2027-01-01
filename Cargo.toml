@@ -1,0 +1,56 @@
+[package]
+name = "threelua"
+version = "0.1.0"
+edition = "2021"
+description = "A 3D game engine written in Rust and scripted in Lua"
+license = "MIT"
+default-run = "threelua"
+
+[lib]
+name = "threelua"
+path = "src/lib.rs"
+
+[[bin]]
+name = "threelua"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+bytemuck = { version = "1", features = ["derive"] }
+egui = "0.33"
+egui-wgpu = { version = "0.33", default-features = false }
+egui-winit = { version = "0.33", default-features = false, features = ["clipboard", "x11", "wayland"] }
+fontdue = "0.9"
+glam = { version = "0.30", features = ["bytemuck"] }
+gltf = { version = "1", default-features = false, features = ["import", "utils", "names"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "bmp", "tga", "webp"] }
+log = "0.4"
+mlua = { version = "0.11", features = ["lua54", "vendored"] }
+pollster = "0.4"
+rapier3d = "0.30"
+rayon = "1"
+rfd = "0.15"
+rodio = { version = "0.21", default-features = false, features = ["playback", "wav", "vorbis", "mp3"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+wgpu = "27"
+winit = "0.30"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = ["Win32_System_Console", "Win32_Foundation"] }
+
+[build-dependencies]
+winresource = "0.1"
+
+# Optimise a little in dev so headless rendering and physics tests stay quick.
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"
+[profile.dev.package."*"]
+opt-level = 3
+debug = false
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+strip = true
