@@ -3,2984 +3,6 @@
   "Name": "Menu",
   "Children": [
     {
-      "Class": "Model",
-      "Name": "Island",
-      "Children": [
-        {
-          "Class": "MeshPart",
-          "Name": "Top",
-          "Props": {
-            "MeshId": "assets/island1_top.obj",
-            "Position": [
-              0.509,
-              -1.6,
-              -0.137
-            ],
-            "Size": [
-              46.003,
-              3.2,
-              49.051
-            ],
-            "Anchored": true,
-            "Material": "Grass",
-            "Color": "#7FA650",
-            "CollisionFidelity": "Precise"
-          }
-        },
-        {
-          "Class": "MeshPart",
-          "Name": "Rock",
-          "Props": {
-            "MeshId": "assets/island1_rock.obj",
-            "Position": [
-              0.278,
-              -15.746,
-              -0.598
-            ],
-            "Size": [
-              43.469,
-              25.908,
-              46.109
-            ],
-            "Anchored": true,
-            "Material": "Slate",
-            "Color": "#8C8478",
-            "CollisionFidelity": "Precise"
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Small",
-      "Children": [
-        {
-          "Class": "MeshPart",
-          "Name": "Top",
-          "Props": {
-            "MeshId": "assets/island2_top.obj",
-            "Position": [
-              -33.726,
-              5.15,
-              -38.13
-            ],
-            "Size": [
-              18.872,
-              1.7,
-              18.327
-            ],
-            "Anchored": true,
-            "Material": "Grass",
-            "Color": "#7FA650",
-            "CollisionFidelity": "Precise"
-          }
-        },
-        {
-          "Class": "MeshPart",
-          "Name": "Rock",
-          "Props": {
-            "MeshId": "assets/island2_rock.obj",
-            "Position": [
-              -33.738,
-              -0.405,
-              -38.206
-            ],
-            "Size": [
-              19.069,
-              9.715,
-              18.361
-            ],
-            "Anchored": true,
-            "Material": "Slate",
-            "Color": "#8C8478",
-            "CollisionFidelity": "Precise"
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Small2",
-      "Children": [
-        {
-          "Class": "MeshPart",
-          "Name": "Top",
-          "Props": {
-            "MeshId": "assets/island1_top.obj",
-            "Position": [
-              36.186,
-              -5.0,
-              -46.186
-            ],
-            "Size": [
-              23.002,
-              2.0,
-              24.526
-            ],
-            "Anchored": true,
-            "Rotation": [
-              0,
-              30,
-              0
-            ],
-            "Material": "Grass",
-            "Color": "#7FA650",
-            "CollisionFidelity": "Precise"
-          }
-        },
-        {
-          "Class": "MeshPart",
-          "Name": "Rock",
-          "Props": {
-            "MeshId": "assets/island1_rock.obj",
-            "Position": [
-              35.971,
-              -12.273,
-              -46.328
-            ],
-            "Size": [
-              21.734,
-              12.954,
-              23.054
-            ],
-            "Anchored": true,
-            "Rotation": [
-              0,
-              30,
-              0
-            ],
-            "Material": "Slate",
-            "Color": "#8C8478",
-            "CollisionFidelity": "Precise"
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Small3",
-      "Children": [
-        {
-          "Class": "MeshPart",
-          "Name": "Top",
-          "Props": {
-            "MeshId": "assets/island2_top.obj",
-            "Position": [
-              10.457,
-              12.85,
-              -88.217
-            ],
-            "Size": [
-              31.453,
-              2.3,
-              30.544
-            ],
-            "Anchored": true,
-            "Material": "Grass",
-            "Color": "#7FA650",
-            "CollisionFidelity": "Precise"
-          }
-        },
-        {
-          "Class": "MeshPart",
-          "Name": "Rock",
-          "Props": {
-            "MeshId": "assets/island2_rock.obj",
-            "Position": [
-              10.437,
-              3.859,
-              -88.343
-            ],
-            "Size": [
-              31.782,
-              16.192,
-              30.601
-            ],
-            "Anchored": true,
-            "Material": "Slate",
-            "Color": "#8C8478",
-            "CollisionFidelity": "Precise"
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Pine",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Trunk",
-          "Props": {
-            "Position": [
-              -9,
-              1.85,
-              -9
-            ],
-            "Size": [
-              1.3499999999999999,
-              4.5,
-              1.3499999999999999
-            ],
-            "Anchored": true,
-            "Shape": "Cylinder",
-            "Material": "Wood",
-            "Color": "#7A5636"
-          }
-        },
-        {
-          "Class": "MeshPart",
-          "Name": "Leaves",
-          "Props": {
-            "MeshId": "assets/pine.obj",
-            "Position": [
-              -9.134,
-              8.942,
-              -8.926
-            ],
-            "Size": [
-              10.486,
-              12.084,
-              10.516
-            ],
-            "Anchored": true,
-            "Rotation": [
-              0,
-              17.377,
-              0
-            ],
-            "Material": "Grass",
-            "Color": "#3F6B3A",
-            "CanCollide": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Pine",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Trunk",
-          "Props": {
-            "Position": [
-              -14,
-              1.46,
-              -2
-            ],
-            "Size": [
-              1.08,
-              3.5999999999999996,
-              1.08
-            ],
-            "Anchored": true,
-            "Shape": "Cylinder",
-            "Material": "Wood",
-            "Color": "#7A5636"
-          }
-        },
-        {
-          "Class": "MeshPart",
-          "Name": "Leaves",
-          "Props": {
-            "MeshId": "assets/pine.obj",
-            "Position": [
-              -14.106,
-              7.134,
-              -1.938
-            ],
-            "Size": [
-              8.389,
-              9.667,
-              8.413
-            ],
-            "Anchored": true,
-            "Rotation": [
-              0,
-              18.582,
-              0
-            ],
-            "Material": "Grass",
-            "Color": "#386240",
-            "CanCollide": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Pine",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Trunk",
-          "Props": {
-            "Position": [
-              -4,
-              2.24,
-              -15
-            ],
-            "Size": [
-              1.6199999999999999,
-              5.3999999999999995,
-              1.6199999999999999
-            ],
-            "Anchored": true,
-            "Shape": "Cylinder",
-            "Material": "Wood",
-            "Color": "#7A5636"
-          }
-        },
-        {
-          "Class": "MeshPart",
-          "Name": "Leaves",
-          "Props": {
-            "MeshId": "assets/pine.obj",
-            "Position": [
-              -3.924,
-              10.75,
-              -14.832
-            ],
-            "Size": [
-              12.583,
-              14.501,
-              12.62
-            ],
-            "Anchored": true,
-            "Rotation": [
-              0,
-              102.824,
-              0
-            ],
-            "Material": "Grass",
-            "Color": "#3F6B3A",
-            "CanCollide": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Pine",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Trunk",
-          "Props": {
-            "Position": [
-              6,
-              1.59,
-              -14
-            ],
-            "Size": [
-              1.17,
-              3.9,
-              1.17
-            ],
-            "Anchored": true,
-            "Shape": "Cylinder",
-            "Material": "Wood",
-            "Color": "#7A5636"
-          }
-        },
-        {
-          "Class": "MeshPart",
-          "Name": "Leaves",
-          "Props": {
-            "MeshId": "assets/pine.obj",
-            "Position": [
-              6.026,
-              7.736,
-              -13.87
-            ],
-            "Size": [
-              9.088,
-              10.473,
-              9.114
-            ],
-            "Anchored": true,
-            "Rotation": [
-              0,
-              89.757,
-              0
-            ],
-            "Material": "Grass",
-            "Color": "#4A7A3E",
-            "CanCollide": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Pine",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Trunk",
-          "Props": {
-            "Position": [
-              13,
-              1.85,
-              -9
-            ],
-            "Size": [
-              1.3499999999999999,
-              4.5,
-              1.3499999999999999
-            ],
-            "Anchored": true,
-            "Shape": "Cylinder",
-            "Material": "Wood",
-            "Color": "#7A5636"
-          }
-        },
-        {
-          "Class": "MeshPart",
-          "Name": "Leaves",
-          "Props": {
-            "MeshId": "assets/pine.obj",
-            "Position": [
-              13.15,
-              8.942,
-              -8.97
-            ],
-            "Size": [
-              10.486,
-              12.084,
-              10.516
-            ],
-            "Anchored": true,
-            "Rotation": [
-              0,
-              157.047,
-              0
-            ],
-            "Material": "Grass",
-            "Color": "#4A7A3E",
-            "CanCollide": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Pine",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Trunk",
-          "Props": {
-            "Position": [
-              16,
-              1.2,
-              0
-            ],
-            "Size": [
-              0.8999999999999999,
-              3.0,
-              0.8999999999999999
-            ],
-            "Anchored": true,
-            "Shape": "Cylinder",
-            "Material": "Wood",
-            "Color": "#7A5636"
-          }
-        },
-        {
-          "Class": "MeshPart",
-          "Name": "Leaves",
-          "Props": {
-            "MeshId": "assets/pine.obj",
-            "Position": [
-              15.982,
-              5.928,
-              0.101
-            ],
-            "Size": [
-              6.99,
-              8.056,
-              7.011
-            ],
-            "Anchored": true,
-            "Rotation": [
-              0,
-              68.346,
-              0
-            ],
-            "Material": "Grass",
-            "Color": "#4A7A3E",
-            "CanCollide": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Pine",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Trunk",
-          "Props": {
-            "Position": [
-              -16,
-              1.07,
-              -9
-            ],
-            "Size": [
-              0.8099999999999999,
-              2.6999999999999997,
-              0.8099999999999999
-            ],
-            "Anchored": true,
-            "Shape": "Cylinder",
-            "Material": "Wood",
-            "Color": "#7A5636"
-          }
-        },
-        {
-          "Class": "MeshPart",
-          "Name": "Leaves",
-          "Props": {
-            "MeshId": "assets/pine.obj",
-            "Position": [
-              -16.038,
-              5.325,
-              -9.084
-            ],
-            "Size": [
-              6.291,
-              7.25,
-              6.31
-            ],
-            "Anchored": true,
-            "Rotation": [
-              0,
-              282.651,
-              0
-            ],
-            "Material": "Grass",
-            "Color": "#4A7A3E",
-            "CanCollide": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Pine",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Trunk",
-          "Props": {
-            "Position": [
-              -34,
-              6.94,
-              -38
-            ],
-            "Size": [
-              0.72,
-              2.4,
-              0.72
-            ],
-            "Anchored": true,
-            "Shape": "Cylinder",
-            "Material": "Wood",
-            "Color": "#7A5636"
-          }
-        },
-        {
-          "Class": "MeshPart",
-          "Name": "Leaves",
-          "Props": {
-            "MeshId": "assets/pine.obj",
-            "Position": [
-              -34.071,
-              10.722,
-              -38.041
-            ],
-            "Size": [
-              5.592,
-              6.445,
-              5.609
-            ],
-            "Anchored": true,
-            "Rotation": [
-              0,
-              318.336,
-              0
-            ],
-            "Material": "Grass",
-            "Color": "#386240",
-            "CanCollide": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Pine",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Trunk",
-          "Props": {
-            "Position": [
-              38,
-              -2.93,
-              -47
-            ],
-            "Size": [
-              0.8099999999999999,
-              2.6999999999999997,
-              0.8099999999999999
-            ],
-            "Anchored": true,
-            "Shape": "Cylinder",
-            "Material": "Wood",
-            "Color": "#7A5636"
-          }
-        },
-        {
-          "Class": "MeshPart",
-          "Name": "Leaves",
-          "Props": {
-            "MeshId": "assets/pine.obj",
-            "Position": [
-              38.084,
-              1.325,
-              -46.962
-            ],
-            "Size": [
-              6.291,
-              7.25,
-              6.31
-            ],
-            "Anchored": true,
-            "Rotation": [
-              0,
-              144.015,
-              0
-            ],
-            "Material": "Grass",
-            "Color": "#386240",
-            "CanCollide": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Pine",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Trunk",
-          "Props": {
-            "Position": [
-              33,
-              -3.19,
-              -43
-            ],
-            "Size": [
-              0.63,
-              2.1,
-              0.63
-            ],
-            "Anchored": true,
-            "Shape": "Cylinder",
-            "Material": "Wood",
-            "Color": "#7A5636"
-          }
-        },
-        {
-          "Class": "MeshPart",
-          "Name": "Leaves",
-          "Props": {
-            "MeshId": "assets/pine.obj",
-            "Position": [
-              33.062,
-              0.12,
-              -43.035
-            ],
-            "Size": [
-              4.893,
-              5.639,
-              4.908
-            ],
-            "Anchored": true,
-            "Rotation": [
-              0,
-              197.722,
-              0
-            ],
-            "Material": "Grass",
-            "Color": "#386240",
-            "CanCollide": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Pine",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Trunk",
-          "Props": {
-            "Position": [
-              10,
-              15.46,
-              -88
-            ],
-            "Size": [
-              1.08,
-              3.5999999999999996,
-              1.08
-            ],
-            "Anchored": true,
-            "Shape": "Cylinder",
-            "Material": "Wood",
-            "Color": "#7A5636"
-          }
-        },
-        {
-          "Class": "MeshPart",
-          "Name": "Leaves",
-          "Props": {
-            "MeshId": "assets/pine.obj",
-            "Position": [
-              9.907,
-              21.134,
-              -87.92
-            ],
-            "Size": [
-              8.389,
-              9.667,
-              8.413
-            ],
-            "Anchored": true,
-            "Rotation": [
-              0,
-              29.008,
-              0
-            ],
-            "Material": "Grass",
-            "Color": "#386240",
-            "CanCollide": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Pine",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Trunk",
-          "Props": {
-            "Position": [
-              4,
-              15.07,
-              -84
-            ],
-            "Size": [
-              0.8099999999999999,
-              2.6999999999999997,
-              0.8099999999999999
-            ],
-            "Anchored": true,
-            "Shape": "Cylinder",
-            "Material": "Wood",
-            "Color": "#7A5636"
-          }
-        },
-        {
-          "Class": "MeshPart",
-          "Name": "Leaves",
-          "Props": {
-            "MeshId": "assets/pine.obj",
-            "Position": [
-              4.086,
-              19.325,
-              -83.968
-            ],
-            "Size": [
-              6.291,
-              7.25,
-              6.31
-            ],
-            "Anchored": true,
-            "Rotation": [
-              0,
-              147.919,
-              0
-            ],
-            "Material": "Grass",
-            "Color": "#386240",
-            "CanCollide": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "MeshPart",
-      "Name": "Rock",
-      "Props": {
-        "MeshId": "assets/rock1.obj",
-        "Position": [
-          8.855,
-          0.75,
-          1.799
-        ],
-        "Size": [
-          4.957,
-          3.919,
-          4.987
-        ],
-        "Anchored": true,
-        "Rotation": [
-          0,
-          103.035,
-          0
-        ],
-        "Material": "Slate",
-        "Color": "#948C80"
-      }
-    },
-    {
-      "Class": "MeshPart",
-      "Name": "Rock",
-      "Props": {
-        "MeshId": "assets/rock1.obj",
-        "Position": [
-          11.392,
-          0.438,
-          4.094
-        ],
-        "Size": [
-          2.86,
-          2.464,
-          2.877
-        ],
-        "Anchored": true,
-        "Rotation": [
-          0,
-          198.039,
-          0
-        ],
-        "Material": "Slate",
-        "Color": "#948C80"
-      }
-    },
-    {
-      "Class": "MeshPart",
-      "Name": "Rock",
-      "Props": {
-        "MeshId": "assets/rock1.obj",
-        "Position": [
-          -11.151,
-          0.544,
-          5.9
-        ],
-        "Size": [
-          3.623,
-          2.698,
-          3.644
-        ],
-        "Anchored": true,
-        "Rotation": [
-          0,
-          123.719,
-          0
-        ],
-        "Material": "Slate",
-        "Color": "#948C80"
-      }
-    },
-    {
-      "Class": "MeshPart",
-      "Name": "Rock",
-      "Props": {
-        "MeshId": "assets/rock2.obj",
-        "Position": [
-          -2.063,
-          0.281,
-          -6.046
-        ],
-        "Size": [
-          2.504,
-          1.507,
-          2.398
-        ],
-        "Anchored": true,
-        "Rotation": [
-          0,
-          265.948,
-          0
-        ],
-        "Material": "Slate",
-        "Color": "#948C80"
-      }
-    },
-    {
-      "Class": "Model",
-      "Name": "Flower",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Stem",
-          "Props": {
-            "Position": [
-              -6.011,
-              0.298,
-              -6.551
-            ],
-            "Size": [
-              0.08,
-              0.595,
-              0.08
-            ],
-            "Anchored": true,
-            "Material": "Plastic",
-            "Color": "#5C8A3E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        },
-        {
-          "Class": "Part",
-          "Name": "Bloom",
-          "Props": {
-            "Position": [
-              -6.011,
-              0.595,
-              -6.551
-            ],
-            "Size": [
-              0.42,
-              0.3,
-              0.42
-            ],
-            "Anchored": true,
-            "Shape": "Ball",
-            "Material": "Plastic",
-            "Color": "#8FB8DE",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Flower",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Stem",
-          "Props": {
-            "Position": [
-              -9.645,
-              0.283,
-              -1.613
-            ],
-            "Size": [
-              0.08,
-              0.567,
-              0.08
-            ],
-            "Anchored": true,
-            "Material": "Plastic",
-            "Color": "#5C8A3E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        },
-        {
-          "Class": "Part",
-          "Name": "Bloom",
-          "Props": {
-            "Position": [
-              -9.645,
-              0.567,
-              -1.613
-            ],
-            "Size": [
-              0.42,
-              0.3,
-              0.42
-            ],
-            "Anchored": true,
-            "Shape": "Ball",
-            "Material": "Plastic",
-            "Color": "#F8F4EC",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Flower",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Stem",
-          "Props": {
-            "Position": [
-              10.334,
-              0.412,
-              7.277
-            ],
-            "Size": [
-              0.08,
-              0.825,
-              0.08
-            ],
-            "Anchored": true,
-            "Material": "Plastic",
-            "Color": "#5C8A3E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        },
-        {
-          "Class": "Part",
-          "Name": "Bloom",
-          "Props": {
-            "Position": [
-              10.334,
-              0.825,
-              7.277
-            ],
-            "Size": [
-              0.42,
-              0.3,
-              0.42
-            ],
-            "Anchored": true,
-            "Shape": "Ball",
-            "Material": "Plastic",
-            "Color": "#F8F4EC",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Flower",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Stem",
-          "Props": {
-            "Position": [
-              -9.048,
-              0.402,
-              4.767
-            ],
-            "Size": [
-              0.08,
-              0.804,
-              0.08
-            ],
-            "Anchored": true,
-            "Material": "Plastic",
-            "Color": "#5C8A3E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        },
-        {
-          "Class": "Part",
-          "Name": "Bloom",
-          "Props": {
-            "Position": [
-              -9.048,
-              0.804,
-              4.767
-            ],
-            "Size": [
-              0.42,
-              0.3,
-              0.42
-            ],
-            "Anchored": true,
-            "Shape": "Ball",
-            "Material": "Plastic",
-            "Color": "#8FB8DE",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Flower",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Stem",
-          "Props": {
-            "Position": [
-              4.602,
-              0.268,
-              7.529
-            ],
-            "Size": [
-              0.08,
-              0.536,
-              0.08
-            ],
-            "Anchored": true,
-            "Material": "Plastic",
-            "Color": "#5C8A3E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        },
-        {
-          "Class": "Part",
-          "Name": "Bloom",
-          "Props": {
-            "Position": [
-              4.602,
-              0.536,
-              7.529
-            ],
-            "Size": [
-              0.42,
-              0.3,
-              0.42
-            ],
-            "Anchored": true,
-            "Shape": "Ball",
-            "Material": "Plastic",
-            "Color": "#E8785A",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Flower",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Stem",
-          "Props": {
-            "Position": [
-              -8.707,
-              0.324,
-              -1.171
-            ],
-            "Size": [
-              0.08,
-              0.647,
-              0.08
-            ],
-            "Anchored": true,
-            "Material": "Plastic",
-            "Color": "#5C8A3E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        },
-        {
-          "Class": "Part",
-          "Name": "Bloom",
-          "Props": {
-            "Position": [
-              -8.707,
-              0.647,
-              -1.171
-            ],
-            "Size": [
-              0.42,
-              0.3,
-              0.42
-            ],
-            "Anchored": true,
-            "Shape": "Ball",
-            "Material": "Plastic",
-            "Color": "#F8F4EC",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Flower",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Stem",
-          "Props": {
-            "Position": [
-              10.757,
-              0.333,
-              -7.269
-            ],
-            "Size": [
-              0.08,
-              0.665,
-              0.08
-            ],
-            "Anchored": true,
-            "Material": "Plastic",
-            "Color": "#5C8A3E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        },
-        {
-          "Class": "Part",
-          "Name": "Bloom",
-          "Props": {
-            "Position": [
-              10.757,
-              0.665,
-              -7.269
-            ],
-            "Size": [
-              0.42,
-              0.3,
-              0.42
-            ],
-            "Anchored": true,
-            "Shape": "Ball",
-            "Material": "Plastic",
-            "Color": "#8FB8DE",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Flower",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Stem",
-          "Props": {
-            "Position": [
-              -0.214,
-              0.304,
-              -5.512
-            ],
-            "Size": [
-              0.08,
-              0.608,
-              0.08
-            ],
-            "Anchored": true,
-            "Material": "Plastic",
-            "Color": "#5C8A3E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        },
-        {
-          "Class": "Part",
-          "Name": "Bloom",
-          "Props": {
-            "Position": [
-              -0.214,
-              0.608,
-              -5.512
-            ],
-            "Size": [
-              0.42,
-              0.3,
-              0.42
-            ],
-            "Anchored": true,
-            "Shape": "Ball",
-            "Material": "Plastic",
-            "Color": "#F4D35E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Flower",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Stem",
-          "Props": {
-            "Position": [
-              -12.427,
-              0.322,
-              2.164
-            ],
-            "Size": [
-              0.08,
-              0.644,
-              0.08
-            ],
-            "Anchored": true,
-            "Material": "Plastic",
-            "Color": "#5C8A3E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        },
-        {
-          "Class": "Part",
-          "Name": "Bloom",
-          "Props": {
-            "Position": [
-              -12.427,
-              0.644,
-              2.164
-            ],
-            "Size": [
-              0.42,
-              0.3,
-              0.42
-            ],
-            "Anchored": true,
-            "Shape": "Ball",
-            "Material": "Plastic",
-            "Color": "#F8F4EC",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Flower",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Stem",
-          "Props": {
-            "Position": [
-              12.978,
-              0.327,
-              10.531
-            ],
-            "Size": [
-              0.08,
-              0.654,
-              0.08
-            ],
-            "Anchored": true,
-            "Material": "Plastic",
-            "Color": "#5C8A3E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        },
-        {
-          "Class": "Part",
-          "Name": "Bloom",
-          "Props": {
-            "Position": [
-              12.978,
-              0.654,
-              10.531
-            ],
-            "Size": [
-              0.42,
-              0.3,
-              0.42
-            ],
-            "Anchored": true,
-            "Shape": "Ball",
-            "Material": "Plastic",
-            "Color": "#8FB8DE",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Flower",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Stem",
-          "Props": {
-            "Position": [
-              -8.328,
-              0.413,
-              5.816
-            ],
-            "Size": [
-              0.08,
-              0.826,
-              0.08
-            ],
-            "Anchored": true,
-            "Material": "Plastic",
-            "Color": "#5C8A3E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        },
-        {
-          "Class": "Part",
-          "Name": "Bloom",
-          "Props": {
-            "Position": [
-              -8.328,
-              0.826,
-              5.816
-            ],
-            "Size": [
-              0.42,
-              0.3,
-              0.42
-            ],
-            "Anchored": true,
-            "Shape": "Ball",
-            "Material": "Plastic",
-            "Color": "#F4D35E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Flower",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Stem",
-          "Props": {
-            "Position": [
-              7.457,
-              0.403,
-              9.665
-            ],
-            "Size": [
-              0.08,
-              0.805,
-              0.08
-            ],
-            "Anchored": true,
-            "Material": "Plastic",
-            "Color": "#5C8A3E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        },
-        {
-          "Class": "Part",
-          "Name": "Bloom",
-          "Props": {
-            "Position": [
-              7.457,
-              0.805,
-              9.665
-            ],
-            "Size": [
-              0.42,
-              0.3,
-              0.42
-            ],
-            "Anchored": true,
-            "Shape": "Ball",
-            "Material": "Plastic",
-            "Color": "#8FB8DE",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Flower",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Stem",
-          "Props": {
-            "Position": [
-              11.244,
-              0.265,
-              -0.307
-            ],
-            "Size": [
-              0.08,
-              0.529,
-              0.08
-            ],
-            "Anchored": true,
-            "Material": "Plastic",
-            "Color": "#5C8A3E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        },
-        {
-          "Class": "Part",
-          "Name": "Bloom",
-          "Props": {
-            "Position": [
-              11.244,
-              0.529,
-              -0.307
-            ],
-            "Size": [
-              0.42,
-              0.3,
-              0.42
-            ],
-            "Anchored": true,
-            "Shape": "Ball",
-            "Material": "Plastic",
-            "Color": "#8FB8DE",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Flower",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Stem",
-          "Props": {
-            "Position": [
-              8.046,
-              0.272,
-              0.556
-            ],
-            "Size": [
-              0.08,
-              0.544,
-              0.08
-            ],
-            "Anchored": true,
-            "Material": "Plastic",
-            "Color": "#5C8A3E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        },
-        {
-          "Class": "Part",
-          "Name": "Bloom",
-          "Props": {
-            "Position": [
-              8.046,
-              0.544,
-              0.556
-            ],
-            "Size": [
-              0.42,
-              0.3,
-              0.42
-            ],
-            "Anchored": true,
-            "Shape": "Ball",
-            "Material": "Plastic",
-            "Color": "#F8F4EC",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Flower",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Stem",
-          "Props": {
-            "Position": [
-              9.339,
-              0.272,
-              15.198
-            ],
-            "Size": [
-              0.08,
-              0.544,
-              0.08
-            ],
-            "Anchored": true,
-            "Material": "Plastic",
-            "Color": "#5C8A3E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        },
-        {
-          "Class": "Part",
-          "Name": "Bloom",
-          "Props": {
-            "Position": [
-              9.339,
-              0.544,
-              15.198
-            ],
-            "Size": [
-              0.42,
-              0.3,
-              0.42
-            ],
-            "Anchored": true,
-            "Shape": "Ball",
-            "Material": "Plastic",
-            "Color": "#8FB8DE",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Flower",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Stem",
-          "Props": {
-            "Position": [
-              12.444,
-              0.25,
-              9.355
-            ],
-            "Size": [
-              0.08,
-              0.501,
-              0.08
-            ],
-            "Anchored": true,
-            "Material": "Plastic",
-            "Color": "#5C8A3E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        },
-        {
-          "Class": "Part",
-          "Name": "Bloom",
-          "Props": {
-            "Position": [
-              12.444,
-              0.501,
-              9.355
-            ],
-            "Size": [
-              0.42,
-              0.3,
-              0.42
-            ],
-            "Anchored": true,
-            "Shape": "Ball",
-            "Material": "Plastic",
-            "Color": "#F8F4EC",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Flower",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Stem",
-          "Props": {
-            "Position": [
-              1.73,
-              0.379,
-              17.634
-            ],
-            "Size": [
-              0.08,
-              0.758,
-              0.08
-            ],
-            "Anchored": true,
-            "Material": "Plastic",
-            "Color": "#5C8A3E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        },
-        {
-          "Class": "Part",
-          "Name": "Bloom",
-          "Props": {
-            "Position": [
-              1.73,
-              0.758,
-              17.634
-            ],
-            "Size": [
-              0.42,
-              0.3,
-              0.42
-            ],
-            "Anchored": true,
-            "Shape": "Ball",
-            "Material": "Plastic",
-            "Color": "#E8785A",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Flower",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Stem",
-          "Props": {
-            "Position": [
-              12.611,
-              0.356,
-              -1.074
-            ],
-            "Size": [
-              0.08,
-              0.711,
-              0.08
-            ],
-            "Anchored": true,
-            "Material": "Plastic",
-            "Color": "#5C8A3E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        },
-        {
-          "Class": "Part",
-          "Name": "Bloom",
-          "Props": {
-            "Position": [
-              12.611,
-              0.711,
-              -1.074
-            ],
-            "Size": [
-              0.42,
-              0.3,
-              0.42
-            ],
-            "Anchored": true,
-            "Shape": "Ball",
-            "Material": "Plastic",
-            "Color": "#8FB8DE",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Flower",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Stem",
-          "Props": {
-            "Position": [
-              -1.755,
-              0.264,
-              -3.204
-            ],
-            "Size": [
-              0.08,
-              0.528,
-              0.08
-            ],
-            "Anchored": true,
-            "Material": "Plastic",
-            "Color": "#5C8A3E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        },
-        {
-          "Class": "Part",
-          "Name": "Bloom",
-          "Props": {
-            "Position": [
-              -1.755,
-              0.528,
-              -3.204
-            ],
-            "Size": [
-              0.42,
-              0.3,
-              0.42
-            ],
-            "Anchored": true,
-            "Shape": "Ball",
-            "Material": "Plastic",
-            "Color": "#F8F4EC",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Flower",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Stem",
-          "Props": {
-            "Position": [
-              -5.909,
-              0.37,
-              7.022
-            ],
-            "Size": [
-              0.08,
-              0.74,
-              0.08
-            ],
-            "Anchored": true,
-            "Material": "Plastic",
-            "Color": "#5C8A3E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        },
-        {
-          "Class": "Part",
-          "Name": "Bloom",
-          "Props": {
-            "Position": [
-              -5.909,
-              0.74,
-              7.022
-            ],
-            "Size": [
-              0.42,
-              0.3,
-              0.42
-            ],
-            "Anchored": true,
-            "Shape": "Ball",
-            "Material": "Plastic",
-            "Color": "#F4D35E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Flower",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Stem",
-          "Props": {
-            "Position": [
-              -15.925,
-              0.306,
-              -1.792
-            ],
-            "Size": [
-              0.08,
-              0.611,
-              0.08
-            ],
-            "Anchored": true,
-            "Material": "Plastic",
-            "Color": "#5C8A3E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        },
-        {
-          "Class": "Part",
-          "Name": "Bloom",
-          "Props": {
-            "Position": [
-              -15.925,
-              0.611,
-              -1.792
-            ],
-            "Size": [
-              0.42,
-              0.3,
-              0.42
-            ],
-            "Anchored": true,
-            "Shape": "Ball",
-            "Material": "Plastic",
-            "Color": "#E8785A",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Flower",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Stem",
-          "Props": {
-            "Position": [
-              -9.507,
-              0.345,
-              -10.137
-            ],
-            "Size": [
-              0.08,
-              0.69,
-              0.08
-            ],
-            "Anchored": true,
-            "Material": "Plastic",
-            "Color": "#5C8A3E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        },
-        {
-          "Class": "Part",
-          "Name": "Bloom",
-          "Props": {
-            "Position": [
-              -9.507,
-              0.69,
-              -10.137
-            ],
-            "Size": [
-              0.42,
-              0.3,
-              0.42
-            ],
-            "Anchored": true,
-            "Shape": "Ball",
-            "Material": "Plastic",
-            "Color": "#F8F4EC",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Flower",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Stem",
-          "Props": {
-            "Position": [
-              -2.686,
-              0.332,
-              1.188
-            ],
-            "Size": [
-              0.08,
-              0.665,
-              0.08
-            ],
-            "Anchored": true,
-            "Material": "Plastic",
-            "Color": "#5C8A3E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        },
-        {
-          "Class": "Part",
-          "Name": "Bloom",
-          "Props": {
-            "Position": [
-              -2.686,
-              0.665,
-              1.188
-            ],
-            "Size": [
-              0.42,
-              0.3,
-              0.42
-            ],
-            "Anchored": true,
-            "Shape": "Ball",
-            "Material": "Plastic",
-            "Color": "#E8785A",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Flower",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Stem",
-          "Props": {
-            "Position": [
-              6.794,
-              0.427,
-              4.46
-            ],
-            "Size": [
-              0.08,
-              0.854,
-              0.08
-            ],
-            "Anchored": true,
-            "Material": "Plastic",
-            "Color": "#5C8A3E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        },
-        {
-          "Class": "Part",
-          "Name": "Bloom",
-          "Props": {
-            "Position": [
-              6.794,
-              0.854,
-              4.46
-            ],
-            "Size": [
-              0.42,
-              0.3,
-              0.42
-            ],
-            "Anchored": true,
-            "Shape": "Ball",
-            "Material": "Plastic",
-            "Color": "#8FB8DE",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Flower",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Stem",
-          "Props": {
-            "Position": [
-              6.835,
-              0.335,
-              5.816
-            ],
-            "Size": [
-              0.08,
-              0.67,
-              0.08
-            ],
-            "Anchored": true,
-            "Material": "Plastic",
-            "Color": "#5C8A3E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        },
-        {
-          "Class": "Part",
-          "Name": "Bloom",
-          "Props": {
-            "Position": [
-              6.835,
-              0.67,
-              5.816
-            ],
-            "Size": [
-              0.42,
-              0.3,
-              0.42
-            ],
-            "Anchored": true,
-            "Shape": "Ball",
-            "Material": "Plastic",
-            "Color": "#E8785A",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Flower",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Stem",
-          "Props": {
-            "Position": [
-              0.442,
-              0.318,
-              4.996
-            ],
-            "Size": [
-              0.08,
-              0.635,
-              0.08
-            ],
-            "Anchored": true,
-            "Material": "Plastic",
-            "Color": "#5C8A3E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        },
-        {
-          "Class": "Part",
-          "Name": "Bloom",
-          "Props": {
-            "Position": [
-              0.442,
-              0.635,
-              4.996
-            ],
-            "Size": [
-              0.42,
-              0.3,
-              0.42
-            ],
-            "Anchored": true,
-            "Shape": "Ball",
-            "Material": "Plastic",
-            "Color": "#8FB8DE",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Flower",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Stem",
-          "Props": {
-            "Position": [
-              -6.688,
-              0.251,
-              9.866
-            ],
-            "Size": [
-              0.08,
-              0.503,
-              0.08
-            ],
-            "Anchored": true,
-            "Material": "Plastic",
-            "Color": "#5C8A3E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        },
-        {
-          "Class": "Part",
-          "Name": "Bloom",
-          "Props": {
-            "Position": [
-              -6.688,
-              0.503,
-              9.866
-            ],
-            "Size": [
-              0.42,
-              0.3,
-              0.42
-            ],
-            "Anchored": true,
-            "Shape": "Ball",
-            "Material": "Plastic",
-            "Color": "#E8785A",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Flower",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Stem",
-          "Props": {
-            "Position": [
-              -0.823,
-              0.291,
-              -9.624
-            ],
-            "Size": [
-              0.08,
-              0.582,
-              0.08
-            ],
-            "Anchored": true,
-            "Material": "Plastic",
-            "Color": "#5C8A3E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        },
-        {
-          "Class": "Part",
-          "Name": "Bloom",
-          "Props": {
-            "Position": [
-              -0.823,
-              0.582,
-              -9.624
-            ],
-            "Size": [
-              0.42,
-              0.3,
-              0.42
-            ],
-            "Anchored": true,
-            "Shape": "Ball",
-            "Material": "Plastic",
-            "Color": "#F8F4EC",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Flower",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Stem",
-          "Props": {
-            "Position": [
-              -5.602,
-              0.296,
-              15.754
-            ],
-            "Size": [
-              0.08,
-              0.592,
-              0.08
-            ],
-            "Anchored": true,
-            "Material": "Plastic",
-            "Color": "#5C8A3E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        },
-        {
-          "Class": "Part",
-          "Name": "Bloom",
-          "Props": {
-            "Position": [
-              -5.602,
-              0.592,
-              15.754
-            ],
-            "Size": [
-              0.42,
-              0.3,
-              0.42
-            ],
-            "Anchored": true,
-            "Shape": "Ball",
-            "Material": "Plastic",
-            "Color": "#F8F4EC",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Flower",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Stem",
-          "Props": {
-            "Position": [
-              -1.445,
-              0.272,
-              17.398
-            ],
-            "Size": [
-              0.08,
-              0.544,
-              0.08
-            ],
-            "Anchored": true,
-            "Material": "Plastic",
-            "Color": "#5C8A3E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        },
-        {
-          "Class": "Part",
-          "Name": "Bloom",
-          "Props": {
-            "Position": [
-              -1.445,
-              0.544,
-              17.398
-            ],
-            "Size": [
-              0.42,
-              0.3,
-              0.42
-            ],
-            "Anchored": true,
-            "Shape": "Ball",
-            "Material": "Plastic",
-            "Color": "#8FB8DE",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Flower",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Stem",
-          "Props": {
-            "Position": [
-              -11.978,
-              0.347,
-              -7.882
-            ],
-            "Size": [
-              0.08,
-              0.694,
-              0.08
-            ],
-            "Anchored": true,
-            "Material": "Plastic",
-            "Color": "#5C8A3E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        },
-        {
-          "Class": "Part",
-          "Name": "Bloom",
-          "Props": {
-            "Position": [
-              -11.978,
-              0.694,
-              -7.882
-            ],
-            "Size": [
-              0.42,
-              0.3,
-              0.42
-            ],
-            "Anchored": true,
-            "Shape": "Ball",
-            "Material": "Plastic",
-            "Color": "#F4D35E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Flower",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Stem",
-          "Props": {
-            "Position": [
-              5.946,
-              0.329,
-              -0.003
-            ],
-            "Size": [
-              0.08,
-              0.657,
-              0.08
-            ],
-            "Anchored": true,
-            "Material": "Plastic",
-            "Color": "#5C8A3E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        },
-        {
-          "Class": "Part",
-          "Name": "Bloom",
-          "Props": {
-            "Position": [
-              5.946,
-              0.657,
-              -0.003
-            ],
-            "Size": [
-              0.42,
-              0.3,
-              0.42
-            ],
-            "Anchored": true,
-            "Shape": "Ball",
-            "Material": "Plastic",
-            "Color": "#F8F4EC",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Flower",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Stem",
-          "Props": {
-            "Position": [
-              12.523,
-              0.333,
-              3.872
-            ],
-            "Size": [
-              0.08,
-              0.666,
-              0.08
-            ],
-            "Anchored": true,
-            "Material": "Plastic",
-            "Color": "#5C8A3E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        },
-        {
-          "Class": "Part",
-          "Name": "Bloom",
-          "Props": {
-            "Position": [
-              12.523,
-              0.666,
-              3.872
-            ],
-            "Size": [
-              0.42,
-              0.3,
-              0.42
-            ],
-            "Anchored": true,
-            "Shape": "Ball",
-            "Material": "Plastic",
-            "Color": "#F4D35E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Flower",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Stem",
-          "Props": {
-            "Position": [
-              4.43,
-              0.392,
-              12.065
-            ],
-            "Size": [
-              0.08,
-              0.785,
-              0.08
-            ],
-            "Anchored": true,
-            "Material": "Plastic",
-            "Color": "#5C8A3E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        },
-        {
-          "Class": "Part",
-          "Name": "Bloom",
-          "Props": {
-            "Position": [
-              4.43,
-              0.785,
-              12.065
-            ],
-            "Size": [
-              0.42,
-              0.3,
-              0.42
-            ],
-            "Anchored": true,
-            "Shape": "Ball",
-            "Material": "Plastic",
-            "Color": "#E8785A",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Flower",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Stem",
-          "Props": {
-            "Position": [
-              -1.813,
-              0.436,
-              -14.279
-            ],
-            "Size": [
-              0.08,
-              0.873,
-              0.08
-            ],
-            "Anchored": true,
-            "Material": "Plastic",
-            "Color": "#5C8A3E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        },
-        {
-          "Class": "Part",
-          "Name": "Bloom",
-          "Props": {
-            "Position": [
-              -1.813,
-              0.873,
-              -14.279
-            ],
-            "Size": [
-              0.42,
-              0.3,
-              0.42
-            ],
-            "Anchored": true,
-            "Shape": "Ball",
-            "Material": "Plastic",
-            "Color": "#E8785A",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Flower",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Stem",
-          "Props": {
-            "Position": [
-              4.831,
-              0.355,
-              14.335
-            ],
-            "Size": [
-              0.08,
-              0.71,
-              0.08
-            ],
-            "Anchored": true,
-            "Material": "Plastic",
-            "Color": "#5C8A3E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        },
-        {
-          "Class": "Part",
-          "Name": "Bloom",
-          "Props": {
-            "Position": [
-              4.831,
-              0.71,
-              14.335
-            ],
-            "Size": [
-              0.42,
-              0.3,
-              0.42
-            ],
-            "Anchored": true,
-            "Shape": "Ball",
-            "Material": "Plastic",
-            "Color": "#8FB8DE",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Flower",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Stem",
-          "Props": {
-            "Position": [
-              13.101,
-              0.326,
-              4.66
-            ],
-            "Size": [
-              0.08,
-              0.651,
-              0.08
-            ],
-            "Anchored": true,
-            "Material": "Plastic",
-            "Color": "#5C8A3E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        },
-        {
-          "Class": "Part",
-          "Name": "Bloom",
-          "Props": {
-            "Position": [
-              13.101,
-              0.651,
-              4.66
-            ],
-            "Size": [
-              0.42,
-              0.3,
-              0.42
-            ],
-            "Anchored": true,
-            "Shape": "Ball",
-            "Material": "Plastic",
-            "Color": "#E8785A",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Flower",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Stem",
-          "Props": {
-            "Position": [
-              10.857,
-              0.272,
-              0.938
-            ],
-            "Size": [
-              0.08,
-              0.544,
-              0.08
-            ],
-            "Anchored": true,
-            "Material": "Plastic",
-            "Color": "#5C8A3E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        },
-        {
-          "Class": "Part",
-          "Name": "Bloom",
-          "Props": {
-            "Position": [
-              10.857,
-              0.544,
-              0.938
-            ],
-            "Size": [
-              0.42,
-              0.3,
-              0.42
-            ],
-            "Anchored": true,
-            "Shape": "Ball",
-            "Material": "Plastic",
-            "Color": "#F4D35E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Flower",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Stem",
-          "Props": {
-            "Position": [
-              -1.802,
-              0.441,
-              11.554
-            ],
-            "Size": [
-              0.08,
-              0.882,
-              0.08
-            ],
-            "Anchored": true,
-            "Material": "Plastic",
-            "Color": "#5C8A3E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        },
-        {
-          "Class": "Part",
-          "Name": "Bloom",
-          "Props": {
-            "Position": [
-              -1.802,
-              0.882,
-              11.554
-            ],
-            "Size": [
-              0.42,
-              0.3,
-              0.42
-            ],
-            "Anchored": true,
-            "Shape": "Ball",
-            "Material": "Plastic",
-            "Color": "#F4D35E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
-      "Class": "Model",
-      "Name": "Flower",
-      "Children": [
-        {
-          "Class": "Part",
-          "Name": "Stem",
-          "Props": {
-            "Position": [
-              -13.255,
-              0.326,
-              -3.329
-            ],
-            "Size": [
-              0.08,
-              0.652,
-              0.08
-            ],
-            "Anchored": true,
-            "Material": "Plastic",
-            "Color": "#5C8A3E",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        },
-        {
-          "Class": "Part",
-          "Name": "Bloom",
-          "Props": {
-            "Position": [
-              -13.255,
-              0.652,
-              -3.329
-            ],
-            "Size": [
-              0.42,
-              0.3,
-              0.42
-            ],
-            "Anchored": true,
-            "Shape": "Ball",
-            "Material": "Plastic",
-            "Color": "#E8785A",
-            "CanCollide": false,
-            "CanTouch": false,
-            "CanQuery": false
-          }
-        }
-      ]
-    },
-    {
       "Class": "Part",
       "Name": "Lamp",
       "Props": {
@@ -3630,6 +652,2996 @@
         "Playing": true,
         "Volume": 0.15
       }
+    },
+    {
+      "Class": "Folder",
+      "Name": "Islands",
+      "Children": [
+        {
+          "Class": "Model",
+          "Name": "Island",
+          "Children": [
+            {
+              "Class": "MeshPart",
+              "Name": "Top",
+              "Props": {
+                "MeshId": "assets/island1_top.obj",
+                "Position": [
+                  0.509,
+                  -1.6,
+                  -0.137
+                ],
+                "Size": [
+                  46.003,
+                  3.2,
+                  49.051
+                ],
+                "Anchored": true,
+                "Material": "Grass",
+                "Color": "#7FA650",
+                "CollisionFidelity": "Precise"
+              }
+            },
+            {
+              "Class": "MeshPart",
+              "Name": "Rock",
+              "Props": {
+                "MeshId": "assets/island1_rock.obj",
+                "Position": [
+                  0.278,
+                  -15.746,
+                  -0.598
+                ],
+                "Size": [
+                  43.469,
+                  25.908,
+                  46.109
+                ],
+                "Anchored": true,
+                "Material": "Slate",
+                "Color": "#8C8478",
+                "CollisionFidelity": "Precise"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Class": "Folder",
+      "Name": "Scenery",
+      "Children": [
+        {
+          "Class": "Model",
+          "Name": "Small",
+          "Children": [
+            {
+              "Class": "MeshPart",
+              "Name": "Top",
+              "Props": {
+                "MeshId": "assets/island2_top.obj",
+                "Position": [
+                  -33.726,
+                  5.15,
+                  -38.13
+                ],
+                "Size": [
+                  18.872,
+                  1.7,
+                  18.327
+                ],
+                "Anchored": true,
+                "Material": "Grass",
+                "Color": "#7FA650",
+                "CollisionFidelity": "Precise"
+              }
+            },
+            {
+              "Class": "MeshPart",
+              "Name": "Rock",
+              "Props": {
+                "MeshId": "assets/island2_rock.obj",
+                "Position": [
+                  -33.738,
+                  -0.405,
+                  -38.206
+                ],
+                "Size": [
+                  19.069,
+                  9.715,
+                  18.361
+                ],
+                "Anchored": true,
+                "Material": "Slate",
+                "Color": "#8C8478",
+                "CollisionFidelity": "Precise"
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Small2",
+          "Children": [
+            {
+              "Class": "MeshPart",
+              "Name": "Top",
+              "Props": {
+                "MeshId": "assets/island1_top.obj",
+                "Position": [
+                  36.186,
+                  -5.0,
+                  -46.186
+                ],
+                "Size": [
+                  23.002,
+                  2.0,
+                  24.526
+                ],
+                "Anchored": true,
+                "Rotation": [
+                  0,
+                  30,
+                  0
+                ],
+                "Material": "Grass",
+                "Color": "#7FA650",
+                "CollisionFidelity": "Precise"
+              }
+            },
+            {
+              "Class": "MeshPart",
+              "Name": "Rock",
+              "Props": {
+                "MeshId": "assets/island1_rock.obj",
+                "Position": [
+                  35.971,
+                  -12.273,
+                  -46.328
+                ],
+                "Size": [
+                  21.734,
+                  12.954,
+                  23.054
+                ],
+                "Anchored": true,
+                "Rotation": [
+                  0,
+                  30,
+                  0
+                ],
+                "Material": "Slate",
+                "Color": "#8C8478",
+                "CollisionFidelity": "Precise"
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Small3",
+          "Children": [
+            {
+              "Class": "MeshPart",
+              "Name": "Top",
+              "Props": {
+                "MeshId": "assets/island2_top.obj",
+                "Position": [
+                  10.457,
+                  12.85,
+                  -88.217
+                ],
+                "Size": [
+                  31.453,
+                  2.3,
+                  30.544
+                ],
+                "Anchored": true,
+                "Material": "Grass",
+                "Color": "#7FA650",
+                "CollisionFidelity": "Precise"
+              }
+            },
+            {
+              "Class": "MeshPart",
+              "Name": "Rock",
+              "Props": {
+                "MeshId": "assets/island2_rock.obj",
+                "Position": [
+                  10.437,
+                  3.859,
+                  -88.343
+                ],
+                "Size": [
+                  31.782,
+                  16.192,
+                  30.601
+                ],
+                "Anchored": true,
+                "Material": "Slate",
+                "Color": "#8C8478",
+                "CollisionFidelity": "Precise"
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Pine",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Trunk",
+              "Props": {
+                "Position": [
+                  -9,
+                  1.85,
+                  -9
+                ],
+                "Size": [
+                  1.3499999999999999,
+                  4.5,
+                  1.3499999999999999
+                ],
+                "Anchored": true,
+                "Shape": "Cylinder",
+                "Material": "Wood",
+                "Color": "#7A5636"
+              }
+            },
+            {
+              "Class": "MeshPart",
+              "Name": "Leaves",
+              "Props": {
+                "MeshId": "assets/pine.obj",
+                "Position": [
+                  -9.134,
+                  8.942,
+                  -8.926
+                ],
+                "Size": [
+                  10.486,
+                  12.084,
+                  10.516
+                ],
+                "Anchored": true,
+                "Rotation": [
+                  0,
+                  17.377,
+                  0
+                ],
+                "Material": "Grass",
+                "Color": "#3F6B3A",
+                "CanCollide": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Pine",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Trunk",
+              "Props": {
+                "Position": [
+                  -14,
+                  1.46,
+                  -2
+                ],
+                "Size": [
+                  1.08,
+                  3.5999999999999996,
+                  1.08
+                ],
+                "Anchored": true,
+                "Shape": "Cylinder",
+                "Material": "Wood",
+                "Color": "#7A5636"
+              }
+            },
+            {
+              "Class": "MeshPart",
+              "Name": "Leaves",
+              "Props": {
+                "MeshId": "assets/pine.obj",
+                "Position": [
+                  -14.106,
+                  7.134,
+                  -1.938
+                ],
+                "Size": [
+                  8.389,
+                  9.667,
+                  8.413
+                ],
+                "Anchored": true,
+                "Rotation": [
+                  0,
+                  18.582,
+                  0
+                ],
+                "Material": "Grass",
+                "Color": "#386240",
+                "CanCollide": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Pine",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Trunk",
+              "Props": {
+                "Position": [
+                  -4,
+                  2.24,
+                  -15
+                ],
+                "Size": [
+                  1.6199999999999999,
+                  5.3999999999999995,
+                  1.6199999999999999
+                ],
+                "Anchored": true,
+                "Shape": "Cylinder",
+                "Material": "Wood",
+                "Color": "#7A5636"
+              }
+            },
+            {
+              "Class": "MeshPart",
+              "Name": "Leaves",
+              "Props": {
+                "MeshId": "assets/pine.obj",
+                "Position": [
+                  -3.924,
+                  10.75,
+                  -14.832
+                ],
+                "Size": [
+                  12.583,
+                  14.501,
+                  12.62
+                ],
+                "Anchored": true,
+                "Rotation": [
+                  0,
+                  102.824,
+                  0
+                ],
+                "Material": "Grass",
+                "Color": "#3F6B3A",
+                "CanCollide": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Pine",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Trunk",
+              "Props": {
+                "Position": [
+                  6,
+                  1.59,
+                  -14
+                ],
+                "Size": [
+                  1.17,
+                  3.9,
+                  1.17
+                ],
+                "Anchored": true,
+                "Shape": "Cylinder",
+                "Material": "Wood",
+                "Color": "#7A5636"
+              }
+            },
+            {
+              "Class": "MeshPart",
+              "Name": "Leaves",
+              "Props": {
+                "MeshId": "assets/pine.obj",
+                "Position": [
+                  6.026,
+                  7.736,
+                  -13.87
+                ],
+                "Size": [
+                  9.088,
+                  10.473,
+                  9.114
+                ],
+                "Anchored": true,
+                "Rotation": [
+                  0,
+                  89.757,
+                  0
+                ],
+                "Material": "Grass",
+                "Color": "#4A7A3E",
+                "CanCollide": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Pine",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Trunk",
+              "Props": {
+                "Position": [
+                  13,
+                  1.85,
+                  -9
+                ],
+                "Size": [
+                  1.3499999999999999,
+                  4.5,
+                  1.3499999999999999
+                ],
+                "Anchored": true,
+                "Shape": "Cylinder",
+                "Material": "Wood",
+                "Color": "#7A5636"
+              }
+            },
+            {
+              "Class": "MeshPart",
+              "Name": "Leaves",
+              "Props": {
+                "MeshId": "assets/pine.obj",
+                "Position": [
+                  13.15,
+                  8.942,
+                  -8.97
+                ],
+                "Size": [
+                  10.486,
+                  12.084,
+                  10.516
+                ],
+                "Anchored": true,
+                "Rotation": [
+                  0,
+                  157.047,
+                  0
+                ],
+                "Material": "Grass",
+                "Color": "#4A7A3E",
+                "CanCollide": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Pine",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Trunk",
+              "Props": {
+                "Position": [
+                  16,
+                  1.2,
+                  0
+                ],
+                "Size": [
+                  0.8999999999999999,
+                  3.0,
+                  0.8999999999999999
+                ],
+                "Anchored": true,
+                "Shape": "Cylinder",
+                "Material": "Wood",
+                "Color": "#7A5636"
+              }
+            },
+            {
+              "Class": "MeshPart",
+              "Name": "Leaves",
+              "Props": {
+                "MeshId": "assets/pine.obj",
+                "Position": [
+                  15.982,
+                  5.928,
+                  0.101
+                ],
+                "Size": [
+                  6.99,
+                  8.056,
+                  7.011
+                ],
+                "Anchored": true,
+                "Rotation": [
+                  0,
+                  68.346,
+                  0
+                ],
+                "Material": "Grass",
+                "Color": "#4A7A3E",
+                "CanCollide": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Pine",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Trunk",
+              "Props": {
+                "Position": [
+                  -16,
+                  1.07,
+                  -9
+                ],
+                "Size": [
+                  0.8099999999999999,
+                  2.6999999999999997,
+                  0.8099999999999999
+                ],
+                "Anchored": true,
+                "Shape": "Cylinder",
+                "Material": "Wood",
+                "Color": "#7A5636"
+              }
+            },
+            {
+              "Class": "MeshPart",
+              "Name": "Leaves",
+              "Props": {
+                "MeshId": "assets/pine.obj",
+                "Position": [
+                  -16.038,
+                  5.325,
+                  -9.084
+                ],
+                "Size": [
+                  6.291,
+                  7.25,
+                  6.31
+                ],
+                "Anchored": true,
+                "Rotation": [
+                  0,
+                  282.651,
+                  0
+                ],
+                "Material": "Grass",
+                "Color": "#4A7A3E",
+                "CanCollide": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Pine",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Trunk",
+              "Props": {
+                "Position": [
+                  -34,
+                  6.94,
+                  -38
+                ],
+                "Size": [
+                  0.72,
+                  2.4,
+                  0.72
+                ],
+                "Anchored": true,
+                "Shape": "Cylinder",
+                "Material": "Wood",
+                "Color": "#7A5636"
+              }
+            },
+            {
+              "Class": "MeshPart",
+              "Name": "Leaves",
+              "Props": {
+                "MeshId": "assets/pine.obj",
+                "Position": [
+                  -34.071,
+                  10.722,
+                  -38.041
+                ],
+                "Size": [
+                  5.592,
+                  6.445,
+                  5.609
+                ],
+                "Anchored": true,
+                "Rotation": [
+                  0,
+                  318.336,
+                  0
+                ],
+                "Material": "Grass",
+                "Color": "#386240",
+                "CanCollide": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Pine",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Trunk",
+              "Props": {
+                "Position": [
+                  38,
+                  -2.93,
+                  -47
+                ],
+                "Size": [
+                  0.8099999999999999,
+                  2.6999999999999997,
+                  0.8099999999999999
+                ],
+                "Anchored": true,
+                "Shape": "Cylinder",
+                "Material": "Wood",
+                "Color": "#7A5636"
+              }
+            },
+            {
+              "Class": "MeshPart",
+              "Name": "Leaves",
+              "Props": {
+                "MeshId": "assets/pine.obj",
+                "Position": [
+                  38.084,
+                  1.325,
+                  -46.962
+                ],
+                "Size": [
+                  6.291,
+                  7.25,
+                  6.31
+                ],
+                "Anchored": true,
+                "Rotation": [
+                  0,
+                  144.015,
+                  0
+                ],
+                "Material": "Grass",
+                "Color": "#386240",
+                "CanCollide": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Pine",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Trunk",
+              "Props": {
+                "Position": [
+                  33,
+                  -3.19,
+                  -43
+                ],
+                "Size": [
+                  0.63,
+                  2.1,
+                  0.63
+                ],
+                "Anchored": true,
+                "Shape": "Cylinder",
+                "Material": "Wood",
+                "Color": "#7A5636"
+              }
+            },
+            {
+              "Class": "MeshPart",
+              "Name": "Leaves",
+              "Props": {
+                "MeshId": "assets/pine.obj",
+                "Position": [
+                  33.062,
+                  0.12,
+                  -43.035
+                ],
+                "Size": [
+                  4.893,
+                  5.639,
+                  4.908
+                ],
+                "Anchored": true,
+                "Rotation": [
+                  0,
+                  197.722,
+                  0
+                ],
+                "Material": "Grass",
+                "Color": "#386240",
+                "CanCollide": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Pine",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Trunk",
+              "Props": {
+                "Position": [
+                  10,
+                  15.46,
+                  -88
+                ],
+                "Size": [
+                  1.08,
+                  3.5999999999999996,
+                  1.08
+                ],
+                "Anchored": true,
+                "Shape": "Cylinder",
+                "Material": "Wood",
+                "Color": "#7A5636"
+              }
+            },
+            {
+              "Class": "MeshPart",
+              "Name": "Leaves",
+              "Props": {
+                "MeshId": "assets/pine.obj",
+                "Position": [
+                  9.907,
+                  21.134,
+                  -87.92
+                ],
+                "Size": [
+                  8.389,
+                  9.667,
+                  8.413
+                ],
+                "Anchored": true,
+                "Rotation": [
+                  0,
+                  29.008,
+                  0
+                ],
+                "Material": "Grass",
+                "Color": "#386240",
+                "CanCollide": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Pine",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Trunk",
+              "Props": {
+                "Position": [
+                  4,
+                  15.07,
+                  -84
+                ],
+                "Size": [
+                  0.8099999999999999,
+                  2.6999999999999997,
+                  0.8099999999999999
+                ],
+                "Anchored": true,
+                "Shape": "Cylinder",
+                "Material": "Wood",
+                "Color": "#7A5636"
+              }
+            },
+            {
+              "Class": "MeshPart",
+              "Name": "Leaves",
+              "Props": {
+                "MeshId": "assets/pine.obj",
+                "Position": [
+                  4.086,
+                  19.325,
+                  -83.968
+                ],
+                "Size": [
+                  6.291,
+                  7.25,
+                  6.31
+                ],
+                "Anchored": true,
+                "Rotation": [
+                  0,
+                  147.919,
+                  0
+                ],
+                "Material": "Grass",
+                "Color": "#386240",
+                "CanCollide": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "MeshPart",
+          "Name": "Rock",
+          "Props": {
+            "MeshId": "assets/rock1.obj",
+            "Position": [
+              8.855,
+              0.75,
+              1.799
+            ],
+            "Size": [
+              4.957,
+              3.919,
+              4.987
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              103.035,
+              0
+            ],
+            "Material": "Slate",
+            "Color": "#948C80"
+          }
+        },
+        {
+          "Class": "MeshPart",
+          "Name": "Rock",
+          "Props": {
+            "MeshId": "assets/rock1.obj",
+            "Position": [
+              11.392,
+              0.438,
+              4.094
+            ],
+            "Size": [
+              2.86,
+              2.464,
+              2.877
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              198.039,
+              0
+            ],
+            "Material": "Slate",
+            "Color": "#948C80"
+          }
+        },
+        {
+          "Class": "MeshPart",
+          "Name": "Rock",
+          "Props": {
+            "MeshId": "assets/rock1.obj",
+            "Position": [
+              -11.151,
+              0.544,
+              5.9
+            ],
+            "Size": [
+              3.623,
+              2.698,
+              3.644
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              123.719,
+              0
+            ],
+            "Material": "Slate",
+            "Color": "#948C80"
+          }
+        },
+        {
+          "Class": "MeshPart",
+          "Name": "Rock",
+          "Props": {
+            "MeshId": "assets/rock2.obj",
+            "Position": [
+              -2.063,
+              0.281,
+              -6.046
+            ],
+            "Size": [
+              2.504,
+              1.507,
+              2.398
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              265.948,
+              0
+            ],
+            "Material": "Slate",
+            "Color": "#948C80"
+          }
+        },
+        {
+          "Class": "Model",
+          "Name": "Flower",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Stem",
+              "Props": {
+                "Position": [
+                  -6.011,
+                  0.298,
+                  -6.551
+                ],
+                "Size": [
+                  0.08,
+                  0.595,
+                  0.08
+                ],
+                "Anchored": true,
+                "Material": "Plastic",
+                "Color": "#5C8A3E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            },
+            {
+              "Class": "Part",
+              "Name": "Bloom",
+              "Props": {
+                "Position": [
+                  -6.011,
+                  0.595,
+                  -6.551
+                ],
+                "Size": [
+                  0.42,
+                  0.3,
+                  0.42
+                ],
+                "Anchored": true,
+                "Shape": "Ball",
+                "Material": "Plastic",
+                "Color": "#8FB8DE",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Flower",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Stem",
+              "Props": {
+                "Position": [
+                  -9.645,
+                  0.283,
+                  -1.613
+                ],
+                "Size": [
+                  0.08,
+                  0.567,
+                  0.08
+                ],
+                "Anchored": true,
+                "Material": "Plastic",
+                "Color": "#5C8A3E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            },
+            {
+              "Class": "Part",
+              "Name": "Bloom",
+              "Props": {
+                "Position": [
+                  -9.645,
+                  0.567,
+                  -1.613
+                ],
+                "Size": [
+                  0.42,
+                  0.3,
+                  0.42
+                ],
+                "Anchored": true,
+                "Shape": "Ball",
+                "Material": "Plastic",
+                "Color": "#F8F4EC",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Flower",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Stem",
+              "Props": {
+                "Position": [
+                  10.334,
+                  0.412,
+                  7.277
+                ],
+                "Size": [
+                  0.08,
+                  0.825,
+                  0.08
+                ],
+                "Anchored": true,
+                "Material": "Plastic",
+                "Color": "#5C8A3E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            },
+            {
+              "Class": "Part",
+              "Name": "Bloom",
+              "Props": {
+                "Position": [
+                  10.334,
+                  0.825,
+                  7.277
+                ],
+                "Size": [
+                  0.42,
+                  0.3,
+                  0.42
+                ],
+                "Anchored": true,
+                "Shape": "Ball",
+                "Material": "Plastic",
+                "Color": "#F8F4EC",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Flower",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Stem",
+              "Props": {
+                "Position": [
+                  -9.048,
+                  0.402,
+                  4.767
+                ],
+                "Size": [
+                  0.08,
+                  0.804,
+                  0.08
+                ],
+                "Anchored": true,
+                "Material": "Plastic",
+                "Color": "#5C8A3E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            },
+            {
+              "Class": "Part",
+              "Name": "Bloom",
+              "Props": {
+                "Position": [
+                  -9.048,
+                  0.804,
+                  4.767
+                ],
+                "Size": [
+                  0.42,
+                  0.3,
+                  0.42
+                ],
+                "Anchored": true,
+                "Shape": "Ball",
+                "Material": "Plastic",
+                "Color": "#8FB8DE",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Flower",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Stem",
+              "Props": {
+                "Position": [
+                  4.602,
+                  0.268,
+                  7.529
+                ],
+                "Size": [
+                  0.08,
+                  0.536,
+                  0.08
+                ],
+                "Anchored": true,
+                "Material": "Plastic",
+                "Color": "#5C8A3E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            },
+            {
+              "Class": "Part",
+              "Name": "Bloom",
+              "Props": {
+                "Position": [
+                  4.602,
+                  0.536,
+                  7.529
+                ],
+                "Size": [
+                  0.42,
+                  0.3,
+                  0.42
+                ],
+                "Anchored": true,
+                "Shape": "Ball",
+                "Material": "Plastic",
+                "Color": "#E8785A",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Flower",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Stem",
+              "Props": {
+                "Position": [
+                  -8.707,
+                  0.324,
+                  -1.171
+                ],
+                "Size": [
+                  0.08,
+                  0.647,
+                  0.08
+                ],
+                "Anchored": true,
+                "Material": "Plastic",
+                "Color": "#5C8A3E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            },
+            {
+              "Class": "Part",
+              "Name": "Bloom",
+              "Props": {
+                "Position": [
+                  -8.707,
+                  0.647,
+                  -1.171
+                ],
+                "Size": [
+                  0.42,
+                  0.3,
+                  0.42
+                ],
+                "Anchored": true,
+                "Shape": "Ball",
+                "Material": "Plastic",
+                "Color": "#F8F4EC",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Flower",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Stem",
+              "Props": {
+                "Position": [
+                  10.757,
+                  0.333,
+                  -7.269
+                ],
+                "Size": [
+                  0.08,
+                  0.665,
+                  0.08
+                ],
+                "Anchored": true,
+                "Material": "Plastic",
+                "Color": "#5C8A3E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            },
+            {
+              "Class": "Part",
+              "Name": "Bloom",
+              "Props": {
+                "Position": [
+                  10.757,
+                  0.665,
+                  -7.269
+                ],
+                "Size": [
+                  0.42,
+                  0.3,
+                  0.42
+                ],
+                "Anchored": true,
+                "Shape": "Ball",
+                "Material": "Plastic",
+                "Color": "#8FB8DE",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Flower",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Stem",
+              "Props": {
+                "Position": [
+                  -0.214,
+                  0.304,
+                  -5.512
+                ],
+                "Size": [
+                  0.08,
+                  0.608,
+                  0.08
+                ],
+                "Anchored": true,
+                "Material": "Plastic",
+                "Color": "#5C8A3E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            },
+            {
+              "Class": "Part",
+              "Name": "Bloom",
+              "Props": {
+                "Position": [
+                  -0.214,
+                  0.608,
+                  -5.512
+                ],
+                "Size": [
+                  0.42,
+                  0.3,
+                  0.42
+                ],
+                "Anchored": true,
+                "Shape": "Ball",
+                "Material": "Plastic",
+                "Color": "#F4D35E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Flower",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Stem",
+              "Props": {
+                "Position": [
+                  -12.427,
+                  0.322,
+                  2.164
+                ],
+                "Size": [
+                  0.08,
+                  0.644,
+                  0.08
+                ],
+                "Anchored": true,
+                "Material": "Plastic",
+                "Color": "#5C8A3E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            },
+            {
+              "Class": "Part",
+              "Name": "Bloom",
+              "Props": {
+                "Position": [
+                  -12.427,
+                  0.644,
+                  2.164
+                ],
+                "Size": [
+                  0.42,
+                  0.3,
+                  0.42
+                ],
+                "Anchored": true,
+                "Shape": "Ball",
+                "Material": "Plastic",
+                "Color": "#F8F4EC",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Flower",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Stem",
+              "Props": {
+                "Position": [
+                  12.978,
+                  0.327,
+                  10.531
+                ],
+                "Size": [
+                  0.08,
+                  0.654,
+                  0.08
+                ],
+                "Anchored": true,
+                "Material": "Plastic",
+                "Color": "#5C8A3E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            },
+            {
+              "Class": "Part",
+              "Name": "Bloom",
+              "Props": {
+                "Position": [
+                  12.978,
+                  0.654,
+                  10.531
+                ],
+                "Size": [
+                  0.42,
+                  0.3,
+                  0.42
+                ],
+                "Anchored": true,
+                "Shape": "Ball",
+                "Material": "Plastic",
+                "Color": "#8FB8DE",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Flower",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Stem",
+              "Props": {
+                "Position": [
+                  -8.328,
+                  0.413,
+                  5.816
+                ],
+                "Size": [
+                  0.08,
+                  0.826,
+                  0.08
+                ],
+                "Anchored": true,
+                "Material": "Plastic",
+                "Color": "#5C8A3E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            },
+            {
+              "Class": "Part",
+              "Name": "Bloom",
+              "Props": {
+                "Position": [
+                  -8.328,
+                  0.826,
+                  5.816
+                ],
+                "Size": [
+                  0.42,
+                  0.3,
+                  0.42
+                ],
+                "Anchored": true,
+                "Shape": "Ball",
+                "Material": "Plastic",
+                "Color": "#F4D35E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Flower",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Stem",
+              "Props": {
+                "Position": [
+                  7.457,
+                  0.403,
+                  9.665
+                ],
+                "Size": [
+                  0.08,
+                  0.805,
+                  0.08
+                ],
+                "Anchored": true,
+                "Material": "Plastic",
+                "Color": "#5C8A3E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            },
+            {
+              "Class": "Part",
+              "Name": "Bloom",
+              "Props": {
+                "Position": [
+                  7.457,
+                  0.805,
+                  9.665
+                ],
+                "Size": [
+                  0.42,
+                  0.3,
+                  0.42
+                ],
+                "Anchored": true,
+                "Shape": "Ball",
+                "Material": "Plastic",
+                "Color": "#8FB8DE",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Flower",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Stem",
+              "Props": {
+                "Position": [
+                  11.244,
+                  0.265,
+                  -0.307
+                ],
+                "Size": [
+                  0.08,
+                  0.529,
+                  0.08
+                ],
+                "Anchored": true,
+                "Material": "Plastic",
+                "Color": "#5C8A3E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            },
+            {
+              "Class": "Part",
+              "Name": "Bloom",
+              "Props": {
+                "Position": [
+                  11.244,
+                  0.529,
+                  -0.307
+                ],
+                "Size": [
+                  0.42,
+                  0.3,
+                  0.42
+                ],
+                "Anchored": true,
+                "Shape": "Ball",
+                "Material": "Plastic",
+                "Color": "#8FB8DE",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Flower",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Stem",
+              "Props": {
+                "Position": [
+                  8.046,
+                  0.272,
+                  0.556
+                ],
+                "Size": [
+                  0.08,
+                  0.544,
+                  0.08
+                ],
+                "Anchored": true,
+                "Material": "Plastic",
+                "Color": "#5C8A3E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            },
+            {
+              "Class": "Part",
+              "Name": "Bloom",
+              "Props": {
+                "Position": [
+                  8.046,
+                  0.544,
+                  0.556
+                ],
+                "Size": [
+                  0.42,
+                  0.3,
+                  0.42
+                ],
+                "Anchored": true,
+                "Shape": "Ball",
+                "Material": "Plastic",
+                "Color": "#F8F4EC",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Flower",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Stem",
+              "Props": {
+                "Position": [
+                  9.339,
+                  0.272,
+                  15.198
+                ],
+                "Size": [
+                  0.08,
+                  0.544,
+                  0.08
+                ],
+                "Anchored": true,
+                "Material": "Plastic",
+                "Color": "#5C8A3E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            },
+            {
+              "Class": "Part",
+              "Name": "Bloom",
+              "Props": {
+                "Position": [
+                  9.339,
+                  0.544,
+                  15.198
+                ],
+                "Size": [
+                  0.42,
+                  0.3,
+                  0.42
+                ],
+                "Anchored": true,
+                "Shape": "Ball",
+                "Material": "Plastic",
+                "Color": "#8FB8DE",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Flower",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Stem",
+              "Props": {
+                "Position": [
+                  12.444,
+                  0.25,
+                  9.355
+                ],
+                "Size": [
+                  0.08,
+                  0.501,
+                  0.08
+                ],
+                "Anchored": true,
+                "Material": "Plastic",
+                "Color": "#5C8A3E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            },
+            {
+              "Class": "Part",
+              "Name": "Bloom",
+              "Props": {
+                "Position": [
+                  12.444,
+                  0.501,
+                  9.355
+                ],
+                "Size": [
+                  0.42,
+                  0.3,
+                  0.42
+                ],
+                "Anchored": true,
+                "Shape": "Ball",
+                "Material": "Plastic",
+                "Color": "#F8F4EC",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Flower",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Stem",
+              "Props": {
+                "Position": [
+                  1.73,
+                  0.379,
+                  17.634
+                ],
+                "Size": [
+                  0.08,
+                  0.758,
+                  0.08
+                ],
+                "Anchored": true,
+                "Material": "Plastic",
+                "Color": "#5C8A3E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            },
+            {
+              "Class": "Part",
+              "Name": "Bloom",
+              "Props": {
+                "Position": [
+                  1.73,
+                  0.758,
+                  17.634
+                ],
+                "Size": [
+                  0.42,
+                  0.3,
+                  0.42
+                ],
+                "Anchored": true,
+                "Shape": "Ball",
+                "Material": "Plastic",
+                "Color": "#E8785A",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Flower",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Stem",
+              "Props": {
+                "Position": [
+                  12.611,
+                  0.356,
+                  -1.074
+                ],
+                "Size": [
+                  0.08,
+                  0.711,
+                  0.08
+                ],
+                "Anchored": true,
+                "Material": "Plastic",
+                "Color": "#5C8A3E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            },
+            {
+              "Class": "Part",
+              "Name": "Bloom",
+              "Props": {
+                "Position": [
+                  12.611,
+                  0.711,
+                  -1.074
+                ],
+                "Size": [
+                  0.42,
+                  0.3,
+                  0.42
+                ],
+                "Anchored": true,
+                "Shape": "Ball",
+                "Material": "Plastic",
+                "Color": "#8FB8DE",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Flower",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Stem",
+              "Props": {
+                "Position": [
+                  -1.755,
+                  0.264,
+                  -3.204
+                ],
+                "Size": [
+                  0.08,
+                  0.528,
+                  0.08
+                ],
+                "Anchored": true,
+                "Material": "Plastic",
+                "Color": "#5C8A3E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            },
+            {
+              "Class": "Part",
+              "Name": "Bloom",
+              "Props": {
+                "Position": [
+                  -1.755,
+                  0.528,
+                  -3.204
+                ],
+                "Size": [
+                  0.42,
+                  0.3,
+                  0.42
+                ],
+                "Anchored": true,
+                "Shape": "Ball",
+                "Material": "Plastic",
+                "Color": "#F8F4EC",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Flower",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Stem",
+              "Props": {
+                "Position": [
+                  -5.909,
+                  0.37,
+                  7.022
+                ],
+                "Size": [
+                  0.08,
+                  0.74,
+                  0.08
+                ],
+                "Anchored": true,
+                "Material": "Plastic",
+                "Color": "#5C8A3E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            },
+            {
+              "Class": "Part",
+              "Name": "Bloom",
+              "Props": {
+                "Position": [
+                  -5.909,
+                  0.74,
+                  7.022
+                ],
+                "Size": [
+                  0.42,
+                  0.3,
+                  0.42
+                ],
+                "Anchored": true,
+                "Shape": "Ball",
+                "Material": "Plastic",
+                "Color": "#F4D35E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Flower",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Stem",
+              "Props": {
+                "Position": [
+                  -15.925,
+                  0.306,
+                  -1.792
+                ],
+                "Size": [
+                  0.08,
+                  0.611,
+                  0.08
+                ],
+                "Anchored": true,
+                "Material": "Plastic",
+                "Color": "#5C8A3E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            },
+            {
+              "Class": "Part",
+              "Name": "Bloom",
+              "Props": {
+                "Position": [
+                  -15.925,
+                  0.611,
+                  -1.792
+                ],
+                "Size": [
+                  0.42,
+                  0.3,
+                  0.42
+                ],
+                "Anchored": true,
+                "Shape": "Ball",
+                "Material": "Plastic",
+                "Color": "#E8785A",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Flower",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Stem",
+              "Props": {
+                "Position": [
+                  -9.507,
+                  0.345,
+                  -10.137
+                ],
+                "Size": [
+                  0.08,
+                  0.69,
+                  0.08
+                ],
+                "Anchored": true,
+                "Material": "Plastic",
+                "Color": "#5C8A3E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            },
+            {
+              "Class": "Part",
+              "Name": "Bloom",
+              "Props": {
+                "Position": [
+                  -9.507,
+                  0.69,
+                  -10.137
+                ],
+                "Size": [
+                  0.42,
+                  0.3,
+                  0.42
+                ],
+                "Anchored": true,
+                "Shape": "Ball",
+                "Material": "Plastic",
+                "Color": "#F8F4EC",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Flower",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Stem",
+              "Props": {
+                "Position": [
+                  -2.686,
+                  0.332,
+                  1.188
+                ],
+                "Size": [
+                  0.08,
+                  0.665,
+                  0.08
+                ],
+                "Anchored": true,
+                "Material": "Plastic",
+                "Color": "#5C8A3E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            },
+            {
+              "Class": "Part",
+              "Name": "Bloom",
+              "Props": {
+                "Position": [
+                  -2.686,
+                  0.665,
+                  1.188
+                ],
+                "Size": [
+                  0.42,
+                  0.3,
+                  0.42
+                ],
+                "Anchored": true,
+                "Shape": "Ball",
+                "Material": "Plastic",
+                "Color": "#E8785A",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Flower",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Stem",
+              "Props": {
+                "Position": [
+                  6.794,
+                  0.427,
+                  4.46
+                ],
+                "Size": [
+                  0.08,
+                  0.854,
+                  0.08
+                ],
+                "Anchored": true,
+                "Material": "Plastic",
+                "Color": "#5C8A3E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            },
+            {
+              "Class": "Part",
+              "Name": "Bloom",
+              "Props": {
+                "Position": [
+                  6.794,
+                  0.854,
+                  4.46
+                ],
+                "Size": [
+                  0.42,
+                  0.3,
+                  0.42
+                ],
+                "Anchored": true,
+                "Shape": "Ball",
+                "Material": "Plastic",
+                "Color": "#8FB8DE",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Flower",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Stem",
+              "Props": {
+                "Position": [
+                  6.835,
+                  0.335,
+                  5.816
+                ],
+                "Size": [
+                  0.08,
+                  0.67,
+                  0.08
+                ],
+                "Anchored": true,
+                "Material": "Plastic",
+                "Color": "#5C8A3E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            },
+            {
+              "Class": "Part",
+              "Name": "Bloom",
+              "Props": {
+                "Position": [
+                  6.835,
+                  0.67,
+                  5.816
+                ],
+                "Size": [
+                  0.42,
+                  0.3,
+                  0.42
+                ],
+                "Anchored": true,
+                "Shape": "Ball",
+                "Material": "Plastic",
+                "Color": "#E8785A",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Flower",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Stem",
+              "Props": {
+                "Position": [
+                  0.442,
+                  0.318,
+                  4.996
+                ],
+                "Size": [
+                  0.08,
+                  0.635,
+                  0.08
+                ],
+                "Anchored": true,
+                "Material": "Plastic",
+                "Color": "#5C8A3E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            },
+            {
+              "Class": "Part",
+              "Name": "Bloom",
+              "Props": {
+                "Position": [
+                  0.442,
+                  0.635,
+                  4.996
+                ],
+                "Size": [
+                  0.42,
+                  0.3,
+                  0.42
+                ],
+                "Anchored": true,
+                "Shape": "Ball",
+                "Material": "Plastic",
+                "Color": "#8FB8DE",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Flower",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Stem",
+              "Props": {
+                "Position": [
+                  -6.688,
+                  0.251,
+                  9.866
+                ],
+                "Size": [
+                  0.08,
+                  0.503,
+                  0.08
+                ],
+                "Anchored": true,
+                "Material": "Plastic",
+                "Color": "#5C8A3E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            },
+            {
+              "Class": "Part",
+              "Name": "Bloom",
+              "Props": {
+                "Position": [
+                  -6.688,
+                  0.503,
+                  9.866
+                ],
+                "Size": [
+                  0.42,
+                  0.3,
+                  0.42
+                ],
+                "Anchored": true,
+                "Shape": "Ball",
+                "Material": "Plastic",
+                "Color": "#E8785A",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Flower",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Stem",
+              "Props": {
+                "Position": [
+                  -0.823,
+                  0.291,
+                  -9.624
+                ],
+                "Size": [
+                  0.08,
+                  0.582,
+                  0.08
+                ],
+                "Anchored": true,
+                "Material": "Plastic",
+                "Color": "#5C8A3E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            },
+            {
+              "Class": "Part",
+              "Name": "Bloom",
+              "Props": {
+                "Position": [
+                  -0.823,
+                  0.582,
+                  -9.624
+                ],
+                "Size": [
+                  0.42,
+                  0.3,
+                  0.42
+                ],
+                "Anchored": true,
+                "Shape": "Ball",
+                "Material": "Plastic",
+                "Color": "#F8F4EC",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Flower",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Stem",
+              "Props": {
+                "Position": [
+                  -5.602,
+                  0.296,
+                  15.754
+                ],
+                "Size": [
+                  0.08,
+                  0.592,
+                  0.08
+                ],
+                "Anchored": true,
+                "Material": "Plastic",
+                "Color": "#5C8A3E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            },
+            {
+              "Class": "Part",
+              "Name": "Bloom",
+              "Props": {
+                "Position": [
+                  -5.602,
+                  0.592,
+                  15.754
+                ],
+                "Size": [
+                  0.42,
+                  0.3,
+                  0.42
+                ],
+                "Anchored": true,
+                "Shape": "Ball",
+                "Material": "Plastic",
+                "Color": "#F8F4EC",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Flower",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Stem",
+              "Props": {
+                "Position": [
+                  -1.445,
+                  0.272,
+                  17.398
+                ],
+                "Size": [
+                  0.08,
+                  0.544,
+                  0.08
+                ],
+                "Anchored": true,
+                "Material": "Plastic",
+                "Color": "#5C8A3E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            },
+            {
+              "Class": "Part",
+              "Name": "Bloom",
+              "Props": {
+                "Position": [
+                  -1.445,
+                  0.544,
+                  17.398
+                ],
+                "Size": [
+                  0.42,
+                  0.3,
+                  0.42
+                ],
+                "Anchored": true,
+                "Shape": "Ball",
+                "Material": "Plastic",
+                "Color": "#8FB8DE",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Flower",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Stem",
+              "Props": {
+                "Position": [
+                  -11.978,
+                  0.347,
+                  -7.882
+                ],
+                "Size": [
+                  0.08,
+                  0.694,
+                  0.08
+                ],
+                "Anchored": true,
+                "Material": "Plastic",
+                "Color": "#5C8A3E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            },
+            {
+              "Class": "Part",
+              "Name": "Bloom",
+              "Props": {
+                "Position": [
+                  -11.978,
+                  0.694,
+                  -7.882
+                ],
+                "Size": [
+                  0.42,
+                  0.3,
+                  0.42
+                ],
+                "Anchored": true,
+                "Shape": "Ball",
+                "Material": "Plastic",
+                "Color": "#F4D35E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Flower",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Stem",
+              "Props": {
+                "Position": [
+                  5.946,
+                  0.329,
+                  -0.003
+                ],
+                "Size": [
+                  0.08,
+                  0.657,
+                  0.08
+                ],
+                "Anchored": true,
+                "Material": "Plastic",
+                "Color": "#5C8A3E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            },
+            {
+              "Class": "Part",
+              "Name": "Bloom",
+              "Props": {
+                "Position": [
+                  5.946,
+                  0.657,
+                  -0.003
+                ],
+                "Size": [
+                  0.42,
+                  0.3,
+                  0.42
+                ],
+                "Anchored": true,
+                "Shape": "Ball",
+                "Material": "Plastic",
+                "Color": "#F8F4EC",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Flower",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Stem",
+              "Props": {
+                "Position": [
+                  12.523,
+                  0.333,
+                  3.872
+                ],
+                "Size": [
+                  0.08,
+                  0.666,
+                  0.08
+                ],
+                "Anchored": true,
+                "Material": "Plastic",
+                "Color": "#5C8A3E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            },
+            {
+              "Class": "Part",
+              "Name": "Bloom",
+              "Props": {
+                "Position": [
+                  12.523,
+                  0.666,
+                  3.872
+                ],
+                "Size": [
+                  0.42,
+                  0.3,
+                  0.42
+                ],
+                "Anchored": true,
+                "Shape": "Ball",
+                "Material": "Plastic",
+                "Color": "#F4D35E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Flower",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Stem",
+              "Props": {
+                "Position": [
+                  4.43,
+                  0.392,
+                  12.065
+                ],
+                "Size": [
+                  0.08,
+                  0.785,
+                  0.08
+                ],
+                "Anchored": true,
+                "Material": "Plastic",
+                "Color": "#5C8A3E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            },
+            {
+              "Class": "Part",
+              "Name": "Bloom",
+              "Props": {
+                "Position": [
+                  4.43,
+                  0.785,
+                  12.065
+                ],
+                "Size": [
+                  0.42,
+                  0.3,
+                  0.42
+                ],
+                "Anchored": true,
+                "Shape": "Ball",
+                "Material": "Plastic",
+                "Color": "#E8785A",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Flower",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Stem",
+              "Props": {
+                "Position": [
+                  -1.813,
+                  0.436,
+                  -14.279
+                ],
+                "Size": [
+                  0.08,
+                  0.873,
+                  0.08
+                ],
+                "Anchored": true,
+                "Material": "Plastic",
+                "Color": "#5C8A3E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            },
+            {
+              "Class": "Part",
+              "Name": "Bloom",
+              "Props": {
+                "Position": [
+                  -1.813,
+                  0.873,
+                  -14.279
+                ],
+                "Size": [
+                  0.42,
+                  0.3,
+                  0.42
+                ],
+                "Anchored": true,
+                "Shape": "Ball",
+                "Material": "Plastic",
+                "Color": "#E8785A",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Flower",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Stem",
+              "Props": {
+                "Position": [
+                  4.831,
+                  0.355,
+                  14.335
+                ],
+                "Size": [
+                  0.08,
+                  0.71,
+                  0.08
+                ],
+                "Anchored": true,
+                "Material": "Plastic",
+                "Color": "#5C8A3E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            },
+            {
+              "Class": "Part",
+              "Name": "Bloom",
+              "Props": {
+                "Position": [
+                  4.831,
+                  0.71,
+                  14.335
+                ],
+                "Size": [
+                  0.42,
+                  0.3,
+                  0.42
+                ],
+                "Anchored": true,
+                "Shape": "Ball",
+                "Material": "Plastic",
+                "Color": "#8FB8DE",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Flower",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Stem",
+              "Props": {
+                "Position": [
+                  13.101,
+                  0.326,
+                  4.66
+                ],
+                "Size": [
+                  0.08,
+                  0.651,
+                  0.08
+                ],
+                "Anchored": true,
+                "Material": "Plastic",
+                "Color": "#5C8A3E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            },
+            {
+              "Class": "Part",
+              "Name": "Bloom",
+              "Props": {
+                "Position": [
+                  13.101,
+                  0.651,
+                  4.66
+                ],
+                "Size": [
+                  0.42,
+                  0.3,
+                  0.42
+                ],
+                "Anchored": true,
+                "Shape": "Ball",
+                "Material": "Plastic",
+                "Color": "#E8785A",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Flower",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Stem",
+              "Props": {
+                "Position": [
+                  10.857,
+                  0.272,
+                  0.938
+                ],
+                "Size": [
+                  0.08,
+                  0.544,
+                  0.08
+                ],
+                "Anchored": true,
+                "Material": "Plastic",
+                "Color": "#5C8A3E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            },
+            {
+              "Class": "Part",
+              "Name": "Bloom",
+              "Props": {
+                "Position": [
+                  10.857,
+                  0.544,
+                  0.938
+                ],
+                "Size": [
+                  0.42,
+                  0.3,
+                  0.42
+                ],
+                "Anchored": true,
+                "Shape": "Ball",
+                "Material": "Plastic",
+                "Color": "#F4D35E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Flower",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Stem",
+              "Props": {
+                "Position": [
+                  -1.802,
+                  0.441,
+                  11.554
+                ],
+                "Size": [
+                  0.08,
+                  0.882,
+                  0.08
+                ],
+                "Anchored": true,
+                "Material": "Plastic",
+                "Color": "#5C8A3E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            },
+            {
+              "Class": "Part",
+              "Name": "Bloom",
+              "Props": {
+                "Position": [
+                  -1.802,
+                  0.882,
+                  11.554
+                ],
+                "Size": [
+                  0.42,
+                  0.3,
+                  0.42
+                ],
+                "Anchored": true,
+                "Shape": "Ball",
+                "Material": "Plastic",
+                "Color": "#F4D35E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Model",
+          "Name": "Flower",
+          "Children": [
+            {
+              "Class": "Part",
+              "Name": "Stem",
+              "Props": {
+                "Position": [
+                  -13.255,
+                  0.326,
+                  -3.329
+                ],
+                "Size": [
+                  0.08,
+                  0.652,
+                  0.08
+                ],
+                "Anchored": true,
+                "Material": "Plastic",
+                "Color": "#5C8A3E",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            },
+            {
+              "Class": "Part",
+              "Name": "Bloom",
+              "Props": {
+                "Position": [
+                  -13.255,
+                  0.652,
+                  -3.329
+                ],
+                "Size": [
+                  0.42,
+                  0.3,
+                  0.42
+                ],
+                "Anchored": true,
+                "Shape": "Ball",
+                "Material": "Plastic",
+                "Color": "#E8785A",
+                "CanCollide": false,
+                "CanTouch": false,
+                "CanQuery": false
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }

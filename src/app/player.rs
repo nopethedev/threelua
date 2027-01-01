@@ -28,7 +28,7 @@ pub fn save_dir() -> Option<std::path::PathBuf> {
     base.map(|b| b.join("ThreeLua").join("saves"))
 }
 
-/// Cursor capture and shape, shared with the editor's play mode.
+/// Cursor capture and shape.
 #[derive(Default)]
 pub struct Cursor {
     grabbed: bool,
@@ -37,10 +37,11 @@ pub struct Cursor {
     pub at: Vec2,
 }
 impl Cursor {
-    pub fn update(&mut self, win: &Window, want_grab: bool, hide: bool, hand: bool) {
-        if want_grab != self.grabbed {
-            self.grabbed = want_grab;
-            if want_grab {
+    /// Holds the cursor in place, or lets it go where it was.
+    pub fn grab(&mut self, win: &Window, want: bool) {
+        if want != self.grabbed {
+            self.grabbed = want;
+            if want {
                 // Not every system can lock the cursor in place; confining it is the next best.
                 if win.set_cursor_grab(CursorGrabMode::Locked).is_err() {
                     let _ = win.set_cursor_grab(CursorGrabMode::Confined);
@@ -50,6 +51,9 @@ impl Cursor {
                 let _ = win.set_cursor_position(PhysicalPosition::new(self.at.x, self.at.y));
             }
         }
+    }
+    pub fn update(&mut self, win: &Window, want_grab: bool, hide: bool, hand: bool) {
+        self.grab(win, want_grab);
         let hide = hide || want_grab;
         if hide != self.hidden {
             self.hidden = hide;

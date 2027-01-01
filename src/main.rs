@@ -1,7 +1,10 @@
-//! Command line entry point.
+//! Command line entry point. The same program is the editor, the player and, with a game
+//! attached to its end, a published game.
+#![cfg_attr(windows, windows_subsystem = "windows")]
 use anyhow::{bail, Context, Result};
 use std::path::{Path, PathBuf};
-use threelua::{app::player, play, project::Project};
+use threelua::app::{self, player};
+use threelua::{editor, play, project, project::Project, schema::P, template};
 
 const HELP: &str = "ThreeLua - 3D game engine scripted in Lua
 
@@ -19,6 +22,7 @@ const HELP: &str = "ThreeLua - 3D game engine scripted in Lua
   threelua docs <folder>                 write the Lua API reference
   threelua version
 
+Without arguments the editor opens with its start screen.
 run also takes --scene, --fullscreen, --size and --quality.";
 
 struct Args {
@@ -68,15 +72,123 @@ fn open(path: &Path) -> Result<Project> {
     Ok(p)
 }
 
+/// A windowed Windows program starts without a console; borrow the one it was started from.
+fn attach_console() {
+    #[cfg(windows)]
+    unsafe {
+        use windows_sys::Win32::System::Console::*;
+        let h = GetStdHandle(STD_OUTPUT_HANDLE);
+        if h.is_null() || h as isize == -1 {
+            AttachConsole(ATTACH_PARENT_PROCESS);
+        }
+    }
+}
 fn main() {
+    attach_console();
+    let typed = std::env::args().len() > 1;
     if let Err(e) = real_main() {
-        eprintln!("error: {e:#}");
+        if typed {
+            eprintln!("error: {e:#}");
+        } else {
+            app::alert(&format!("{e:#}"));
+        }
         std::process::exit(1);
     }
 }
+fn play(project: Project, a: &Args) -> Result<()> {
+    player::run(player::Setup {
+        project,
+        scene: a.opt("scene").map(String::from),
+        fullscreen: a.opt("fullscreen").is_some(),
+        size: a.opt("size").map(|_| a.size((0, 0))).transpose()?,
+        quality: a.opt("quality").map(String::from),
+    })
+}
+/// Problems found without running anything.
+fn check(p: &Project) -> Vec<String> {
+    let mut out = vec![];
+    let d = &p.dom;
+    if d.find(d.scenes, &p.settings.start_scene).is_none() {
+        out.push(format!("the start scene \"{}\" does not exist", p.settings.start_scene));
+    }
+    d.walk(d.root, &mut |id, i| {
+        if let Some(s) = i.try_get(P::Source) {
+            let threelua::types::Value::Str(s) = s else { return };
+            if let Some((line, e)) = threelua::lua::check_syntax(s) {
+                out.push(format!("{}:{line}: {e}", d.path(id)));
+            }
+        }
+        for (def, v) in i.props() {
+            let threelua::types::Value::Str(s) = v else { continue };
+            if s.starts_with("assets/") && !matches!(def.id, P::Source | P::Text) && !p.files.exists(s) {
+                out.push(format!("{}.{}: the file {s} does not exist", d.path(id), def.id.name()));
+            }
+        }
+    });
+    out
+}
 fn real_main() -> Result<()> {
-    let a = Args::parse(std::env::args().skip(1).collect())?;
-    match a.free.first().map(|s| s.as_str()).unwrap_or("help") {
+    let a = Args::parse(std::env::args().skip(1).collect());
+    if let Some(files) = project::embedded(&std::env::current_exe()?)? {
+        let (p, _) = Project::load(files)?;
+        return play(p, &a.unwrap_or(Args { free: vec![], opts: vec![] }));
+    }
+    let a = a?;
+    match a.free.first().map(|s| s.as_str()).unwrap_or("editor") {
+        "new" => {
+            let f = a.folder()?;
+            let name = f.file_name().context("name the new folder")?.to_string_lossy().to_string();
+            template::create_at(&f, &name)?;
+            println!("Created {}\n\n  threelua editor {0}\n  threelua run {0}", f.display());
+        }
+        "editor" => editor::window::run(a.free.get(1).map(PathBuf::from))?,
+        "run" => play(open(&a.folder()?)?, &a)?,
+        "build" => {
+            let f = a.folder()?;
+            let p = open(&f)?;
+            let bad = check(&p);
+            if !bad.is_empty() {
+                bail!("fix these first:\n  {}", bad.join("\n  "));
+            }
+            let rt = match a.opt("runtime") {
+                Some(r) => PathBuf::from(r),
+                None => std::env::current_exe()?,
+            };
+            let exe = rt.extension().is_some_and(|e| e.eq_ignore_ascii_case("exe"));
+            let n = editor::file_name(&p.settings.name);
+            let out = a.opt("out").map(PathBuf::from).unwrap_or_else(|| f.join("build").join(if exe { format!("{n}.exe") } else { n }));
+            let size = project::publish(&f, &rt, &out)?;
+            println!("{} ({:.1} MB)", out.display(), size as f64 / 1e6);
+        }
+        "check" => {
+            let p = open(&a.folder()?)?;
+            let bad = check(&p);
+            bad.iter().for_each(|b| println!("{b}"));
+            if !bad.is_empty() {
+                bail!("{} problem{}", bad.len(), if bad.len() == 1 { "" } else { "s" });
+            }
+            println!("No problems in {} objects", p.dom.count());
+        }
+        "test" => {
+            let p = open(&a.folder()?)?;
+            let all: Vec<String> = p.dom.children(p.dom.scenes).iter().map(|s| p.dom.get(*s).unwrap().name.to_string()).collect();
+            let scenes = a.opt("scene").map(|s| vec![s.to_string()]).unwrap_or(all);
+            let (mut errors, secs) = (0, a.num("seconds", 5.0)?);
+            for s in scenes {
+                let mut h = play::Headless::new(&p, Some(s.clone()), (1280, 720))?;
+                h.run(secs);
+                h.log.iter().for_each(|l| println!("{}", play::format_log(l)));
+                println!("{s}: {} errors in {secs} simulated seconds", h.errors());
+                errors += h.errors();
+            }
+            if errors > 0 {
+                bail!("{errors} script errors");
+            }
+        }
+        "docs" => {
+            let n = threelua::docs::write(&a.folder()?)?;
+            println!("Wrote {n} pages");
+        }
         "screenshot" => {
             let mut p = open(&a.folder()?)?;
             if let Some(s) = a.opt("scale") {
@@ -110,18 +222,9 @@ fn real_main() -> Result<()> {
             img.save(out).with_context(|| format!("cannot write {out}"))?;
             println!("{out}: {}x{} on {} in {} ms, {:?}", size.0, size.1, r.gpu.name(), t.elapsed().as_millis(), r.stats);
         }
-        "run" => {
-            let project = open(&a.folder()?)?;
-            player::run(player::Setup {
-                project,
-                scene: a.opt("scene").map(String::from),
-                fullscreen: a.opt("fullscreen").is_some(),
-                size: a.opt("size").map(|_| a.size((0, 0))).transpose()?,
-                quality: a.opt("quality").map(String::from),
-            })?;
-        }
         "version" => println!("ThreeLua {}", env!("CARGO_PKG_VERSION")),
-        _ => println!("{HELP}"),
+        "help" => println!("{HELP}"),
+        c => bail!("unknown command {c}\n\n{HELP}"),
     }
     Ok(())
 }
