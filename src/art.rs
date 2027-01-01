@@ -495,6 +495,19 @@ pub fn ico(img: &RgbaImage) -> Vec<u8> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    /// The committed logo files come from the same drawing the engine uses.
+    #[test]
+    fn logo_files_are_current() {
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("assets");
+        let (ico_file, png) = (dir.join("threelua.ico"), dir.join("logo.png"));
+        let (i, l) = (super::ico(&super::builtin("icon").unwrap()), super::builtin("logo").unwrap());
+        if std::env::var_os("THREELUA_DOCS").is_some() {
+            std::fs::write(&ico_file, &i).unwrap();
+            l.save(&png).unwrap();
+        }
+        assert!(std::fs::read(&ico_file).is_ok_and(|b| b == i), "run the tests once with THREELUA_DOCS=1");
+        assert!(image::open(&png).is_ok_and(|p| p.to_rgba8() == l));
+    }
     #[test]
     fn builtins_exist_and_materials_tile() {
         for b in BUILTIN {

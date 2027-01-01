@@ -192,7 +192,7 @@ fn decode(bytes: Vec<u8>) -> Result<Clip> {
 }
 
 pub const BUILTIN: &[&str] =
-    &["click", "hover", "coin", "jump", "land", "step", "hit", "explosion", "powerup", "win", "lose", "laser", "door", "wind"];
+    &["click", "hover", "coin", "jump", "land", "step", "hit", "explosion", "powerup", "win", "lose", "laser", "door", "wind", "blip", "whoosh"];
 
 /// Built-in effects, generated so that a new project has sound without shipping any files.
 fn synth(name: &str) -> Result<Clip> {
@@ -245,6 +245,12 @@ fn synth(name: &str) -> Result<Clip> {
         "door" => (0.5, Box::new(move |t| {
             lp += (noise() - lp) * 0.05;
             (lp * 1.4 + sq(70.0 + 20.0 * sin(6.0, t), t) * 0.15) * fade(t, 0.5) * (t * 20.0).min(1.0)
+        })),
+        "blip" => (0.14, Box::new(move |t| (sin(660.0, t) + sin(1320.0, t) * 0.3) * fade(t, 0.14).powi(2) * 0.45)),
+        "whoosh" => (0.7, Box::new(move |t| {
+            let swell = (t / 0.7 * std::f32::consts::PI).sin();
+            lp += (noise() - lp) * (0.03 + 0.25 * swell);
+            lp * swell * 0.9
         })),
         // Loops cleanly: the swell is periodic over its four seconds.
         "wind" => (4.0, Box::new(move |t| {

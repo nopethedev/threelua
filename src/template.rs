@@ -75,7 +75,7 @@ fn fill(d: &mut Dom) {
     put(d, "Camera", "Camera", s, vec![(P::Position, v(0.0, 13.0, 34.0)), (P::Rotation, v(-16.0, 0.0, 0.0))]);
     put(d, "Part", "Ground", s, vec![fixed.clone(), (P::Size, v(160.0, 2.0, 160.0)), (P::Position, v(0.0, -1.0, 0.0)), (P::Material, e("Material", "Grass")), (P::Color, Value::Color(rgb(112, 150, 74)))]);
     put(d, "SpawnLocation", "Spawn", s, vec![(P::Position, v(0.0, 0.25, 16.0)), (P::Material, e("Material", "Marble")), (P::Color, Value::Color(rgb(232, 230, 224)))]);
-    let b = put(d, "Part", "Object1", s, vec![fixed.clone(), (P::Size, v(4.0, 4.0, 4.0)), (P::Position, v(0.0, 4.0, -4.0)), (P::Material, e("Material", "Metal")), (P::Color, Value::Color(rgb(240, 184, 84)))]);
+    let b = put(d, "Part", "Object1", s, vec![fixed.clone(), (P::Size, v(4.0, 4.0, 4.0)), (P::Position, v(0.0, 4.0, -4.0)), (P::Material, e("Material", "SmoothPlastic")), (P::Color, Value::Color(rgb(240, 184, 84)))]);
     put(d, "Script", "Spin", b, vec![(P::Source, Value::str(SPIN))]);
     for (i, (x, z, h)) in [(-16.0, -12.0, 3.0), (-11.0, -16.0, 5.0), (-5.0, -19.0, 7.0)].into_iter().enumerate() {
         put(d, "Part", &format!("Step{}", i + 1), s, vec![fixed.clone(), (P::Size, v(5.0, h, 5.0)), (P::Position, v(x, h * 0.5, z)), (P::Material, e("Material", "WoodPlanks")), (P::Color, Value::Color(rgb(196, 148, 100)))]);

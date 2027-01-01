@@ -80,7 +80,7 @@ impl Home {
             let w = 760.0f32.min(ui.available_width() - 40.0);
             let pad = (ui.available_width() - w) * 0.5;
             ui.add_space((ui.available_height() * 0.5 - 230.0).max(24.0));
-            ui.horizontal(|ui| {
+            ui.horizontal_top(|ui| {
                 ui.add_space(pad);
                 let logo = self.logo.get_or_insert_with(|| {
                     let i = image::imageops::resize(&crate::art::builtin("icon").unwrap(), 128, 128, image::imageops::FilterType::Lanczos3);
