@@ -16,6 +16,7 @@ struct Rig {
     size: (u32, u32),
     time: f64,
     mods: Modifiers,
+    ctx: egui::Context,
     _turn: MutexGuard<'static, ()>,
 }
 fn temp(name: &str) -> PathBuf {
@@ -27,9 +28,10 @@ impl Rig {
     fn open(folder: &Path, size: (u32, u32)) -> Rig {
         let turn = ONE.lock().unwrap_or_else(|e| e.into_inner());
         let gpu = Gpu::headless().unwrap();
+        let ctx = egui::Context::default();
         let f = wgpu::TextureFormat::Rgba8Unorm;
-        let s = Studio::new(egui::Context::default(), Editor::open(folder.into()).unwrap(), &gpu);
-        let mut r = Rig { s, paint: Paint::new(&gpu, f), tex: gpu.target(size.0, size.1, f), gpu, size, time: 0.0, mods: Modifiers::NONE, _turn: turn };
+        let s = Studio::new(ctx.clone(), Editor::open(folder.into()).unwrap(), &gpu);
+        let mut r = Rig { s, paint: Paint::new(&gpu, f), tex: gpu.target(size.0, size.1, f), gpu, size, time: 0.0, mods: Modifiers::NONE, ctx, _turn: turn };
         r.step(vec![]);
         r.step(vec![]);
         r
@@ -46,6 +48,16 @@ impl Rig {
         };
         let v = self.tex.create_view(&Default::default());
         self.s.frame(&mut self.paint, i, 1.0 / 30.0, &v, self.size);
+    }
+    /// Runs the interface alone, without drawing anything.
+    fn layout(&mut self, n: usize) {
+        for _ in 0..n {
+            self.time += 1.0 / 30.0;
+            let size = vec2(self.size.0 as f32, self.size.1 as f32) / self.ctx.zoom_factor();
+            let i = RawInput { screen_rect: Some(Rect::from_min_size(Pos2::ZERO, size)), time: Some(self.time), focused: true, ..Default::default() };
+            let ed = &mut self.s.ed;
+            let _ = self.ctx.run(i, |c| ed.ui(c, 1.0 / 30.0));
+        }
     }
     fn wait(&mut self, n: usize) {
         (0..n).for_each(|_| self.step(vec![]));
@@ -300,4 +312,53 @@ fn pictures() {
     theme::apply(&r.s.ctx, false);
     r.s.ed.sel.clear();
     r.shot("editor-light");
+}
+
+/// Every kind of object, at the display scales Windows offers.
+#[test]
+fn panels_keep_their_width() {
+    let mut r = Rig::open(&project("width"), (1440, 860));
+    let scene = r.find("Scenes.Scene1");
+    let all: Vec<_> = threelua::schema::schema().classes.iter().filter(|c| c.creatable).map(|c| c.name).collect();
+    let ids: Vec<_> = all.iter().map(|c| (*c, r.s.ed.cur.add(c, c, scene))).collect();
+    let mut grew = vec![];
+    for zoom in [1.0, 1.25, 1.5] {
+        r.ctx.set_zoom_factor(zoom);
+        for (class, id) in &ids {
+            r.s.ed.sel = vec![*id];
+            r.layout(2);
+            let a = r.s.ed.view_rect();
+            r.layout(6);
+            let b = r.s.ed.view_rect();
+            if (a.width() - b.width()).abs() > 0.01 || (a.height() - b.height()).abs() > 0.01 {
+                grew.push(format!("{class} at {zoom}: {:.1} px", a.width() - b.width()));
+            }
+        }
+    }
+    assert!(grew.is_empty(), "the panels changed size: {grew:?}");
+}
+
+#[test]
+fn keys_released_while_paused_do_not_stick() {
+    let mut r = Rig::open(&project("stick"), (1000, 700));
+    let script = r.find("Scenes.Scene1.Object1.Spin");
+    r.s.ed.start(false);
+    r.wait(20);
+    let down = |r: &Rig| r.s.ed.play.as_ref().unwrap().engine.world.borrow().input.down.contains("W");
+    for how in ["pause", "focus", "tab"] {
+        r.s.ed.play.as_mut().unwrap().focused = true;
+        r.s.ed.game_key(Some("W"), true, None);
+        r.wait(2);
+        assert!(down(&r), "{how}");
+        match how {
+            "pause" => r.s.ed.play.as_mut().unwrap().paused = true,
+            "focus" => r.s.ed.play.as_mut().unwrap().focused = false,
+            _ => r.s.ed.open_script(script, None),
+        }
+        r.s.ed.game_key(Some("W"), false, None);
+        r.s.ed.play.as_mut().unwrap().paused = false;
+        r.wait(3);
+        assert!(!down(&r), "W is still held after letting go: {how}");
+        r.s.ed.tab = Tab::Scene;
+    }
 }

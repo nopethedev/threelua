@@ -13,7 +13,7 @@ pub fn lua_value(v: &Value) -> String {
         Value::Nil | Value::Ref(None) => "nil".into(),
         Value::Ref(_) => "Instance".into(),
         Value::Bool(b) => b.to_string(),
-        Value::Num(x) => fmt_num(*x),
+        Value::Num(x) => fmt_num((*x * 1e6).round() / 1e6),
         Value::Str(s) => format!("{s:?}"),
         Value::Vec3(a) => format!("{}, {}, {}", n(a.x), n(a.y), n(a.z)),
         Value::Vec2(a) => format!("{}, {}", n(a.x), n(a.y)),

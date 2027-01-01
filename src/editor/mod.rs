@@ -661,9 +661,9 @@ impl Editor {
         self.status_bar(ctx);
         let fill = Shades::of(self.dark);
         let plain = egui::Frame::new().fill(fill.panel);
-        egui::SidePanel::left("explorer").resizable(true).default_width(262.0).width_range(180.0..=520.0).frame(plain).show(ctx, |ui| self.explorer(ui));
-        egui::SidePanel::right("properties").resizable(true).default_width(344.0).width_range(240.0..=560.0).frame(plain).show(ctx, |ui| self.properties(ui));
-        egui::TopBottomPanel::bottom("bottom").resizable(true).default_height(176.0).height_range(60.0..=600.0).frame(plain).show(ctx, |ui| self.bottom(ui));
+        egui::SidePanel::left("explorer").resizable(true).default_width(262.0).width_range(180.0..=520.0).frame(plain).show(ctx, |ui| fixed(ui, |ui| self.explorer(ui)));
+        egui::SidePanel::right("properties").resizable(true).default_width(344.0).width_range(240.0..=560.0).frame(plain).show(ctx, |ui| fixed(ui, |ui| self.properties(ui)));
+        egui::TopBottomPanel::bottom("bottom").resizable(true).default_height(176.0).height_range(60.0..=600.0).frame(plain).show(ctx, |ui| fixed(ui, |ui| self.bottom(ui)));
         egui::CentralPanel::default().frame(egui::Frame::new().fill(fill.line)).show(ctx, |ui| self.center(ui));
         self.dialogs(ctx);
         self.swap_live();
@@ -771,6 +771,16 @@ fn find_script(d: &Dom, path: &str) -> Option<Id> {
 }
 
 /// The editor plus everything needed to put it on a texture.
+/// Draws a panel's content without letting it push the panel wider: egui would otherwise
+/// keep the overflow of every frame and the panel would creep outwards.
+fn fixed(ui: &mut egui::Ui, add: impl FnOnce(&mut egui::Ui)) {
+    let r = ui.available_rect_before_wrap();
+    let mut inner = ui.new_child(egui::UiBuilder::new().max_rect(r));
+    inner.set_clip_rect(r.intersect(ui.clip_rect()));
+    add(&mut inner);
+    ui.allocate_rect(r, egui::Sense::hover());
+}
+
 pub struct Studio {
     pub ctx: egui::Context,
     pub ed: Editor,

@@ -61,6 +61,8 @@ pub struct State {
     pub ui_offset: bool,
     /// Raw mouse movement since the last frame, while the window holds the cursor.
     pub raw: Vec2,
+    /// The system reports raw mouse movement.
+    has_raw: bool,
     pub flying: bool,
     fly_speed: f32,
     drag: Option<Drag>,
@@ -439,10 +441,13 @@ impl Editor {
         if !p.focused || p.paused {
             return;
         }
-        let mut raw = false;
+        // While the mouse is held still, only its raw movement counts.
+        let held = self.vp.has_raw && crate::app::player::cursor_wishes(&p.engine.world.borrow()).0;
+        let mut raw = held;
         if self.vp.raw != Vec2::ZERO {
             p.engine.push_input(InputEvent::Delta(std::mem::take(&mut self.vp.raw)));
             raw = true;
+            self.vp.has_raw = true;
         }
         let mut at = last;
         for e in events {
@@ -496,11 +501,15 @@ impl Editor {
     /// Keys go straight to the game while it has focus. Returns whether the key was taken.
     pub fn game_key(&mut self, k: Option<&'static str>, down: bool, text: Option<&str>) -> bool {
         let Some(p) = &self.play else { return false };
+        // A release always arrives, or the key would stay held after a pause or a click elsewhere.
+        if let (false, Some(k)) = (down, k) {
+            p.engine.push_input(InputEvent::Key(k, false));
+        }
         if !p.focused || p.paused || self.tab != Tab::Scene || matches!(k, Some("F5" | "F6" | "F8")) {
             return false;
         }
-        if let Some(k) = k {
-            p.engine.push_input(InputEvent::Key(k, down));
+        if let Some(k) = k.filter(|_| down) {
+            p.engine.push_input(InputEvent::Key(k, true));
         }
         if let (true, Some(t)) = (down, text) {
             if t.chars().all(|c| !c.is_control()) {
@@ -521,7 +530,8 @@ impl Editor {
             self.vp.flying = false;
         }
         let raw = std::mem::take(&mut self.vp.raw);
-        let d = if raw != Vec2::ZERO { raw } else { Vec2::new(i.pointer.delta().x, i.pointer.delta().y) };
+        self.vp.has_raw |= raw != Vec2::ZERO;
+        let d = if self.vp.has_raw && self.vp.flying { raw } else { Vec2::new(i.pointer.delta().x, i.pointer.delta().y) };
         let c = self.cam.cframe();
         if self.vp.flying {
             ui.ctx().set_cursor_icon(CursorIcon::None);

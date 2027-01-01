@@ -454,6 +454,24 @@ impl Physics {
     pub fn linvel(&self, id: Id) -> Vec3 {
         self.map.get(&id).and_then(|h| self.bodies.get(h.0)).map(|b| v(b.linvel())).unwrap_or(Vec3::ZERO)
     }
+    /// Turns gravity off for one body, for characters standing on slopes.
+    pub fn set_weightless(&mut self, id: Id, on: bool) {
+        if let Some(b) = self.body(id) {
+            let g = if on { 0.0 } else { 1.0 };
+            if b.gravity_scale() != g {
+                b.set_gravity_scale(g, true);
+            }
+        }
+    }
+    /// Is there a step right in front of a walking character that is low enough to climb?
+    pub fn step_ahead(&self, me: Id, feet: Vec3, dir: Vec3, radius: f32) -> bool {
+        const HIGHEST: f32 = 1.6;
+        let skip = |i: Id| i == me;
+        let over = feet + Vec3::Y * (HIGHEST + 0.1);
+        let reach = radius + 0.3;
+        let free = self.raycast(over, dir, reach, &skip, false).is_none();
+        free && self.raycast(over + dir * reach, Vec3::NEG_Y, HIGHEST, &skip, false).is_some_and(|h| h.normal.y > 0.95 && h.pos.y > feet.y + 0.12)
+    }
     pub fn set_linvel(&mut self, id: Id, vel: Vec3) {
         if let Some(b) = self.body(id) {
             b.set_linvel(nv(vel), true);

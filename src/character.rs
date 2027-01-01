@@ -20,6 +20,12 @@ pub struct Char {
     swing: f32,
     air: f32,
     step_at: f32,
+    /// Going up from a jump, so the ground below does not count yet.
+    leaping: bool,
+    /// Vertical speed given last frame. Anything much faster is an outside push.
+    lift: f32,
+    /// Time left in which an early press of jump still counts.
+    buffer: f32,
     /// Parts that just follow the root: (part, offset).
     rigid: Vec<(Id, CFrame)>,
 }
@@ -105,6 +111,9 @@ pub fn register(w: &mut World, humanoid: Id) {
             swing: 0.0,
             air: 0.0,
             step_at: 0.0,
+            leaping: false,
+            lift: 0.0,
+            buffer: 0.0,
             rigid,
         },
     );
@@ -148,7 +157,10 @@ pub fn control(w: &mut World, dt: f32) -> Vec<CharEvent> {
                 let yaw = Quat::from_rotation_y(w.cam_yaw());
                 dir = yaw * Vec3::new(m.x, 0.0, -m.y);
             }
-            jump |= w.input.down.contains("Space");
+            if w.input.pressed.contains("Space") {
+                c.buffer = 0.1;
+            }
+            jump |= w.input.down.contains("Space") || c.buffer > 0.0;
         }
         if let Some((g, left)) = &mut c.goal {
             let to = (*g - pos) * Vec3::new(1.0, 0.0, 1.0);
@@ -160,6 +172,7 @@ pub fn control(w: &mut World, dt: f32) -> Vec<CharEvent> {
                 dir = to.normalize();
             }
         }
+        c.buffer -= dt;
         dir = (dir * Vec3::new(1.0, 0.0, 1.0)).clamp_length_max(1.0);
         if health <= 0.0 {
             dir = Vec3::ZERO;
@@ -167,63 +180,79 @@ pub fn control(w: &mut World, dt: f32) -> Vec<CharEvent> {
         }
         c.move_dir = dir;
 
-        // Ground check: a few short rays so ledges and gaps behave.
+        // Ground check: a few short rays so ledges and gaps behave. `clear` is the distance between
+        // the round foot of the capsule and the surface, which also holds on slopes.
         let chars_root = c.root;
-        let mut ground = None;
+        let vel = w.physics.linvel(c.root);
+        let foot = pos - Vec3::Y * (half - radius);
+        let mut ground: Option<(crate::physics::Hit, f32)> = None;
         for o in [Vec3::ZERO, Vec3::X, Vec3::NEG_X, Vec3::Z, Vec3::NEG_Z] {
             let from = pos + o * radius * 0.7;
-            let hit = w.physics.raycast(from, Vec3::NEG_Y, half + 0.45, &|i| i == chars_root, false);
+            let hit = w.physics.raycast(from, Vec3::NEG_Y, half + 1.6, &|i| i == chars_root, false);
             if let Some(hit) = hit.filter(|h| h.normal.y > 0.5) {
-                if ground.is_none_or(|g: crate::physics::Hit| hit.distance < g.distance) {
-                    ground = Some(hit);
+                let clear = (foot - hit.pos).dot(hit.normal) - radius;
+                if ground.as_ref().is_none_or(|g| clear < g.1) {
+                    ground = Some((hit, clear));
                 }
             }
         }
-        let vel = w.physics.linvel(c.root);
-        let rising = vel.y > 8.0;
+        if c.leaping && (vel.y < 0.5 || c.air > 1.3 && ground.as_ref().is_some_and(|g| g.1 < 0.05)) {
+            c.leaping = false;
+        }
+        let rising = c.leaping || vel.y > c.lift.max(0.0) + 8.0;
+        // Someone already walking follows the ground down a step; someone falling has to reach it.
+        let reach = if matches!(c.state, "Running" | "Idle") { 1.1 } else { 0.3 };
+        let ground = ground.filter(|g| !rising && g.1 < reach);
         let was = c.state;
         let state = if health <= 0.0 {
             "Dead"
-        } else if let (Some(_), false) = (ground, rising) {
+        } else if ground.is_some() {
             if dir.length() > 0.05 { "Running" } else { "Idle" }
         } else if vel.y > 0.0 {
             "Jumping"
         } else {
             "Falling"
         };
-        c.air = if ground.is_some() && !rising { 0.0 } else { c.air + dt };
+        c.air = if ground.is_some() { 0.0 } else { c.air + dt };
         if matches!(was, "Falling" | "Jumping") && matches!(state, "Idle" | "Running") {
             ev.push(CharEvent::Land(h));
         }
         if !frozen && w.physics.has(c.root) {
-            let base = ground.map(|g| w.physics.velocity_at(g.id, g.pos)).unwrap_or(Vec3::ZERO);
+            let base = ground.as_ref().map(|(g, _)| w.physics.velocity_at(g.id, g.pos)).unwrap_or(Vec3::ZERO);
             let target = dir * speed + base * Vec3::new(1.0, 0.0, 1.0);
             let accel = if ground.is_some() { 18.0 } else { 7.0 };
             let k = 1.0 - (-accel * dt).exp();
             let mut nv = vel;
+            let mut steady = false;
             nv.x += (target.x - vel.x) * k;
             nv.z += (target.z - vel.z) * k;
             // A little grace after walking off an edge.
             if jump && c.air < 0.1 && !rising {
                 nv.y = jump_power + base.y.max(0.0);
                 c.air = 1.0;
+                c.leaping = true;
+                c.buffer = 0.0;
                 ev.push(CharEvent::Jump(h));
-            } else if let Some(g) = ground.filter(|_| !rising) {
-                // Stick to slopes, steps and lifts instead of bouncing off them.
-                let gap = half - g.distance;
-                if gap > 0.02 && dir.length() > 0.05 {
-                    nv.y = nv.y.max((gap * 12.0).min(14.0) + base.y);
-                } else if base.y.abs() > 0.1 {
-                    nv.y = base.y;
+            } else if let Some((g, clear)) = &ground {
+                // Follow the surface: along slopes, up and down steps, and with lifts.
+                let along = -(g.normal.x * (nv.x - base.x) + g.normal.z * (nv.z - base.z)) / g.normal.y;
+                nv.y = base.y + along + (-clear * 12.0).clamp(-16.0, 14.0);
+                if dir.length() > 0.05 && w.physics.step_ahead(c.root, pos - Vec3::Y * half, dir.normalize(), radius) {
+                    nv.y = nv.y.max(base.y + speed.clamp(8.0, 20.0));
                 }
+                // Weight would pull a standing character down a slope.
+                steady = g.normal.y < 0.999;
             }
+            c.lift = nv.y;
+            w.physics.set_weightless(c.root, steady);
             w.physics.set_linvel(c.root, nv);
         }
-        if auto && dir.length() > 0.05 {
+        let aiming = is_player && (w.cam.first_person || w.input.lock_center) && health > 0.0;
+        if auto && dir.length() > 0.05 && !aiming {
             let want = (-dir.x).atan2(-dir.z).to_degrees();
             let d = (want - c.yaw + 540.0).rem_euclid(360.0) - 180.0;
             c.yaw += d * (1.0 - (-14.0 * dt).exp());
-        } else if is_player && (w.cam.first_person || w.input.lock_center) && health > 0.0 {
+        } else if aiming {
             c.yaw = w.cam_yaw().to_degrees();
         }
         let hspeed = Vec2::new(vel.x, vel.z).length();

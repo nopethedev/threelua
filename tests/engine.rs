@@ -521,3 +521,152 @@ fn many_parts_step_quickly() {
     println!("400 dynamic + 3000 static parts: {ms:.2} ms per step");
     assert!(ms < 60.0, "{ms} ms per step");
 }
+
+/// Scripts of a downloaded game must not reach files, programs or native code.
+#[test]
+fn scripts_are_sandboxed() {
+    let out = lua(
+        r#"
+        print(io, loadfile, dofile, package, debug and debug.getregistry, os and os.execute, os and os.remove, os and os.getenv)
+        print(10 / 2, 10 // 2)
+        print(pcall(load or error, "\27Lua"))
+        "#,
+    );
+    assert_eq!(out[0], "nil nil nil nil nil nil nil nil");
+    assert_eq!(out[1], "5 5");
+    assert!(!out[2].starts_with("true function"), "{}", out[2]);
+}
+
+/// Every example in the guides compiles.
+#[test]
+fn examples_in_the_docs_compile() {
+    let docs = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("docs");
+    let mut files: Vec<_> = std::fs::read_dir(docs).unwrap().map(|f| f.unwrap().path()).collect();
+    files.push(std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("README.md"));
+    let mut n = 0;
+    for f in files.iter().filter(|f| f.extension().is_some_and(|e| e == "md")) {
+        let text = std::fs::read_to_string(f).unwrap();
+        for block in text.split("```lua\n").skip(1) {
+            let code = block.split("```").next().unwrap();
+            // Lines that only show an expression are not statements.
+            let code: Vec<_> = code.lines().map(|l| if l.contains(" -- ") && !l.contains(['=', '(']) { "" } else { l }).collect();
+            let code: Vec<_> = code.iter().map(|l| if l.starts_with("workspace:") { format!("local _ = {l}") } else { l.to_string() }).collect();
+            assert_eq!(threelua::lua::check_syntax(&code.join("\n")), None, "{}:\n{}", f.display(), code.join("\n"));
+            n += 1;
+        }
+    }
+    assert!(n > 15, "only {n} examples found");
+}
+
+// ---- walking ----
+
+/// A floor with a spawn pad, plus whatever the script adds.
+fn walker(script: &str) -> Run {
+    let mut g = Game::new();
+    g.part("Floor", [0.0, -0.5, 0.0], [300.0, 1.0, 300.0], true);
+    let sp = g.p.dom.add("SpawnLocation", "Spawn", g.scene);
+    g.p.dom.set(sp, P::Position, Value::Vec3(Vec3::new(0.0, -0.2, 0.0))).unwrap();
+    let s = g.scene;
+    g.script(
+        s,
+        &format!(
+            r#"
+            function block(pos, size, rot)
+                local p = Instance.new("Part")
+                p.Anchored, p.Position, p.Size, p.Rotation = true, pos, size, rot or Vector3.zero
+                p.Parent = workspace
+                return p
+            end
+            {script}
+            local c = Players.LocalPlayer.Character or Players.LocalPlayer.CharacterAdded:Wait()
+            c.Humanoid.StateChanged:Connect(function(a, b) print(b.Name) end)
+            "#
+        ),
+    );
+    let mut r = g.start();
+    r.frames(60).no_errors();
+    r.log.clear();
+    r
+}
+fn root(r: &Run) -> Vec3 {
+    let w = r.e.world.borrow();
+    let c = w.local_character().unwrap();
+    w.dom.get(w.dom.find(c, "HumanoidRootPart").unwrap()).unwrap().vec3(P::Position)
+}
+/// Walks forward and returns how often the character left the ground.
+fn walk(r: &mut Run, frames: usize) -> usize {
+    r.log.clear();
+    r.input(InputEvent::Key("W", true));
+    r.frames(frames);
+    r.input(InputEvent::Key("W", false));
+    r.frames(1).no_errors();
+    r.out().iter().filter(|s| matches!(**s, "Jumping" | "Falling")).count()
+}
+
+#[test]
+fn climbs_stairs_without_hopping() {
+    let mut r = walker("for i = 1, 8 do block(Vector3.new(0, i * 0.5, -6 - i * 2 - 20), Vector3.new(8, i, 42)) end");
+    // Steps of one stud, two studs deep, starting at z = -7.
+    let air = walk(&mut r, 120);
+    let p = root(&r);
+    assert!(p.y > 9.5, "reached the top of the stairs: {p}");
+    assert_eq!(air, 0, "stayed on the ground the whole way: {:?}", r.out());
+}
+#[test]
+fn walks_down_slopes_and_steps_without_flying() {
+    let mut r = walker("block(Vector3.new(0, 0, -20), Vector3.new(10, 1, 24), Vector3.new(30, 0, 0))");
+    // Up the far side is not needed: start at the top.
+    r.e.lua.eval("Players.LocalPlayer.Character:PivotTo(CFrame.new(0, 10, -27))");
+    r.frames(60);
+    let top = root(&r);
+    assert!(top.y > 5.0, "stands on the slope: {top}");
+    r.frames(60);
+    assert!((root(&r) - top).length() < 0.15, "does not slide while standing: {top} to {}", root(&r));
+    r.log.clear();
+    r.input(InputEvent::Key("S", true));
+    r.frames(70);
+    assert!(root(&r).z > -12.0, "walked down: {}", root(&r));
+    assert!(!r.out().contains(&"Falling"), "stayed on the slope: {:?}", r.out());
+}
+#[test]
+fn slopes_are_walked_up_smoothly() {
+    let mut r = walker("block(Vector3.new(0, 0, -20), Vector3.new(10, 1, 24), Vector3.new(-30, 0, 0)) block(Vector3.new(0, 0, -20), Vector3.new(10, 1, 24), Vector3.new(30, 0, 0)).Parent = nil");
+    let air = walk(&mut r, 80);
+    assert!(air <= 1, "{:?} at {}", r.out(), root(&r));
+}
+#[test]
+fn a_quick_tap_of_space_jumps() {
+    let mut r = walker("");
+    let y = root(&r).y;
+    r.input(InputEvent::Key("Space", true));
+    r.input(InputEvent::Key("Space", false));
+    r.frames(10);
+    assert!(root(&r).y > y + 3.0, "jumped from {y} to {}", root(&r).y);
+    // Pressing just before landing counts too.
+    let mut landed = false;
+    for _ in 0..60 {
+        r.frames(1);
+        let w = root(&r).y - y;
+        if !landed && w < 2.5 && r.e.world.borrow().chars.values().any(|c| c.state == "Falling") {
+            landed = true;
+            r.input(InputEvent::Key("Space", true));
+            r.input(InputEvent::Key("Space", false));
+            r.frames(14);
+            break;
+        }
+    }
+    assert!(landed && root(&r).y > y + 2.0, "jumped again: {}", root(&r).y);
+}
+#[test]
+fn walls_do_not_hold_or_lift() {
+    let mut r = walker("block(Vector3.new(0, 10, -8), Vector3.new(20, 20, 2))");
+    let y = root(&r).y;
+    walk(&mut r, 60);
+    assert!((root(&r).y - y).abs() < 0.1, "walking into a wall stays down: {}", root(&r));
+    r.input(InputEvent::Key("W", true));
+    r.input(InputEvent::Key("Space", true));
+    r.frames(2);
+    r.input(InputEvent::Key("Space", false));
+    r.frames(60);
+    assert!((root(&r).y - y).abs() < 0.2, "a jump against a wall comes back down: {}", root(&r));
+}

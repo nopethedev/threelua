@@ -318,6 +318,11 @@ impl ApplicationHandler for App {
                 self.next = Instant::now();
                 return;
             }
+            WindowEvent::Focused(false) => {
+                if let Some(p) = w.studio.as_ref().and_then(|s| s.ed.play.as_ref()) {
+                    p.engine.push_input(crate::input::InputEvent::Blur);
+                }
+            }
             WindowEvent::KeyboardInput { event, .. } => {
                 if let Some(s) = &mut w.studio {
                     let down = event.state == ElementState::Pressed;

@@ -515,6 +515,7 @@ mod tests {
         }
         for m in crate::types::MATERIALS {
             // Opposite edges continue into each other, so repeats have no seam.
+            // The middle is an edge between cells, bricks or threads, just like the border.
             // Averaged, because cells and bricks have hard edges of their own everywhere.
             let step = |x: f32| {
                 let d = |i: i32| {
@@ -523,7 +524,7 @@ mod tests {
                 };
                 (0..256).map(d).sum::<f32>() / 256.0
             };
-            let (edge, inside) = (step(0.0), step(0.47).max(step(0.3)));
+            let (edge, inside) = (step(0.0), step(0.47).max(step(0.3)).max(step(0.5)));
             assert!(edge < inside + 0.06, "{m} has a seam: {edge} against {inside} elsewhere");
         }
     }
