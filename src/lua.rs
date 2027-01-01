@@ -1,6 +1,7 @@
 //! The Lua side of the engine: value types, instance access and the script host.
 use crate::api::{self, K};
 use crate::dom::{Dom, Id};
+use crate::animation::Cmd;
 use crate::engine::{Level, LogLine, SoundCmd, World};
 use crate::schema::{self, P};
 use crate::syntax;
@@ -1419,8 +1420,21 @@ fn methods(lua: &Lua, sh: &Shared) -> Result<()> {
     });
     for (n, c) in [("Play", SoundCmd::Play), ("Stop", SoundCmd::Stop), ("Pause", SoundCmd::Pause), ("Resume", SoundCmd::Resume)] {
         let s = sh.clone();
-        m.raw_set(n, lua.create_function(move |_, i: Inst| {
-            s.w.borrow_mut().sound_cmds.push((i.0, c));
+        m.raw_set(n, lua.create_function(move |_, (i, fade): (Inst, Option<f32>)| {
+            let mut w = s.w.borrow_mut();
+            if w.dom.get(i.0).is_some_and(|i| i.is_a("Animation")) {
+                let c = match c {
+                    SoundCmd::Play => Cmd::Play(fade.unwrap_or(0.0).max(0.0)),
+                    SoundCmd::Resume => Cmd::Resume,
+                    SoundCmd::Pause => Cmd::Pause,
+                    SoundCmd::Stop => Cmd::Stop,
+                };
+                // Visible to the script right away, as with every other property.
+                let _ = w.dom.set(i.0, P::Playing, Value::Bool(matches!(c, Cmd::Play(_) | Cmd::Resume)));
+                w.anims.cmds.push((i.0, c));
+                return Ok(());
+            }
+            w.sound_cmds.push((i.0, c));
             Ok(())
         })?)?;
     }
@@ -1601,6 +1615,56 @@ fn natives(lua: &Lua, sh: &Shared, chunks: &Chunks) -> Result<Table> {
             _ => return Ok(false),
         }
         Ok(true)
+    });
+    f!("setting_get", |s, l, k| -> String {
+        let w = s.w.borrow();
+        let t = &w.settings;
+        let v = match k.as_str() {
+            "Volume" => Value::Num(t.volume as f64),
+            "MouseSpeed" => Value::Num(t.mouse_speed as f64),
+            "InvertY" => Value::Bool(t.invert_y),
+            "MaxFps" => Value::Num(t.max_fps as f64),
+            "ShowFps" => Value::Bool(t.show_fps),
+            "Fullscreen" => Value::Bool(t.fullscreen),
+            "VSync" => Value::Bool(t.vsync),
+            "Quality" => Value::str(&t.quality),
+            "RenderScale" => Value::Num(t.render_scale as f64),
+            "Shadows" => Value::Bool(t.shadows),
+            "AmbientOcclusion" => Value::Bool(t.ambient_occlusion),
+            "Antialiasing" => Value::Bool(t.antialiasing),
+            _ => return err(format!("{k} is not a valid member of GameSettings")),
+        };
+        drop(w);
+        s.to_lua(l, &v)
+    });
+    f!("setting_set", |s, _l, (k, v)| -> (String, L) {
+        let mut w = s.w.borrow_mut();
+        let t = &mut w.settings;
+        let num = |a: f32, b: f32| match &v {
+            L::Number(n) if n.is_finite() => Ok((*n as f32).clamp(a, b)),
+            L::Integer(n) => Ok((*n as f32).clamp(a, b)),
+            _ => err(format!("GameSettings.{k} expects a number, got {}", type_of(&v))),
+        };
+        let yes = || v.as_boolean().ok_or_else(|| err::<()>(format!("GameSettings.{k} expects true or false, got {}", type_of(&v))).unwrap_err());
+        match k.as_str() {
+            "Volume" => t.volume = num(0.0, 1.0)?,
+            "MouseSpeed" => t.mouse_speed = num(0.05, 10.0)?,
+            "InvertY" => t.invert_y = yes()?,
+            "MaxFps" => t.max_fps = num(0.0, 1000.0)? as u32,
+            "ShowFps" => t.show_fps = yes()?,
+            "Fullscreen" => t.fullscreen = yes()?,
+            "VSync" => t.vsync = yes()?,
+            "Quality" => match ["Low", "Medium", "High", "Ultra"].into_iter().find(|q| matches!(&v, L::String(s) if s.as_bytes() == q.as_bytes())) {
+                Some(q) => t.quality = q.into(),
+                None => return err("GameSettings.Quality expects \"Low\", \"Medium\", \"High\" or \"Ultra\""),
+            },
+            "RenderScale" => t.render_scale = num(0.25, 2.0)?,
+            "Shadows" => t.shadows = yes()?,
+            "AmbientOcclusion" => t.ambient_occlusion = yes()?,
+            "Antialiasing" => t.antialiasing = yes()?,
+            _ => return err(format!("{k} is not a valid member of GameSettings")),
+        }
+        Ok(())
     });
     let next = Rc::new(Cell::new(1u64));
     f!("tween_create", |s, _l, (i, goals, time, style, dir, rep, rev, delay)| -> (Inst, Table, f32, L, L, i32, bool, f32) {

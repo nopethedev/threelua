@@ -8,7 +8,6 @@ use egui::text::{CCursor, CCursorRange, LayoutJob, TextFormat};
 use egui::{pos2, vec2, Align2, Color32, Rect, RichText, ScrollArea, Sense, Stroke, TextEdit, Ui};
 use std::hash::{Hash, Hasher};
 
-const FONT: f32 = 13.5;
 
 pub struct Item {
     pub label: String,
@@ -58,15 +57,16 @@ fn palette(dark: bool) -> Palette {
 const KNOWN: &[&str] = &[
     "game", "Scenes", "workspace", "Workspace", "script", "Storage", "Players", "Lighting", "Instance", "Enum", "task", "math", "string", "table",
     "Vector3", "Vector2", "Color3", "CFrame", "UDim2", "UDim", "TweenService", "TweenInfo", "RunService", "Input", "UserInputService", "SoundService",
+    "GameSettings",
     "Debris", "CollectionService", "SaveService", "HttpService", "NumberRange", "NumberSequence", "ColorSequence", "RaycastParams", "Random", "self",
 ];
-pub fn highlight(src: &str, dark: bool) -> LayoutJob {
+pub fn highlight(src: &str, dark: bool, size: f32) -> LayoutJob {
     let p = palette(dark);
     let plain = Shades::of(dark).text;
     let mut job = LayoutJob::default();
     let mut add = |t: &str, c: Color32| {
         if !t.is_empty() {
-            job.append(t, 0.0, TextFormat { font_id: theme::mono(FONT), color: c, line_height: Some(19.0), ..Default::default() });
+            job.append(t, 0.0, TextFormat { font_id: theme::mono(size), color: c, line_height: Some((size * 1.41).round()), ..Default::default() });
         }
     };
     let toks = tokenize(src);
@@ -499,8 +499,9 @@ impl Editor {
         }
 
         let dark = s.dark;
+        let size = self.prefs.script_size;
         let lines = text.split('\n').count();
-        let gutter = 18.0 + 8.2 * lines.max(100).to_string().len() as f32;
+        let gutter = 18.0 + size * 0.61 * lines.max(100).to_string().len() as f32;
         let mut caret: Option<Rect> = None;
         let mut typed = false;
         ScrollArea::both().auto_shrink(false).id_salt(("code area", id.to_u64())).show(ui, |ui| {
@@ -508,9 +509,9 @@ impl Editor {
             let job = &mut self.sc.job;
             let mut layouter = |ui: &Ui, buf: &dyn egui::TextBuffer, _: f32| {
                 let t = buf.as_str();
-                let h = hash(t, dark as u64 + 2);
+                let h = hash(t, dark as u64 + 2 + ((size * 100.0) as u64) * 4);
                 if job.as_ref().is_none_or(|j| j.0 != h) {
-                    *job = Some((h, highlight(t, dark)));
+                    *job = Some((h, highlight(t, dark, size)));
                 }
                 ui.fonts_mut(|f| f.layout_job(job.as_ref().unwrap().1.clone()))
             };
@@ -555,7 +556,7 @@ impl Editor {
                             p.rect_filled(Rect::from_min_max(pos2(x0, y - 9.5), pos2(x0 + 3.0, y + 9.5)), 0.0, RED);
                         }
                         let c = if bad { RED } else if here { s.text } else { s.dim.gamma_multiply(0.75) };
-                        p.text(pos2(gr.right() - 8.0, y), Align2::RIGHT_CENTER, n, theme::mono(12.0), c);
+                        p.text(pos2(gr.right() - 8.0, y), Align2::RIGHT_CENTER, n, theme::mono(size * 0.89), c);
                     }
                     n += row.ends_with_newline as u32;
                 }

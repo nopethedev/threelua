@@ -308,7 +308,7 @@ fn pictures() {
     r.wait(40);
     r.shot("editor-play");
     r.s.ed.stop();
-    r.s.ed.dark = false;
+    r.s.ed.prefs.light = true;
     theme::apply(&r.s.ctx, false);
     r.s.ed.sel.clear();
     r.shot("editor-light");
@@ -361,4 +361,281 @@ fn keys_released_while_paused_do_not_stick() {
         assert!(!down(&r), "W is still held after letting go: {how}");
         r.s.ed.tab = Tab::Scene;
     }
+}
+
+// ---------------------------------------------------------------- start screen
+
+/// Small pictures for the start screen, one per template. Written only with THREELUA_DOCS.
+#[test]
+fn template_pictures() {
+    use threelua::template::{create_as, Template};
+    let _turn = ONE.lock().unwrap_or_else(|e| e.into_inner());
+    let mut r = threelua::play::offscreen(threelua::render::Quality::named("High")).unwrap();
+    for t in Template::ALL {
+        let dir = temp("pictures");
+        create_as(&dir, "Picture", t).unwrap();
+        let (p, _) = Project::open(&dir).unwrap();
+        // The demo starts in a menu; its first level says more.
+        let scene = (t == Template::Demo).then(|| "Scene1".to_string());
+        let mut h = threelua::play::Headless::new(&p, scene, (960, 600)).unwrap();
+        h.run(1.5);
+        let img = image::imageops::resize(&h.picture(&mut r).unwrap(), 480, 300, image::imageops::FilterType::Triangle);
+        let colours: std::collections::HashSet<_> = img.pixels().map(|p| p.0).collect();
+        assert!(colours.len() > 200, "{t:?} is flat");
+        if std::env::var_os("THREELUA_DOCS").is_some() {
+            let n = ["blank", "base", "player", "demo"][t as usize];
+            let to = Path::new(env!("CARGO_MANIFEST_DIR")).join(format!("assets/templates/{n}.png"));
+            image::DynamicImage::ImageRgba8(img).to_rgb8().save(to).unwrap();
+        }
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+}
+
+#[test]
+fn start_screen_makes_projects() {
+    use threelua::editor::{home::Home, prefs::Prefs};
+    let _turn = ONE.lock().unwrap_or_else(|e| e.into_inner());
+    let place = temp("home");
+    let old = place.join("Old Game");
+    threelua::template::create_at(&old, "Old Game").unwrap();
+    let mut prefs = Prefs { place: Some(place.clone()), recent: vec![old.clone()], ..Default::default() };
+    let gpu = Gpu::headless().unwrap();
+    let ctx = egui::Context::default();
+    theme::fonts(&ctx);
+    theme::apply(&ctx, true);
+    let f = wgpu::TextureFormat::Rgba8Unorm;
+    let size = (1440u32, 860u32);
+    let (mut paint, tex) = (Paint::new(&gpu, f), gpu.target(size.0, size.1, f));
+    let mut home = Home::new(&prefs);
+    let mut time = 0.0;
+    let mut frame = |home: &mut Home, prefs: &mut Prefs, events: Vec<Event>| {
+        time += 0.05;
+        let i = RawInput { screen_rect: Some(Rect::from_min_size(Pos2::ZERO, vec2(1440.0, 860.0))), time: Some(time), events, focused: true, ..Default::default() };
+        let full = ctx.run(i, |c| home.ui(c, prefs));
+        paint.draw(&gpu, &ctx, &full, &tex.create_view(&Default::default()), size);
+        // Where a text was drawn, to click it like a person would.
+        let mut at = std::collections::HashMap::new();
+        for s in &full.shapes {
+            if let egui::Shape::Text(t) = &s.shape {
+                at.insert(t.galley.text().to_string(), t.pos + t.galley.size() * 0.5);
+            }
+        }
+        at
+    };
+    fn click(p: Pos2) -> [Vec<Event>; 3] {
+        let b = |pressed| Event::PointerButton { pos: p, button: PointerButton::Primary, pressed, modifiers: Modifiers::NONE };
+        [vec![Event::PointerMoved(p)], vec![b(true)], vec![b(false)]]
+    }
+    frame(&mut home, &mut prefs, vec![]);
+    let at = frame(&mut home, &mut prefs, vec![]);
+    for t in ["Blank", "Base", "Base with Player", "Demo", "Old Game", "Create project"] {
+        assert!(at.contains_key(t), "{t} is on the screen: {:?}", at.keys());
+    }
+    for e in click(at["Base"]) {
+        frame(&mut home, &mut prefs, e);
+    }
+    for e in click(at["Create project"]) {
+        frame(&mut home, &mut prefs, e);
+    }
+    let made = home.chosen.take().expect("a project was made");
+    assert_eq!(made, place.join("My Game"));
+    let (p, _) = Project::open(&made).unwrap();
+    assert!(p.dom.find_deep(p.dom.scenes, "SpawnLocation").is_none(), "Base has no player");
+    assert!(p.dom.find_deep(p.dom.scenes, "Part").is_some());
+    // The demo suggests its own name, and opening a recent project works.
+    for e in click(at["Demo"]) {
+        frame(&mut home, &mut prefs, e);
+    }
+    for e in click(at["Create project"]) {
+        frame(&mut home, &mut prefs, e);
+    }
+    assert_eq!(home.chosen.take().unwrap(), place.join("Moonfall"));
+    for e in click(at["Old Game"]) {
+        frame(&mut home, &mut prefs, e);
+    }
+    assert_eq!(home.chosen.take().unwrap(), old);
+    let img = gpu.read(&tex).unwrap();
+    let docs = std::env::var_os("THREELUA_DOCS").is_some();
+    let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join(if docs { "docs/images" } else { "target/shots" });
+    std::fs::create_dir_all(&dir).unwrap();
+    img.save(dir.join("home.png")).unwrap();
+    std::fs::remove_dir_all(place).unwrap();
+}
+
+// ---------------------------------------------------------------- animation tab
+
+#[test]
+fn record_an_animation_by_dragging() {
+    use threelua::editor::{bottom::Tab as Low, timeline::Pick};
+    let dir = project("timeline");
+    let mut r = Rig::open(&dir, (1440, 860));
+    let b = r.find("Scenes.Scene1.Object1");
+    let p0 = r.s.ed.cur.get(b).unwrap().vec3(P::Position);
+    r.s.ed.sel = vec![b];
+    r.s.ed.new_animation();
+    r.wait(2);
+    assert_eq!(r.s.ed.bot.tab, Low::Animation);
+    assert!(r.s.ed.recording());
+    let anim = r.s.ed.tl.open.unwrap();
+    assert_eq!(r.s.ed.cur.get(anim).unwrap().parent, Some(b));
+
+    // Playhead to 1 second, then drag the block along x.
+    let (a, z) = (r.s.ed.ruler_at(0.0), r.s.ed.ruler_at(1.0));
+    r.drag(a, z);
+    assert_eq!(r.s.ed.tl.time, 1.0, "scrubbed");
+    r.key(Key::Num2, Modifiers::NONE);
+    let pull = |r: &mut Rig, from: glam::Vec3| {
+        let c = r.world(from);
+        let far = r.world(from + glam::Vec3::X * 6.0);
+        let d = (far - c).normalized();
+        r.drag(c + d * 60.0, c + d * 60.0 + (far - c));
+    };
+    pull(&mut r, p0);
+    let (_, _, k) = r.s.ed.animation().unwrap();
+    assert_eq!(k.tracks.len(), 1, "one property changed: {k:?}");
+    assert_eq!(k.tracks[0].prop, P::Position);
+    let times: Vec<f32> = k.tracks[0].keys.iter().map(|k| k.time).collect();
+    assert_eq!(times, [0.0, 1.0], "a key at the start holds the old place");
+    let end = k.tracks[0].keys[1].value.as_vec3().unwrap();
+    assert!(end.x > p0.x + 4.0, "{p0} to {end}");
+
+    // Scrubbing shows other moments, and saving keeps the design as it was.
+    let (half, start) = (r.s.ed.ruler_at(0.5), r.s.ed.ruler_at(0.0));
+    r.click(half);
+    let mid = r.s.ed.cur.get(b).unwrap().vec3(P::Position);
+    assert!(mid.x > p0.x + 1.0 && mid.x < end.x - 1.0, "halfway: {mid}");
+    r.key(Key::S, Modifiers::COMMAND);
+    let (q, _) = Project::open(&dir).unwrap();
+    let id = q.dom.find(q.dom.find(q.dom.scenes, "Scene1").unwrap(), "Object1").unwrap();
+    assert_eq!(q.dom.get(id).unwrap().vec3(P::Position), p0, "the saved block has not moved");
+    assert!(q.dom.find(id, "Animation").is_some());
+    let json = std::fs::read_to_string(dir.join("scenes/Scene1.json")).unwrap();
+    assert!(json.contains("\"Tracks\": {"), "keys are readable JSON in the file");
+
+    // Drag the last key to 1.5 s, change its easing by data, delete the first and undo.
+    r.click(start);
+    let (k0, k1) = (r.s.ed.timeline_at(2, 1.0), r.s.ed.timeline_at(2, 1.5));
+    r.drag(k0, k1);
+    let (_, _, k) = r.s.ed.animation().unwrap();
+    assert_eq!(k.tracks[0].keys[1].time, 1.5, "the key moved");
+    assert_eq!(r.s.ed.tl.picks, [Pick::Key(0, 1)]);
+    r.key(Key::Delete, Modifiers::NONE);
+    assert_eq!(r.s.ed.animation().unwrap().2.tracks[0].keys.len(), 1, "Delete removes the key");
+    assert!(r.s.ed.cur.exists(b), "and not the object");
+    r.at(pos2(700.0, 300.0));
+    r.key(Key::Z, Modifiers::COMMAND);
+    assert_eq!(r.s.ed.animation().unwrap().2.tracks[0].keys.len(), 2, "undo");
+    r.key(Key::Z, Modifiers::COMMAND);
+    assert_eq!(r.s.ed.animation().unwrap().2.tracks[0].keys[1].time, 1.0, "undo the move of the key");
+
+    // Double click adds a key and a marker.
+    let at = r.s.ed.timeline_at(2, 0.5);
+    for _ in 0..2 {
+        r.button(at, PointerButton::Primary, true);
+        r.button(at, PointerButton::Primary, false);
+    }
+    assert_eq!(r.s.ed.animation().unwrap().2.tracks[0].keys.len(), 3);
+    r.wait(20);
+    let at = r.s.ed.timeline_at(0, 0.5);
+    for _ in 0..2 {
+        r.button(at, PointerButton::Primary, true);
+        r.button(at, PointerButton::Primary, false);
+    }
+    assert_eq!(r.s.ed.animation().unwrap().2.markers, [(0.5, "Marker1".to_string())]);
+
+    // A colour change in the same moment makes its own track.
+    r.s.ed.seek(1.0);
+    r.wait(1);
+    r.s.ed.mark("");
+    r.s.ed.set(b, P::Color, threelua::types::Value::Color(glam::Vec3::new(0.9, 0.2, 0.2)));
+    r.wait(2);
+    let (_, _, k) = r.s.ed.animation().unwrap();
+    assert!(k.track("", P::Color).is_some());
+    r.s.ed.seek(0.5);
+    r.at(pos2(700.0, 300.0));
+    r.shot("editor-animation");
+
+    // Play: the animation runs for real when told to, and stopping restores everything.
+    r.s.ed.set(anim, P::Playing, threelua::types::Value::Bool(true));
+    r.key(Key::F5, Modifiers::NONE);
+    r.wait(45);
+    let live = r.s.ed.play.as_ref().unwrap().engine.world.borrow().dom.get(b).unwrap().vec3(P::Position);
+    assert!(live.distance(end) < 0.1, "played to the end: {live} {end}");
+    r.key(Key::F5, Modifiers::NONE);
+    // Another tab shows the plain design again.
+    r.s.ed.bot.tab = Low::Output;
+    r.wait(2);
+    assert_eq!(r.s.ed.cur.get(b).unwrap().vec3(P::Position), p0);
+    let _ = std::fs::remove_dir_all(dir);
+}
+
+#[test]
+fn pose_a_character() {
+    let dir = project("rig");
+    let mut r = Rig::open(&dir, (1440, 860));
+    r.s.ed.sel.clear();
+    let c = r.s.ed.insert("Character", None);
+    r.s.ed.cur.pivot_to(c, threelua::types::CFrame::new(glam::Vec3::new(6.0, 2.6, 8.0), glam::Quat::IDENTITY));
+    r.s.ed.new_animation();
+    r.s.ed.open_animation(r.s.ed.tl.open.unwrap());
+    r.wait(2);
+    let arm = r.s.ed.cur.find(c, "RightArm").unwrap();
+    r.s.ed.sel = vec![arm];
+    r.s.ed.seek(0.5);
+    r.key(Key::Num3, Modifiers::NONE);
+    let before = r.s.ed.cur.get(arm).unwrap().clone();
+    let pin = before.vec3(P::PivotOffset);
+    assert!(pin.y > 0.5, "the shoulder");
+    // Turn the arm in place around the shoulder, as the gizmo does.
+    let q = threelua::types::euler_to_quat(glam::Vec3::new(0.0, 0.0, 120.0));
+    let shoulder = before.vec3(P::Position) + pin;
+    r.s.ed.mark("");
+    r.s.ed.set(arm, P::Rotation, threelua::types::Value::Vec3(glam::Vec3::new(0.0, 0.0, 120.0)));
+    r.s.ed.set(arm, P::Position, threelua::types::Value::Vec3(shoulder - q * pin));
+    r.wait(2);
+    let (_, _, k) = r.s.ed.animation().unwrap();
+    assert_eq!(k.tracks.len(), 2, "{k:?}");
+    // At any moment in between, the shoulder has not moved.
+    for t in [0.1, 0.25, 0.4] {
+        r.s.ed.seek(t);
+        r.wait(1);
+        let i = r.s.ed.cur.get(arm).unwrap();
+        let s = i.vec3(P::Position) + threelua::types::euler_to_quat(i.vec3(P::Rotation)) * pin;
+        assert!(s.distance(shoulder) < 1e-3, "{s} {shoulder}");
+        assert!(i.vec3(P::Rotation).z > 1.0);
+    }
+    // Moving the whole character takes its animation along.
+    r.s.ed.bot.tab = threelua::editor::bottom::Tab::Output;
+    r.wait(1);
+    r.s.ed.cur.pivot_to(c, threelua::types::CFrame::new(glam::Vec3::new(-20.0, 2.6, 8.0), glam::Quat::IDENTITY));
+    r.s.ed.bot.tab = threelua::editor::bottom::Tab::Animation;
+    r.s.ed.seek(0.25);
+    r.wait(2);
+    let i = r.s.ed.cur.get(arm).unwrap();
+    let s = i.vec3(P::Position) + threelua::types::euler_to_quat(i.vec3(P::Rotation)) * pin;
+    assert!((s.x - (shoulder.x - 26.0)).abs() < 1e-2, "{s}");
+    let _ = std::fs::remove_dir_all(dir);
+}
+
+#[test]
+fn settings_and_both_ways_to_publish() {
+    use threelua::project::{embedded, Bundle};
+    let dir = project("publish");
+    let mut r = Rig::open(&dir, (1440, 860));
+    r.s.ed.project.settings.max_fps = 90;
+    r.s.ed.project.settings.volume = 0.5;
+    r.s.ed.project.settings.shadows = false;
+    r.s.ed.project.settings.invert_y = true;
+    let want = r.s.ed.project.settings.clone();
+    for how in [Bundle::OneFile, Bundle::Separate] {
+        let out = dir.join("build");
+        let v = r.s.ed.publish_to(&out, false, true, how);
+        assert!(v.len() == 1 && v[0].0, "{v:?}");
+        let exe = threelua::editor::game_path(&out, "Test Game", false, how);
+        let (p, warn) = Project::load(embedded(&exe).unwrap().unwrap()).unwrap();
+        assert!(warn.is_empty());
+        assert_eq!(p.settings, want, "{how:?} keeps every setting");
+        assert_eq!(exe.parent().unwrap().join("data/project.json").is_file(), how == Bundle::Separate);
+    }
+    let _ = std::fs::remove_dir_all(dir);
 }

@@ -479,6 +479,14 @@ function Runtime.input(event, obj, processed)
 	fire(Input[event], obj, processed)
 end
 
+local GameSettings = setmetatable({}, {
+	__type = "GameSettings",
+	__tostring = function() return "GameSettings" end,
+	__index = function(_, k) return N.setting_get(k) end,
+	__newindex = function(_, k, v) N.setting_set(k, v) end,
+})
+Services.GameSettings = GameSettings
+
 local TweenInfo = { __type = "TweenInfo" }
 TweenInfo.__index = TweenInfo
 G.TweenInfo = {

@@ -28,11 +28,18 @@ struct Voice {
     cur: [f32; 2],
     looped: bool,
 }
-#[derive(Default)]
 struct Mixer {
     voices: HashMap<u64, Voice>,
     frame: [f32; 2],
     right: bool,
+    /// Loudness of everything, and the value it is easing from.
+    master: f32,
+    now: f32,
+}
+impl Default for Mixer {
+    fn default() -> Self {
+        Mixer { voices: HashMap::new(), frame: [0.0; 2], right: false, master: 1.0, now: 1.0 }
+    }
 }
 struct Out(Arc<Mutex<Mixer>>);
 impl Iterator for Out {
@@ -67,7 +74,9 @@ impl Iterator for Out {
             true
         });
         // Soft limit so stacked sounds do not crackle.
-        m.frame = f.map(|s| s.tanh());
+        m.now += (m.master - m.now) * 0.002;
+        let k = m.now;
+        m.frame = f.map(|s| (s * k).tanh());
         m.right = true;
         Some(m.frame[0])
     }
@@ -152,6 +161,10 @@ impl Audio {
     /// Whether a sound is being tracked. Always true without a device, so nothing restarts.
     pub fn has(&self, key: u64) -> bool {
         self._stream.is_none() || self.mixer.lock().unwrap().voices.contains_key(&key)
+    }
+    /// Loudness of everything together, 0 to 1.
+    pub fn master(&mut self, v: f32) {
+        self.mixer.lock().unwrap().master = v.clamp(0.0, 1.0);
     }
     pub fn stop_all(&mut self) {
         self.mixer.lock().unwrap().voices.clear();

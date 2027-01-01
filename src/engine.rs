@@ -1,4 +1,5 @@
 //! The running game: owns the instance tree and advances everything once per frame.
+use crate::animation;
 use crate::audio::Audio;
 use crate::character::{self, CamState, Char, CharEvent};
 use crate::dom::{Change, Dom, Id};
@@ -56,6 +57,7 @@ pub struct World {
     pub physics: Physics,
     pub input: Input,
     pub tweens: Vec<Tween>,
+    pub anims: crate::animation::Animator,
     pub particles: Particles,
     pub audio: Audio,
     pub chars: HashMap<Id, Char>,
@@ -91,6 +93,9 @@ pub struct World {
     pub respawn: Option<f32>,
     pub want_spawn: bool,
     pub last_dt: f32,
+    /// Frames per second, smoothed over the last half second or so.
+    pub fps: f32,
+    pub focused: bool,
 }
 #[derive(Clone, Copy, PartialEq)]
 pub enum SoundCmd {
@@ -101,6 +106,11 @@ pub enum SoundCmd {
 }
 
 impl World {
+    /// Applies the volume setting, and silence in the background when the game asks for it.
+    pub fn set_loudness(&mut self) {
+        let quiet = !self.focused && (self.settings.mute_in_background || self.settings.pause_in_background);
+        self.audio.master(if quiet { 0.0 } else { self.settings.volume });
+    }
     pub fn log(&mut self, level: Level, text: impl Into<String>) {
         self.push_log(LogLine { level, text: text.into(), script: None });
     }
@@ -234,6 +244,7 @@ impl Engine {
             physics: Physics::new(files.clone()),
             input: Input::default(),
             tweens: vec![],
+            anims: Default::default(),
             particles: Particles::default(),
             audio: Audio::new(files.clone(), opts.audio),
             chars: HashMap::new(),
@@ -265,6 +276,8 @@ impl Engine {
             respawn: None,
             want_spawn: false,
             last_dt: 1.0 / 60.0,
+            fps: 60.0,
+            focused: true,
         };
         let world = Rc::new(RefCell::new(world));
         let lua = LuaHost::new(world.clone()).map_err(|e| anyhow!("Lua failed to start: {e}"))?;
@@ -330,6 +343,7 @@ impl Engine {
                     character::register(w, *id);
                 }
             }
+            animation::scene_started(w, target);
             w.physics.refresh_queries();
             w.dom.take_changes();
             w.want_spawn = w.dom.find_deep(target, "SpawnLocation").is_some()
@@ -653,6 +667,11 @@ impl Engine {
             w.time += dt as f64;
             w.frame += 1;
             w.last_dt = dt;
+            if dt > 0.0 {
+                let k = (dt * 3.0).min(1.0);
+                w.fps = 1.0 / ((1.0 - k) / w.fps.max(1.0) + k * dt);
+            }
+            w.set_loudness();
             w.time
         };
         self.process_input();
@@ -677,6 +696,8 @@ impl Engine {
         for (id, s) in done {
             self.lua.tween_done(id, s);
         }
+        let news = animation::step(&mut self.world.borrow_mut(), dt, false);
+        self.tell_animations(news);
         self.flush();
         self.simulate(dt);
         self.flush();
@@ -698,7 +719,7 @@ impl Engine {
             if w.saves_dirty && w.frame % 60 == 0 {
                 w.write_saves();
             }
-            let msgs: Vec<String> = w.physics.warnings.drain(..).chain(w.audio.warnings.drain(..)).collect();
+            let msgs: Vec<String> = w.anims.problems.drain(..).chain(w.physics.warnings.drain(..)).chain(w.audio.warnings.drain(..)).collect();
             for m in msgs {
                 w.log(Level::Warn, m);
             }
@@ -709,9 +730,23 @@ impl Engine {
         }
     }
 
+    /// Runs the scripts that wait for an animation to end or to pass a marker.
+    fn tell_animations(&mut self, (ended, marks): (Vec<Id>, Vec<(Id, String)>)) {
+        for (id, m) in marks {
+            if self.world.borrow().watched.contains(&id) {
+                self.lua.fire(id, "MarkerReached", &[Value::str(&m)]);
+            }
+        }
+        for id in ended {
+            if self.world.borrow().watched.contains(&id) {
+                self.lua.fire(id, "Ended", &[]);
+            }
+        }
+    }
     fn simulate(&mut self, dt: f32) {
         let mut fires: Vec<Fire> = vec![];
         let st = |s: &str| Value::Enum(EnumVal::of("HumanoidState", s));
+        let news;
         {
             let mut g = self.world.borrow_mut();
             let w = &mut *g;
@@ -740,6 +775,7 @@ impl Engine {
                 }
             }
             character::animate(w);
+            news = animation::step(w, dt, true);
             // Clean up whatever fell out of the world.
             let limit = w.dom.get(scene).unwrap().num(P::FallHeight);
             let roots: Vec<(Id, Id)> = w.chars.iter().map(|(h, c)| (*h, c.root)).collect();
@@ -762,6 +798,7 @@ impl Engine {
                 }
             }
         }
+        self.tell_animations(news);
         for (id, n, a) in fires {
             if self.world.borrow().watched.contains(&id) {
                 self.lua.fire(id, n, &a);

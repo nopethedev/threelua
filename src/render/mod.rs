@@ -32,15 +32,26 @@ pub struct Quality {
     pub local_layers: u32,
     pub local_map: u32,
     pub material: u32,
+    pub shadows: bool,
 }
 impl Quality {
     pub fn named(n: &str) -> Quality {
         match n {
-            "Low" => Quality { msaa: 1, cascades: 3, sun_map: 1024, samples: 5, ao: false, local_layers: 6, local_map: 512, material: 256 },
-            "Medium" => Quality { msaa: 4, cascades: 3, sun_map: 2048, samples: 8, ao: true, local_layers: 12, local_map: 512, material: 512 },
-            "Ultra" => Quality { msaa: 4, cascades: 4, sun_map: 4096, samples: 24, ao: true, local_layers: 48, local_map: 1024, material: 1024 },
-            _ => Quality { msaa: 4, cascades: 4, sun_map: 2048, samples: 14, ao: true, local_layers: 24, local_map: 1024, material: 512 },
+            "Low" => Quality { msaa: 1, cascades: 3, sun_map: 1024, samples: 5, ao: false, local_layers: 6, local_map: 512, material: 256, shadows: true },
+            "Medium" => Quality { msaa: 4, cascades: 3, sun_map: 2048, samples: 8, ao: true, local_layers: 12, local_map: 512, material: 512, shadows: true },
+            "Ultra" => Quality { msaa: 4, cascades: 4, sun_map: 4096, samples: 24, ao: true, local_layers: 48, local_map: 1024, material: 1024, shadows: true },
+            _ => Quality { msaa: 4, cascades: 4, sun_map: 2048, samples: 14, ao: true, local_layers: 24, local_map: 1024, material: 512, shadows: true },
         }
+    }
+    /// The preset a project asks for, minus whatever it switches off.
+    pub fn of(s: &crate::project::Settings) -> Quality {
+        let mut q = Quality::named(&s.quality);
+        q.shadows = s.shadows;
+        q.ao &= s.ambient_occlusion;
+        if !s.antialiasing {
+            q.msaa = 1;
+        }
+        q
     }
 }
 
@@ -723,7 +734,7 @@ impl Renderer {
         let cam = Cull::new(&view_proj, true);
 
         // ---- sun cascades ----
-        let shadows = li.bool(P::GlobalShadows) && sun.light.max_element() > 0.001;
+        let shadows = self.quality.shadows && li.bool(P::GlobalShadows) && sun.light.max_element() > 0.001;
         let q = self.quality;
         let n = q.cascades as usize;
         let far = li.num(P::ShadowDistance).clamp(10.0, 2000.0);
@@ -765,7 +776,7 @@ impl Renderer {
         let mut local_vp: Vec<Mat4> = vec![];
         for l in &mut sc.lamps {
             let need = if l.gpu.color.w > 0.5 { 1 } else { 6 };
-            if !l.shadows || local_vp.len() + need > q.local_layers as usize {
+            if !l.shadows || !q.shadows || local_vp.len() + need > q.local_layers as usize {
                 continue;
             }
             l.gpu.extra.y = local_vp.len() as f32;
@@ -1154,6 +1165,7 @@ impl Renderer {
             let mut b = ui::Builder { text: &mut self.text, quads: vec![], runs: vec![], k };
             b.nodes(f.dom, f.nodes, &f.ui, &mut |p| sizes.get(p).copied().unwrap_or(Vec2::ONE));
             b.prompt(&f.ui, canvas);
+            b.fps(&f.ui, canvas);
             (quads, runs) = (b.quads, b.runs);
             if !self.text.reset {
                 break;

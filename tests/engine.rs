@@ -670,3 +670,180 @@ fn walls_do_not_hold_or_lift() {
     r.frames(60);
     assert!((root(&r).y - y).abs() < 0.2, "a jump against a wall comes back down: {}", root(&r));
 }
+
+// ---------------------------------------------------------------- animation
+
+fn animate(g: &mut Game, parent: Id, name: &str, tracks: &str, more: &[(P, Value)]) -> Id {
+    let a = g.p.dom.add("Animation", name, parent);
+    g.p.dom.set(a, P::Tracks, Value::str(tracks)).unwrap();
+    for (p, v) in more {
+        g.p.dom.set(a, *p, v.clone()).unwrap();
+    }
+    a
+}
+fn slide(from: [f32; 3], to: [f32; 3], origin: [f32; 3]) -> String {
+    format!(
+        r#"{{"origin":[{},{},{},0,0,0,1],"tracks":[{{"target":"","property":"Position","type":"Vector3","keys":[{{"time":0,"value":{from:?},"style":"Linear"}},{{"time":1,"value":{to:?}}}]}}]}}"#,
+        origin[0], origin[1], origin[2]
+    )
+}
+fn pos(r: &Run, id: Id) -> Vec3 {
+    r.e.world.borrow().dom.get(id).unwrap().vec3(P::Position)
+}
+fn close(a: Vec3, b: Vec3) -> bool {
+    a.distance(b) < 0.06
+}
+#[test]
+fn a_door_opens_closes_and_opens_again() {
+    let mut g = Game::new();
+    let door = g.part("Door", [5.0, 3.0, 0.0], [4.0, 6.0, 1.0], true);
+    let (shut, open) = ([5.0, 3.0, 0.0], [5.0, 9.0, 0.0]);
+    for (n, a, b) in [("Open", shut, open), ("Close", open, shut)] {
+        animate(&mut g, door, n, &slide(a, b, shut), &[(P::Length, Value::Num(1.0))]);
+    }
+    g.script(
+        door,
+        "local d = script.Parent
+        d.Open.Ended:Connect(function() print('open') end)
+        d.Close.Ended:Connect(function() print('shut') end)
+        for i = 1, 2 do
+            d.Open:Play() assert(d.Open.IsPlaying)
+            d.Open.Ended:Wait()
+            d.Close:Play()
+            d.Close.Ended:Wait()
+        end
+        d.Position += Vector3.new(0, 0, 20)
+        d.Open:Play()",
+    );
+    let mut r = g.start();
+    r.frames(32);
+    assert!((pos(&r, door).y - 6.0).abs() < 0.3, "halfway: {}", pos(&r, door));
+    r.frames(36);
+    assert!(pos(&r, door).y < 9.0, "on its way down again");
+    r.frames(300);
+    assert_eq!(r.out(), ["open", "shut", "open", "shut", "open"]);
+    assert!(close(pos(&r, door), Vec3::new(5.0, 9.0, 20.0)), "opens from where a script put it: {}", pos(&r, door));
+}
+#[test]
+fn a_spinning_part_still_travels_straight() {
+    let mut g = Game::new();
+    let p = g.part("P", [0.0, 5.0, 0.0], [1.0, 1.0, 1.0], true);
+    animate(&mut g, p, "A", &slide([0.0, 5.0, 0.0], [10.0, 5.0, 0.0], [0.0, 5.0, 0.0]), &[(P::Length, Value::Num(1.0)), (P::Playing, Value::Bool(true))]);
+    g.script(p, "while true do task.wait() script.Parent.Rotation += Vector3.new(0, 7, 0) end");
+    let mut r = g.start();
+    for _ in 0..70 {
+        r.frames(1);
+        let at = pos(&r, p);
+        assert!(at.z.abs() < 1e-3 && at.y == 5.0, "{at}");
+    }
+    assert!(close(pos(&r, p), Vec3::new(10.0, 5.0, 0.0)));
+}
+#[test]
+fn copies_play_from_their_own_place() {
+    let mut g = Game::new();
+    let m = g.p.dom.add("Model", "Lift", g.scene);
+    let base = g.part("Base", [0.0, 1.0, 0.0], [4.0, 1.0, 4.0], true);
+    let top = g.part("Top", [0.0, 2.0, 3.0], [4.0, 1.0, 4.0], true);
+    for p in [base, top] {
+        g.p.dom.set_parent(p, Some(m)).unwrap();
+    }
+    g.p.dom.set(m, P::PrimaryPart, Value::Ref(Some(base))).unwrap();
+    let t = slide([0.0, 2.0, 3.0], [0.0, 6.0, 3.0], [0.0, 1.0, 0.0]).replace(r#""target":"""#, r#""target":"Top""#);
+    animate(&mut g, m, "Up", &t, &[(P::Length, Value::Num(1.0)), (P::Playing, Value::Bool(true))]);
+    let s = g.scene;
+    g.script(
+        s,
+        "local c = workspace.Lift:Clone()
+        c.Name = 'Copy'
+        c.Parent = workspace
+        c:PivotTo(CFrame.new(50, 1, 0) * CFrame.Angles(0, math.rad(90), 0))",
+    );
+    let mut r = g.start();
+    r.frames(80);
+    assert!(close(pos(&r, top), Vec3::new(0.0, 6.0, 3.0)), "{}", pos(&r, top));
+    let c = {
+        let w = r.e.world.borrow();
+        let m = w.dom.find(w.active.unwrap(), "Copy").unwrap();
+        w.dom.find(m, "Top").unwrap()
+    };
+    assert!(close(pos(&r, c), Vec3::new(53.0, 6.0, 0.0)), "the turned copy: {}", pos(&r, c));
+    assert!(r.log.is_empty(), "{:?}", r.out());
+}
+#[test]
+fn animations_loop_mark_and_scrub() {
+    let mut g = Game::new();
+    let p = g.part("P", [0.0, 5.0, 0.0], [1.0, 1.0, 1.0], true);
+    let t = r#"{"tracks":[{"target":"","property":"Transparency","type":"number","keys":[{"time":0,"value":0,"style":"Linear"},{"time":1,"value":1}]}],"markers":[{"time":0,"name":"start"},{"time":0.5,"name":"half"}]}"#;
+    animate(&mut g, p, "A", t, &[(P::Length, Value::Num(1.0)), (P::Looped, Value::Bool(true))]);
+    g.script(
+        p,
+        "local a = script.Parent.A
+        a.MarkerReached:Connect(function(n) print(n) end)
+        a.Ended:Connect(function() print('never') end)
+        a:Play()
+        task.wait(2.25)
+        a:Pause()
+        task.wait(0.1)
+        a.TimePosition = 0.75
+        task.wait(0.1)
+        print(math.round(script.Parent.Transparency * 100))
+        a.Looped = false
+        a.PlaybackSpeed = -1
+        a:Resume()
+        task.wait(1)
+        print(script.Parent.Transparency, a.Playing)",
+    );
+    let mut r = g.start();
+    r.frames(240);
+    assert_eq!(r.out(), ["start", "half", "start", "half", "start", "75", "never", "0 false"]);
+}
+#[test]
+fn a_character_waves_while_it_walks() {
+    let mut r = walker("");
+    r.e.lua.eval(
+        r#"local c = Players.LocalPlayer.Character
+        local a = Instance.new("Animation")
+        a.Name = "Wave"
+        a.Length, a.Looped = 1, true
+        a.Tracks = [[{"origin":[0,0,0,0,0,0,1],"tracks":[
+            {"target":"RightArm","property":"Position","type":"Vector3","keys":[{"time":0,"value":[1.3,3,0]}]},
+            {"target":"RightArm","property":"Rotation","type":"Vector3","keys":[{"time":0,"value":[0,0,170]}]}]}]]
+        a.Parent = c
+        a:Play()"#,
+    );
+    let hand = |r: &Run| {
+        let w = r.e.world.borrow();
+        let a = w.dom.find(w.local_character().unwrap(), "RightArm").unwrap();
+        w.dom.get(a).unwrap().vec3(P::Position)
+    };
+    r.input(InputEvent::Key("W", true));
+    r.frames(40);
+    let up = hand(&r) - root(&r);
+    assert!(up.distance(Vec3::new(1.3, 3.0, 0.0)) < 0.05, "the hand stays up on the moving body: {up}");
+    r.e.lua.eval("Players.LocalPlayer.Character.Wave:Stop()");
+    r.frames(3);
+    assert!((hand(&r) - root(&r)).y < 1.0, "the walk takes over again");
+    assert!(r.log.iter().all(|l| l.0 == Level::Info), "{:?}", r.out());
+}
+#[test]
+fn scripts_change_game_settings() {
+    let mut g = Game::new();
+    let s = g.scene;
+    g.script(
+        s,
+        "assert(GameSettings.Volume == 1)
+        GameSettings.Volume = 0.25
+        GameSettings.Quality = 'Low'
+        GameSettings.Shadows = false
+        print(GameSettings.Volume, GameSettings.Quality, GameSettings.Shadows, GameSettings.MaxFps)
+        print(pcall(function() GameSettings.Quality = 'Nice' end))
+        print(pcall(function() return GameSettings.Nope end))",
+    );
+    let mut r = g.start();
+    r.frames(2);
+    let o = r.out().join("\n");
+    assert!(o.starts_with("0.25 Low false 0\nfalse"), "{o}");
+    assert!(o.contains("expects \"Low\"") && o.contains("Nope is not a valid member"), "{o}");
+    let w = r.e.world.borrow();
+    assert!(threelua::render::Quality::of(&w.settings) == threelua::render::Quality { shadows: false, ..threelua::render::Quality::named("Low") });
+}

@@ -1,9 +1,10 @@
 //! The editor's window and the screen for choosing a project.
-use super::theme::{self, Shades};
+use super::theme;
 use super::*;
-use crate::app::{self, player::save_dir, player::Cursor, Screen};
-use egui::{vec2, RichText, TextEdit};
-use std::path::Path;
+use super::home::Home;
+use super::prefs::{preview_file, Prefs};
+use crate::app::{self, player::Cursor, Screen};
+use crate::mcp::{self, Reply, Server};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 use winit::application::ApplicationHandler;
@@ -11,153 +12,6 @@ use winit::dpi::LogicalSize;
 use winit::event::{DeviceEvent, DeviceId, ElementState, WindowEvent};
 use winit::event_loop::{ActiveEventLoop, ControlFlow, EventLoop};
 use winit::window::{Window, WindowId};
-
-/// Remembered between runs.
-#[derive(Default, Clone)]
-pub struct Prefs {
-    pub recent: Vec<PathBuf>,
-    pub light: bool,
-}
-impl Prefs {
-    fn file() -> Option<PathBuf> {
-        Some(save_dir()?.parent()?.join("editor.json"))
-    }
-    pub fn load() -> Prefs {
-        let j: serde_json::Value = Self::file().and_then(|f| std::fs::read(f).ok()).and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_default();
-        let recent = j["recent"].as_array().map(|a| a.iter().filter_map(|p| p.as_str()).map(PathBuf::from).filter(|p| p.join("project.json").is_file()).collect()).unwrap_or_default();
-        Prefs { recent, light: j["light"].as_bool().unwrap_or(false) }
-    }
-    fn save(&self) {
-        if let Some(f) = Self::file() {
-            let _ = std::fs::create_dir_all(f.parent().unwrap());
-            let r: Vec<String> = self.recent.iter().map(|p| p.to_string_lossy().into()).collect();
-            let _ = std::fs::write(f, serde_json::json!({ "recent": r, "light": self.light }).to_string());
-        }
-    }
-    fn used(&mut self, p: &Path) {
-        let p = std::fs::canonicalize(p).unwrap_or(p.to_path_buf());
-        // Windows canonical paths start with \\?\, which other programs dislike.
-        let p = PathBuf::from(p.to_string_lossy().trim_start_matches(r"\\?\"));
-        self.recent.retain(|r| *r != p);
-        self.recent.insert(0, p);
-        self.recent.truncate(8);
-        self.save();
-    }
-}
-
-/// The start screen.
-pub struct Home {
-    name: String,
-    place: String,
-    error: Option<String>,
-    logo: Option<egui::TextureHandle>,
-    pub chosen: Option<PathBuf>,
-}
-impl Default for Home {
-    fn default() -> Self {
-        let h = std::env::var_os(if cfg!(windows) { "USERPROFILE" } else { "HOME" }).map(PathBuf::from).unwrap_or_default();
-        let docs = h.join("Documents");
-        let place = if docs.is_dir() { docs } else { h }.join("ThreeLua");
-        Home { name: "My Game".into(), place: place.to_string_lossy().into(), error: None, logo: None, chosen: None }
-    }
-}
-/// Sample projects shipped next to the program.
-fn samples() -> Vec<PathBuf> {
-    let Some(d) = std::env::current_exe().ok().and_then(|e| e.parent().map(|p| p.to_path_buf())) else { return vec![] };
-    let mut v: Vec<PathBuf> = [d.join("samples"), PathBuf::from("samples")]
-        .iter()
-        .filter_map(|s| std::fs::read_dir(s).ok())
-        .flat_map(|r| r.flatten().map(|e| e.path()))
-        .filter(|p| p.join("project.json").is_file())
-        .collect();
-    v.dedup_by_key(|p| p.file_name().map(|n| n.to_owned()));
-    v
-}
-impl Home {
-    pub fn ui(&mut self, ctx: &egui::Context, prefs: &Prefs) {
-        let s = Shades::of(!prefs.light);
-        egui::CentralPanel::default().frame(egui::Frame::new().fill(s.panel)).show(ctx, |ui| {
-            let w = 760.0f32.min(ui.available_width() - 40.0);
-            let pad = (ui.available_width() - w) * 0.5;
-            ui.add_space((ui.available_height() * 0.5 - 230.0).max(24.0));
-            ui.horizontal_top(|ui| {
-                ui.add_space(pad);
-                let logo = self.logo.get_or_insert_with(|| {
-                    let i = image::imageops::resize(&crate::art::builtin("icon").unwrap(), 128, 128, image::imageops::FilterType::Lanczos3);
-                    ctx.load_texture("home logo", egui::ColorImage::from_rgba_unmultiplied([128, 128], &i), egui::TextureOptions::LINEAR)
-                });
-                ui.add(egui::Image::new((logo.id(), vec2(64.0, 64.0))));
-                ui.add_space(8.0);
-                ui.vertical(|ui| {
-                    ui.add_space(10.0);
-                    ui.label(RichText::new("ThreeLua").font(theme::bold(28.0)));
-                    ui.label(RichText::new("3D games in Lua").color(s.dim));
-                });
-            });
-            ui.add_space(26.0);
-            ui.horizontal_top(|ui| {
-                ui.add_space(pad);
-                ui.vertical(|ui| {
-                    ui.set_width(w * 0.5 - 20.0);
-                    ui.label(RichText::new("New project").font(theme::bold(15.0)));
-                    ui.add_space(8.0);
-                    ui.label(RichText::new("Name").color(s.dim));
-                    ui.add(TextEdit::singleline(&mut self.name).desired_width(w * 0.5 - 40.0).margin(vec2(8.0, 6.0)));
-                    ui.add_space(6.0);
-                    ui.label(RichText::new("Folder").color(s.dim));
-                    ui.horizontal(|ui| {
-                        ui.add(TextEdit::singleline(&mut self.place).desired_width(w * 0.5 - 116.0).margin(vec2(8.0, 6.0)));
-                        if ui.button("Browse").clicked() {
-                            if let Some(d) = rfd::FileDialog::new().pick_folder() {
-                                self.place = d.to_string_lossy().into();
-                            }
-                        }
-                    });
-                    ui.add_space(12.0);
-                    let b = egui::Button::new(RichText::new("Create project").font(theme::bold(13.5)).color(egui::Color32::from_rgb(40, 30, 10))).fill(theme::ACCENT);
-                    if ui.add_sized(vec2(140.0, 32.0), b).clicked() {
-                        match crate::template::create(&PathBuf::from(&self.place), self.name.trim()) {
-                            Ok(p) => self.chosen = Some(p),
-                            Err(e) => self.error = Some(format!("{e:#}")),
-                        }
-                    }
-                    if let Some(e) = &self.error {
-                        ui.add_space(6.0);
-                        ui.label(RichText::new(e).color(theme::RED));
-                    }
-                });
-                ui.add_space(30.0);
-                ui.vertical(|ui| {
-                    ui.set_width(w * 0.5 - 20.0);
-                    ui.label(RichText::new("Open").font(theme::bold(15.0)));
-                    ui.add_space(8.0);
-                    if ui.add_sized(vec2(140.0, 28.0), egui::Button::new("Open a folder")).clicked() {
-                        if let Some(d) = rfd::FileDialog::new().pick_folder() {
-                            if d.join("project.json").is_file() {
-                                self.chosen = Some(d);
-                            } else {
-                                self.error = Some("That folder has no project.json, so it is not a ThreeLua project.".into());
-                            }
-                        }
-                    }
-                    for (t, list) in [("Recent", prefs.recent.clone()), ("Samples", samples())] {
-                        if list.is_empty() {
-                            continue;
-                        }
-                        ui.add_space(12.0);
-                        ui.label(RichText::new(t).color(s.dim));
-                        for p in list {
-                            let n = p.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
-                            if ui.add(egui::Button::new(RichText::new(n).font(theme::bold(13.0))).frame(false)).on_hover_text(p.to_string_lossy()).clicked() {
-                                self.chosen = Some(p);
-                            }
-                        }
-                    }
-                });
-            });
-        });
-    }
-}
 
 struct Win {
     screen: Screen,
@@ -169,6 +23,8 @@ struct Win {
     cursor: Cursor,
     last: Instant,
     title: String,
+    /// When to take the picture for the start screen.
+    picture: Option<Instant>,
 }
 struct App {
     folder: Option<PathBuf>,
@@ -176,10 +32,21 @@ struct App {
     win: Option<Win>,
     error: Option<anyhow::Error>,
     next: Instant,
+    /// Calls from AI programs.
+    agent: Option<Server>,
 }
+/// Something arrived from another thread.
+struct Wake;
 pub fn run(folder: Option<PathBuf>) -> Result<()> {
-    let el = EventLoop::new()?;
-    let mut app = App { folder, prefs: Prefs::load(), win: None, error: None, next: Instant::now() };
+    let el = EventLoop::<Wake>::with_user_event().build()?;
+    let proxy = el.create_proxy();
+    let agent = mcp::live_dir().and_then(|d| {
+        let wake = move || {
+            let _ = proxy.send_event(Wake);
+        };
+        Server::start(&d, wake).map_err(|e| eprintln!("warning: AI programs cannot connect: {e:#}")).ok()
+    });
+    let mut app = App { folder, prefs: Prefs::load(), win: None, error: None, next: Instant::now(), agent };
     el.run_app(&mut app)?;
     app.error.map(Err).unwrap_or(Ok(()))
 }
@@ -194,10 +61,11 @@ impl App {
         let ctx = egui::Context::default();
         theme::fonts(&ctx);
         theme::apply(&ctx, !self.prefs.light);
+        ctx.set_zoom_factor(self.prefs.ui_scale);
         let max = screen.gpu.device.limits().max_texture_dimension_2d as usize;
         let state = egui_winit::State::new(ctx.clone(), egui::ViewportId::ROOT, &window, Some(window.scale_factor() as f32), None, Some(max));
         let paint = Paint::new(&screen.gpu, screen.format);
-        let mut w = Win { screen, state, ctx, paint, studio: None, home: Home::default(), cursor: Cursor::default(), last: Instant::now(), title: String::new() };
+        let mut w = Win { screen, state, ctx, paint, studio: None, home: Home::new(&self.prefs), cursor: Cursor::default(), last: Instant::now(), title: String::new(), picture: None };
         if let Some(ed) = ed {
             self.show(&mut w, ed);
         }
@@ -205,8 +73,35 @@ impl App {
     }
     fn show(&mut self, w: &mut Win, mut ed: Editor) {
         self.prefs.used(&ed.folder);
-        ed.dark = !self.prefs.light;
+        self.prefs.save();
+        ed.use_prefs(self.prefs.clone());
+        w.picture = Some(Instant::now() + Duration::from_secs(2));
         w.studio = Some(Studio::new(w.ctx.clone(), ed, &w.screen.gpu));
+    }
+    /// Carries out what AI programs asked for. This also works while the window is minimised.
+    fn serve(&mut self) {
+        let (Some(mut w), Some(agent)) = (self.win.take(), self.agent.take()) else { return };
+        while let Ok(c) = agent.calls.try_recv() {
+            if !self.prefs.mcp {
+                c.answer(Err(anyhow::anyhow!("the user turned off MCP connections in ThreeLua's Editor settings")));
+                continue;
+            }
+            // On the start screen a project can simply be opened.
+            if let (None, "show", Some(f)) = (&w.studio, c.tool.as_str(), &c.folder) {
+                match Editor::open(f.clone()) {
+                    Ok(ed) => self.show(&mut w, ed),
+                    Err(e) => {
+                        c.answer(Err(e));
+                        continue;
+                    }
+                }
+            }
+            match &mut w.studio {
+                Some(s) => s.serve(&c),
+                None => c.reply(Reply::Elsewhere(None)),
+            }
+        }
+        (self.win, self.agent) = (Some(w), Some(agent));
     }
     fn frame(&mut self, el: &ActiveEventLoop) -> Result<()> {
         let Some(mut w) = self.win.take() else { return Ok(()) };
@@ -227,8 +122,13 @@ impl App {
         let full = match &mut w.studio {
             Some(s) => s.frame(&mut w.paint, input, dt, &view, px),
             None => {
-                let (home, prefs) = (&mut w.home, &self.prefs);
-                let full = w.ctx.run(input, |c| home.ui(c, prefs));
+                let (home, old) = (&mut w.home, self.prefs.clone());
+                let full = w.ctx.run(input, |c| home.ui(c, &mut self.prefs));
+                if self.prefs != old {
+                    self.prefs.save();
+                    theme::apply(&w.ctx, !self.prefs.light);
+                    w.ctx.set_zoom_factor(self.prefs.ui_scale);
+                }
                 w.paint.draw(&w.screen.gpu, &w.ctx, &full, &view, px);
                 full
             }
@@ -255,15 +155,27 @@ impl App {
             } else {
                 cap
             };
-            if e.dark == self.prefs.light {
-                self.prefs.light = !e.dark;
+            if e.prefs != self.prefs {
+                self.prefs = e.prefs.clone();
                 self.prefs.save();
             }
+            if std::mem::take(&mut e.just_saved) {
+                w.picture = Some(now);
+            }
+            if w.picture.is_some_and(|t| t <= now) && e.tab == Tab::Scene && !e.playing() {
+                w.picture = None;
+                if let Some((f, i)) = preview_file(&e.folder).zip(s.picture(280, 176)) {
+                    let _ = std::fs::create_dir_all(f.parent().unwrap());
+                    let _ = i.save(f);
+                }
+            }
+            let e = &mut s.ed;
             if e.quit {
                 el.exit();
             }
             if let Some(p) = e.open_other.take() {
                 w.studio = None;
+                w.home.refresh();
                 if !p.as_os_str().is_empty() {
                     open = Some(p);
                 }
@@ -288,7 +200,11 @@ impl App {
         Ok(())
     }
 }
-impl ApplicationHandler for App {
+impl ApplicationHandler<Wake> for App {
+    fn user_event(&mut self, _: &ActiveEventLoop, _: Wake) {
+        self.serve();
+        self.next = Instant::now();
+    }
     fn resumed(&mut self, el: &ActiveEventLoop) {
         if self.win.is_none() {
             match self.start(el) {

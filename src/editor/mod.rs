@@ -1,13 +1,17 @@
 //! The editor: scene tree, properties, viewport, scripts and play testing.
-mod bottom;
+pub mod bottom;
 mod dialogs;
 mod explorer;
+pub mod home;
+pub mod prefs;
 mod props;
 mod script;
+pub mod agent;
 pub mod theme;
+pub mod timeline;
 mod viewport;
 pub mod window;
-pub use dialogs::{file_name, runtime};
+pub use dialogs::{file_name, game_path, runtime};
 
 use crate::dom::{Dom, Id};
 use crate::engine::{Engine, Level, LogLine, Options};
@@ -84,7 +88,7 @@ pub struct Editor {
     pub show_ui: bool,
     pub show_grid: bool,
     pub cam: FlyCam,
-    pub dark: bool,
+    pub prefs: prefs::Prefs,
     pub log: Vec<LogLine>,
     pub dirty: bool,
     undo: Vec<Snap>,
@@ -99,11 +103,17 @@ pub struct Editor {
     ex: explorer::State,
     vp: viewport::State,
     sc: script::State,
-    bot: bottom::State,
+    pub bot: bottom::State,
+    pub tl: timeline::State,
     dlg: dialogs::State,
     /// Things only the window can do.
     pub quit: bool,
     pub open_other: Option<PathBuf>,
+    /// A save went through since the window last looked.
+    pub just_saved: bool,
+    last_save: f64,
+    /// The interface size that is in effect, to tell a changed setting from Ctrl and plus.
+    zoom: f32,
     status: Option<(String, f64)>,
 }
 
@@ -129,7 +139,7 @@ impl Editor {
             show_ui: true,
             show_grid: true,
             cam: FlyCam { pos: Vec3::new(0.0, 14.0, 32.0), yaw: 0.0, pitch: -18.0 },
-            dark: true,
+            prefs: Default::default(),
             log: vec![],
             dirty: false,
             undo: vec![],
@@ -144,9 +154,13 @@ impl Editor {
             vp: Default::default(),
             sc: Default::default(),
             bot: Default::default(),
+            tl: Default::default(),
             dlg: Default::default(),
             quit: false,
             open_other: None,
+            just_saved: false,
+            last_save: 0.0,
+            zoom: 1.0,
             status: None,
         };
         for w in warn {
@@ -157,6 +171,33 @@ impl Editor {
     }
     fn say(&mut self, level: Level, text: impl Into<String>) {
         self.log.push(LogLine { level, text: text.into(), script: None });
+    }
+    /// Takes over the user's preferences when a project opens.
+    pub fn use_prefs(&mut self, p: prefs::Prefs) {
+        (self.snap, self.snap_move, self.snap_turn, self.show_grid) = (p.snap, p.snap_move, p.snap_turn, p.grid);
+        self.zoom = p.ui_scale;
+        self.prefs = p;
+    }
+    /// Applies preferences that changed and remembers what the toolbar and keyboard changed.
+    fn sync_prefs(&mut self, ctx: &egui::Context) {
+        if ctx.style().visuals.dark_mode == self.prefs.light {
+            theme::apply(ctx, !self.prefs.light);
+        }
+        if self.prefs.ui_scale != self.zoom {
+            ctx.set_zoom_factor(self.prefs.ui_scale);
+        } else if ctx.zoom_factor() != self.zoom && ctx.cumulative_pass_nr() > 1 {
+            self.prefs.ui_scale = ctx.zoom_factor();
+        }
+        self.zoom = self.prefs.ui_scale;
+        let p = &mut self.prefs;
+        (p.snap, p.snap_move, p.snap_turn, p.grid) = (self.snap, self.snap_move, self.snap_turn, self.show_grid);
+        let due = p.autosave > 0 && self.now - self.last_save > p.autosave as f64 * 60.0;
+        if due && !self.playing() {
+            self.last_save = self.now;
+            if self.dirty {
+                self.save();
+            }
+        }
     }
     fn toast(&mut self, text: impl Into<String>) {
         self.status = Some((text.into(), self.now + 4.0));
@@ -180,7 +221,7 @@ impl Editor {
 
     // ---- undo ----
     fn snap_now(&self) -> Snap {
-        Snap { dom: self.cur.clone(), settings: self.project.settings.clone(), scene: self.scene, sel: self.sel.clone() }
+        Snap { dom: self.clean(), settings: self.project.settings.clone(), scene: self.scene, sel: self.sel.clone() }
     }
     /// Call before changing anything. Edits with the same key in quick succession share one step.
     pub fn mark(&mut self, key: &str) {
@@ -201,6 +242,7 @@ impl Editor {
     }
     fn restore(&mut self, s: Snap) {
         self.cur = s.dom;
+        self.forget_pose();
         self.project.settings = s.settings;
         self.sel = s.sel;
         self.scene = if self.cur.exists(s.scene) { s.scene } else { self.cur.children(self.cur.scenes).first().copied().unwrap_or(s.scene) };
@@ -304,6 +346,9 @@ impl Editor {
     }
     pub fn insert(&mut self, cls: &str, parent: Option<Id>) -> Id {
         self.mark("");
+        if cls == "Character" {
+            return self.insert_character(parent);
+        }
         let parent = parent.unwrap_or_else(|| self.insert_parent(cls));
         let name = self.free_name(parent, cls);
         let id = self.cur.add(cls, &name, parent);
@@ -338,6 +383,18 @@ impl Editor {
         self.ex.reveal = Some(id);
         id
     }
+    /// A character like the player's, to animate or to control with a script.
+    fn insert_character(&mut self, parent: Option<Id>) -> Id {
+        let parent = parent.unwrap_or_else(|| self.insert_parent("Model"));
+        let at = self.drop_point(Vec3::new(2.0, 5.1, 2.0));
+        let n = self.free_name(parent, "Character");
+        let id = crate::character::build_default(&mut self.cur, &n);
+        self.cur.pivot_to(id, CFrame::new(at, glam::Quat::IDENTITY));
+        let _ = self.cur.set_parent(id, Some(parent));
+        self.sel = vec![id];
+        self.ex.reveal = Some(id);
+        id
+    }
     /// Selected objects without those inside another selected object, and without the fixed services.
     fn roots(&self) -> Vec<Id> {
         let s: Vec<Id> = self.sel.iter().copied().filter(|s| self.cur.exists(*s) && !self.is_fixed(*s)).collect();
@@ -360,6 +417,7 @@ impl Editor {
         self.tidy();
     }
     pub fn duplicate(&mut self) {
+        self.unpose();
         let r = self.roots();
         if r.is_empty() {
             return;
@@ -380,6 +438,7 @@ impl Editor {
         self.ex.reveal = self.sel.last().copied();
     }
     pub fn copy(&mut self) {
+        self.unpose();
         self.clip = self.roots().iter().map(|i| tree_to_json(&self.cur, *i)).collect();
     }
     pub fn paste(&mut self, into: Option<Id>) {
@@ -462,6 +521,7 @@ impl Editor {
         if s == self.scene || self.playing() {
             return;
         }
+        self.unpose();
         let n = self.name(self.scene);
         self.saved_cams.insert(n, self.cam);
         self.scene = s;
@@ -493,6 +553,7 @@ impl Editor {
 
     // ---- saving, playing ----
     pub fn save(&mut self) -> bool {
+        self.unpose();
         let live = self.playing();
         if !live {
             std::mem::swap(&mut self.project.dom, &mut self.cur);
@@ -504,6 +565,8 @@ impl Editor {
         match r {
             Ok(()) => {
                 self.dirty = false;
+                self.just_saved = true;
+                self.last_save = self.now;
                 self.toast("Saved");
                 true
             }
@@ -518,7 +581,13 @@ impl Editor {
         if self.playing() {
             return;
         }
-        self.log.clear();
+        if self.prefs.save_on_play && self.dirty && !self.save() {
+            return;
+        }
+        if self.prefs.clear_output {
+            self.log.clear();
+        }
+        self.unpose();
         let scene = self.name(self.scene);
         self.project.dom = std::mem::take(&mut self.cur);
         let o = Options { audio: true, studio: true, save_dir: crate::app::player::save_dir(), scene: (!from_menu).then_some(scene) };
@@ -579,6 +648,9 @@ impl Editor {
         if matches!(self.tab, Tab::Script(_)) {
             return;
         }
+        if self.tl.hot {
+            self.timeline_keys(ctx);
+        }
         if hit(cmd_shift, Key::G) {
             self.ungroup();
         }
@@ -630,6 +702,7 @@ impl Editor {
     pub fn ui(&mut self, ctx: &egui::Context, dt: f32) {
         self.now = ctx.input(|i| i.time);
         self.time += dt as f64;
+        self.sync_prefs(ctx);
         let mut ended = false;
         let cmd = self.bot.run.take();
         if let Some(p) = &mut self.play {
@@ -659,13 +732,16 @@ impl Editor {
         self.tidy();
         self.top(ctx);
         self.status_bar(ctx);
-        let fill = Shades::of(self.dark);
+        let fill = Shades::of(!self.prefs.light);
         let plain = egui::Frame::new().fill(fill.panel);
         egui::SidePanel::left("explorer").resizable(true).default_width(262.0).width_range(180.0..=520.0).frame(plain).show(ctx, |ui| fixed(ui, |ui| self.explorer(ui)));
         egui::SidePanel::right("properties").resizable(true).default_width(344.0).width_range(240.0..=560.0).frame(plain).show(ctx, |ui| fixed(ui, |ui| self.properties(ui)));
-        egui::TopBottomPanel::bottom("bottom").resizable(true).default_height(176.0).height_range(60.0..=600.0).frame(plain).show(ctx, |ui| fixed(ui, |ui| self.bottom(ui)));
+        // The timeline keeps a height of its own.
+        let (key, tall) = if self.bot.tab == bottom::Tab::Animation { ("timeline", 250.0) } else { ("bottom", 176.0) };
+        egui::TopBottomPanel::bottom(key).resizable(true).default_height(tall).height_range(60.0..=600.0).frame(plain).show(ctx, |ui| fixed(ui, |ui| self.bottom(ui)));
         egui::CentralPanel::default().frame(egui::Frame::new().fill(fill.line)).show(ctx, |ui| self.center(ui));
         self.dialogs(ctx);
+        self.animate(dt);
         self.swap_live();
         // Buttons that end or start the game act once the trees are back in place.
         if let Some(c) = self.dlg.deferred.take() {
@@ -826,10 +902,30 @@ impl Paint {
     }
 }
 impl Studio {
+    /// Answers a call from an AI program.
+    pub fn serve(&mut self, c: &crate::mcp::Call) {
+        use crate::mcp::{same_folder, Reply};
+        if c.folder.as_ref().is_some_and(|f| !same_folder(f, &self.ed.folder)) {
+            return c.reply(Reply::Elsewhere(Some(self.ed.folder.clone())));
+        }
+        match c.tool.as_str() {
+            "show" => c.answer(Ok(vec![])),
+            "test_game" => c.reply(Reply::Test(Box::new(self.ed.snapshot()))),
+            t => {
+                let r = &mut self.r;
+                let a = self.ed.call_tool(t, &c.args, &mut |e, s| agent::shoot(e, r, s));
+                if !t.starts_with("get_") && !t.starts_with("read_") {
+                    self.ed.toast(format!("AI: {}{}", t.replace('_', " "), if a.is_err() { " (did not work)" } else { "" }));
+                }
+                c.answer(a);
+            }
+        }
+        self.ctx.request_repaint();
+    }
     pub fn new(ctx: egui::Context, ed: Editor, gpu: &Gpu) -> Studio {
         theme::fonts(&ctx);
-        theme::apply(&ctx, ed.dark);
-        let q = Quality::named(&ed.project.settings.quality);
+        theme::apply(&ctx, !ed.prefs.light);
+        let q = Quality::of(&ed.project.settings);
         Studio {
             r: Renderer::new(gpu, q, wgpu::TextureFormat::Rgba8Unorm),
             ctx,
@@ -858,6 +954,11 @@ impl Studio {
         paint.draw(&g, &ctx, &full, out, px);
         full
     }
+    /// The 3D view as it is now, cropped and shrunk.
+    pub fn picture(&self, w: u32, h: u32) -> Option<image::RgbaImage> {
+        let i = self.r.gpu.read(&self.vp.as_ref()?.0).ok()?;
+        Some(image::DynamicImage::ImageRgba8(i).resize_to_fill(w, h, image::imageops::FilterType::Triangle).to_rgba8())
+    }
     fn view(&mut self, paint: &mut Paint, w: u32, h: u32) {
         let g = self.r.gpu.clone();
         if self.vp.as_ref().is_none_or(|(t, _)| (t.width(), t.height()) != (w, h)) {
@@ -873,7 +974,10 @@ impl Studio {
             self.vp = Some((t, id));
             self.ed.vp.texture = Some(id);
         }
-        let q = Quality::named(&self.ed.project.settings.quality);
+        let q = match &self.ed.play {
+            Some(p) => Quality::of(&p.engine.world.borrow().settings),
+            None => Quality::of(&self.ed.project.settings),
+        };
         if q != self.r.quality {
             self.r = Renderer::new(&g, q, wgpu::TextureFormat::Rgba8Unorm);
         }

@@ -3,9 +3,16 @@ use super::theme::{self, Shades, ACCENT, RED};
 use super::*;
 use egui::{pos2, vec2, Align2, Color32, Rect, RichText, ScrollArea, Sense, TextEdit, Ui};
 
+#[derive(Clone, Copy, PartialEq, Default, Debug)]
+pub enum Tab {
+    #[default]
+    Output,
+    Assets,
+    Animation,
+}
 #[derive(Default)]
 pub struct State {
-    assets: bool,
+    pub tab: Tab,
     filter: String,
     hide_info: bool,
     cmd: String,
@@ -25,16 +32,20 @@ impl Editor {
         let (r, _) = ui.allocate_exact_size(vec2(ui.available_width(), 27.0), Sense::hover());
         ui.painter().rect_filled(r, 0.0, s.header);
         let mut h = ui.new_child(egui::UiBuilder::new().max_rect(r.shrink2(vec2(6.0, 1.0))).layout(egui::Layout::left_to_right(egui::Align::Center)));
-        for (k, n) in ["Output", "Assets"].iter().enumerate() {
-            let on = self.bot.assets == (k == 1);
-            let t = RichText::new(*n).font(if on { theme::bold(12.5) } else { egui::FontId::proportional(12.5) }).color(if on { s.text } else { s.dim });
+        for (k, n) in [(Tab::Output, "Output"), (Tab::Assets, "Assets"), (Tab::Animation, "Animation")] {
+            let on = self.bot.tab == k;
+            let t = RichText::new(n).font(if on { theme::bold(12.5) } else { egui::FontId::proportional(12.5) }).color(if on { s.text } else { s.dim });
             if h.add(egui::Button::new(t).frame(false)).clicked() {
-                self.bot.assets = k == 1;
+                self.bot.tab = k;
             }
             h.add_space(6.0);
         }
         h.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-            if self.bot.assets {
+            if self.bot.tab == Tab::Animation {
+                if ui.small_button("New animation").on_hover_text("For the selected object, or the scene when nothing is selected").clicked() {
+                    self.new_animation();
+                }
+            } else if self.bot.tab == Tab::Assets {
                 if ui.small_button("Import files").clicked() {
                     if let Some(f) = rfd::FileDialog::new().add_filter("Images, models and sounds", KINDS).pick_files() {
                         self.import(&f);
@@ -57,10 +68,10 @@ impl Editor {
                 ui.add(TextEdit::singleline(&mut self.bot.filter).hint_text("Filter").desired_width(130.0));
             }
         });
-        if self.bot.assets {
-            self.assets(ui);
-        } else {
-            self.output(ui);
+        match self.bot.tab {
+            Tab::Output => self.output(ui),
+            Tab::Assets => self.assets(ui),
+            Tab::Animation => self.timeline(ui),
         }
     }
     pub fn assets_dirty(&mut self) {
@@ -167,7 +178,7 @@ impl Editor {
             }
         }
         if !out.is_empty() {
-            self.bot.assets = true;
+            self.bot.tab = Tab::Assets;
             self.assets_dirty();
             let t = format!("Imported {} file{}", out.len(), if out.len() == 1 { "" } else { "s" });
             self.toast(t);

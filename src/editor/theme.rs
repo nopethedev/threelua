@@ -194,6 +194,11 @@ pub fn class_icon(p: &Painter, r: Rect, class: &ClassDef, s: &Shades) {
     } else if n == "Sound" {
         line(&[at(-5.5, -2.0), at(-2.5, -2.0), at(1.0, -5.0), at(1.0, 5.0), at(-2.5, 2.0), at(-5.5, 2.0), at(-5.5, -2.0)], s.dim);
         line(&[at(4.0, -3.0), at(5.3, 0.0), at(4.0, 3.0)], s.dim);
+    } else if n == "Animation" {
+        line(&[at(-6.0, 4.5), at(6.0, 4.5)], s.dim);
+        for (x, y) in [(-3.5, 0.5), (3.0, -3.0)] {
+            p.add(egui::Shape::convex_polygon(vec![at(x, y - 3.2), at(x + 3.2, y), at(x, y + 3.2), at(x - 3.2, y)], gold, egui::Stroke::NONE));
+        }
     } else if n == "ParticleEmitter" {
         for (x, y, r) in [(0.0, 4.0, 1.5), (-3.5, 0.0, 1.2), (3.0, -0.5, 1.6), (-0.5, -4.5, 1.1)] {
             p.circle_filled(at(x, y), r * u, gold);
@@ -228,6 +233,9 @@ pub enum Glyph {
     Magnet,
     Ui,
     Grid,
+    Record,
+    /// Back to the start.
+    Start,
 }
 pub fn glyph(p: &Painter, r: Rect, g: Glyph, col: Color32) {
     let c = r.center();
@@ -264,6 +272,13 @@ pub fn glyph(p: &Painter, r: Rect, g: Glyph, col: Color32) {
             line(&[(-6.0, 1.0), (-6.0, 6.0), (-1.0, 6.0)]);
             line(&[(6.0, -1.0), (6.0, -6.0), (1.0, -6.0)]);
             line(&[(-5.5, 5.5), (5.5, -5.5)]);
+        }
+        Glyph::Record => {
+            p.circle_filled(c, 5.5 * u, col);
+        }
+        Glyph::Start => {
+            fill(&[(5.5, -5.5), (5.5, 5.5), (-3.0, 0.0)]);
+            line(&[(-5.0, -5.5), (-5.0, 5.5)]);
         }
         Glyph::Play => fill(&[(-4.0, -6.0), (6.0, 0.0), (-4.0, 6.0)]),
         Glyph::Pause => {

@@ -30,7 +30,7 @@ pub fn lua_value(v: &Value) -> String {
 fn cell(s: &str) -> String {
     s.replace('|', "\\|").replace('\n', " ")
 }
-fn class_page(c: &ClassDef) -> String {
+pub fn class_page(c: &ClassDef) -> String {
     let mut o = format!("## {}\n\n{}\n\n", c.name, c.doc);
     if !c.base.is_empty() {
         let _ = writeln!(o, "Inherits [{0}](#{1}).{2}\n", c.base, c.base.to_lowercase(), if c.creatable { format!(" Create it with `Instance.new(\"{}\")` or the editor's insert menu.", c.name) } else { String::new() });
@@ -114,7 +114,7 @@ pub fn enums() -> String {
 }
 pub fn write(dir: &Path) -> Result<usize> {
     std::fs::create_dir_all(dir)?;
-    let pages = [("class-reference.md", classes()), ("libraries.md", libraries()), ("enums.md", enums())];
+    let pages = [("class-reference.md", classes()), ("libraries.md", libraries()), ("enums.md", enums()), ("mcp-tools.md", crate::mcp::reference())];
     for (n, t) in &pages {
         std::fs::write(dir.join(n), t.trim_end().to_string() + "\n")?;
     }
@@ -124,7 +124,7 @@ pub fn write(dir: &Path) -> Result<usize> {
 mod tests {
     #[test]
     fn committed_reference_is_current() {
-        for (n, t) in [("class-reference.md", super::classes()), ("libraries.md", super::libraries()), ("enums.md", super::enums())] {
+        for (n, t) in [("class-reference.md", super::classes()), ("libraries.md", super::libraries()), ("enums.md", super::enums()), ("mcp-tools.md", crate::mcp::reference())] {
             let p = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("docs").join(n);
             let have = std::fs::read_to_string(&p).unwrap_or_default().replace("\r\n", "\n");
             assert!(have == t.trim_end().to_string() + "\n", "docs/{n} is out of date, run: threelua docs docs");

@@ -63,6 +63,7 @@ pub fn build_default(dom: &mut Dom, name: &str) -> Id {
             (P::Shape, Value::str(shape)),
             (P::Color, Value::Color(color)),
             (P::Position, Value::Vec3(*joint + *off)),
+            (P::PivotOffset, Value::Vec3(-*off)),
             (P::Anchored, Value::Bool(true)),
             (P::CanCollide, Value::Bool(false)),
             (P::CanTouch, Value::Bool(false)),
@@ -367,8 +368,10 @@ pub fn camera(w: &mut World, dt: f32) {
     }
     w.cam.first_person = w.cam.dist < 1.5 && Some(subject) == w.local_character();
     if w.input.mouse_down[2] || w.input.lock_center || w.cam.first_person {
-        w.cam.yaw -= w.input.delta.x * 0.005;
-        w.cam.pitch = (w.cam.pitch - w.input.delta.y * 0.005).clamp(-1.45, 1.35);
+        let k = 0.005 * w.settings.mouse_speed;
+        let ky = if w.settings.invert_y { -k } else { k };
+        w.cam.yaw -= w.input.delta.x * k;
+        w.cam.pitch = (w.cam.pitch - w.input.delta.y * ky).clamp(-1.45, 1.35);
     }
     if kind == "Follow" {
         let moving = w.chars.values().find(|c| c.model == subject).map(|c| (c.move_dir, c.yaw));

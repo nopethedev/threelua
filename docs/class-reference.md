@@ -9,7 +9,7 @@ Every object has the properties, methods and events of the classes it inherits f
 - Parts: [Folder](#folder), [Model](#model), [BasePart](#basepart), [Part](#part), [SpawnLocation](#spawnlocation), [MeshPart](#meshpart), [Attachment](#attachment)
 - Looks: [Camera](#camera), [Light](#light), [PointLight](#pointlight), [SpotLight](#spotlight), [Lighting](#lighting), [Sky](#sky), [Decal](#decal), [Texture](#texture), [SurfaceAppearance](#surfaceappearance), [ParticleEmitter](#particleemitter)
 - The tree: [Instance](#instance), [DataModel](#datamodel), [Scenes](#scenes), [Scene](#scene), [Storage](#storage), [Global](#global), [Players](#players), [Player](#player), [Constraint](#constraint)
-- Gameplay and physics: [Sound](#sound), [ClickDetector](#clickdetector), [ProximityPrompt](#proximityprompt), [WeldConstraint](#weldconstraint), [HingeConstraint](#hingeconstraint), [RopeConstraint](#ropeconstraint), [SpringConstraint](#springconstraint), [Humanoid](#humanoid), [NumberValue](#numbervalue), [IntValue](#intvalue), [StringValue](#stringvalue), [BoolValue](#boolvalue), [ObjectValue](#objectvalue), [BindableEvent](#bindableevent)
+- Gameplay and physics: [Sound](#sound), [Animation](#animation), [ClickDetector](#clickdetector), [ProximityPrompt](#proximityprompt), [WeldConstraint](#weldconstraint), [HingeConstraint](#hingeconstraint), [RopeConstraint](#ropeconstraint), [SpringConstraint](#springconstraint), [Humanoid](#humanoid), [NumberValue](#numbervalue), [IntValue](#intvalue), [StringValue](#stringvalue), [BoolValue](#boolvalue), [ObjectValue](#objectvalue), [BindableEvent](#bindableevent)
 
 ## Instance
 
@@ -197,6 +197,7 @@ Inherits [Instance](#instance).
 | `Position` | Vector3 | 0, 0, 0 | World position of the centre, in studs. |
 | `Rotation` | Vector3 | 0, 0, 0 | Rotation in degrees (`Orientation` is an alias). |
 | `Size` | Vector3 | 4, 1, 2 | Size in studs. |
+| `PivotOffset` | Vector3 | 0, 0, 0 | Point it turns around in the editor and in animations, measured from its centre. Put it on the hinge of a door. |
 | `Color` | Color3 | #A3A2A5 | Base colour (`Color3` is an alias). |
 | `Material` | Enum.Material | Plastic | Surface material. Sets the texture and the automatic roughness and metallic values. |
 | `Transparency` | number | 0 | 0 is solid, 1 is invisible. |
@@ -477,6 +478,37 @@ Inherits [Instance](#instance). Create it with `Instance.new("Sound")` or the ed
 | Event | |
 |---|---|
 | `Ended()` | Playback reached the end. |
+
+## Animation
+
+Moves and changes its parent, and anything inside that parent, along keyframes. Made in the Animation tab of the editor.
+
+Inherits [Instance](#instance). Create it with `Instance.new("Animation")` or the editor's insert menu.
+
+| Property | Type | Default | |
+|---|---|---|---|
+| `Length` | number | 2 | Seconds from start to end. |
+| `Playing` | boolean | false | Whether it is playing. Set true to start with the scene. |
+| `Looped` | boolean | false | Start over at the end. |
+| `PlaybackSpeed` | number | 1 | 1 is normal, 2 twice as fast, -1 backwards. |
+| `TimePosition` | number | 0 | Current moment in seconds. Setting it shows that moment, also while it is not playing. |
+| `Tracks` | string | "" | The keyframes as JSON text. Edited in the Animation tab. |
+
+| Read only | |
+|---|---|
+| `IsPlaying`: boolean | Same as Playing. |
+
+| Method | |
+|---|---|
+| `:Play(fadeSeconds: number?)` | Plays from the start, blending in from the current look when given a time. |
+| `:Stop()` | Stops and goes back to the first moment. |
+| `:Pause()` | Stops where it is. |
+| `:Resume()` | Continues after Pause. |
+
+| Event | |
+|---|---|
+| `Ended()` | Reached the end. Does not fire while Looped is on. |
+| `MarkerReached(name: string)` | Playback passed a marker, set in the Animation tab. |
 
 ## ClickDetector
 

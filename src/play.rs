@@ -46,7 +46,7 @@ fn ui_state(w: &World, v: &View) -> UiState {
         let text = |p| i.str(p).to_string();
         Some((at, i.en(P::KeyCode).to_string(), text(P::ActionText), text(P::ObjectText), if hold > 0.0 { held / hold } else { 0.0 }))
     });
-    UiState { hover: w.hover, down: w.gui_down, focus: w.focus, prompt, time: w.time }
+    UiState { hover: w.hover, down: w.gui_down, focus: w.focus, prompt, time: w.time, fps: w.settings.show_fps.then_some(w.fps) }
 }
 
 pub fn format_log(l: &LogLine) -> String {
@@ -90,9 +90,9 @@ impl Headless {
         r.picture(&f, w.viewport.x as u32, w.viewport.y as u32)
     }
 }
-pub fn offscreen(quality: &str) -> Result<Renderer> {
+pub fn offscreen(quality: Quality) -> Result<Renderer> {
     let g = Gpu::headless()?;
-    Ok(Renderer::new(&g, Quality::named(quality), wgpu::TextureFormat::Rgba8Unorm))
+    Ok(Renderer::new(&g, quality, wgpu::TextureFormat::Rgba8Unorm))
 }
 /// Handy for tools that only have an id.
 pub fn scene_name(w: &World) -> String {

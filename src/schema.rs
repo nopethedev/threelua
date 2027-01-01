@@ -37,7 +37,7 @@ props! {
     PaddingBottom, PaddingLeft, PaddingRight, FillDirection, HorizontalAlignment, VerticalAlignment, SortOrder,
     Padding, CellSize, CellPadding, Scale, AspectRatio, DominantAxis, Gravity, ActiveScene, LocalPlayer, Character,
     CharacterAutoLoads, RespawnTime, RespawnLocation, CameraMinZoom, CameraMaxZoom, FallHeight, TextLineHeight,
-    BorderRadius, Duration, CanvasGroupTransparency,
+    BorderRadius, Duration, CanvasGroupTransparency, Tracks, PivotOffset,
 }
 impl P {
     pub fn name(self) -> &'static str {
@@ -205,6 +205,7 @@ fn build() -> Schema {
         (Position, v3t, v3(0.0, 0.0, 0.0), "Transform", "World position of the centre, in studs."),
         (Rotation, v3t, v3(0.0, 0.0, 0.0), "Transform", "Rotation in degrees (`Orientation` is an alias)."),
         (Size, v3t, v3(4.0, 1.0, 2.0), "Transform", "Size in studs."),
+        (PivotOffset, v3t, v3(0.0, 0.0, 0.0), "Transform", "Point it turns around in the editor and in animations, measured from its centre. Put it on the hinge of a door."),
         (Color, col, c(163, 162, 165), "Appearance", "Base colour (`Color3` is an alias)."),
         (Material, et("Material"), e("Material", "Plastic"), "Appearance", "Surface material. Sets the texture and the automatic roughness and metallic values."),
         (Transparency, num, n(0.0), "Appearance", "0 is solid, 1 is invisible."),
@@ -343,6 +344,14 @@ fn build() -> Schema {
         (PlaybackSpeed, num, n(1.0), "Sound", "Speed and pitch."),
         (RollOffMinDistance, num, n(10.0), "Sound", "Distance at which a positional sound starts to fade."),
         (RollOffMaxDistance, num, n(120.0), "Sound", "Distance at which it is silent."),
+    ]);
+    x.class("Animation", "Instance", true, "Moves and changes its parent, and anything inside that parent, along keyframes. Made in the Animation tab of the editor.", vec![
+        (Length, num, n(2.0), "Animation", "Seconds from start to end."),
+        (Playing, Bool, b(false), "Animation", "Whether it is playing. Set true to start with the scene."),
+        (Looped, Bool, b(false), "Animation", "Start over at the end."),
+        (PlaybackSpeed, num, n(1.0), "Animation", "1 is normal, 2 twice as fast, -1 backwards."),
+        (TimePosition, num, n(0.0), "Animation", "Current moment in seconds. Setting it shows that moment, also while it is not playing."),
+        (Tracks, Str, s(""), "Animation", "The keyframes as JSON text. Edited in the Animation tab."),
     ]);
     x.class("ClickDetector", "Instance", true, "Makes its parent part clickable with the mouse.", vec![
         (MaxActivationDistance, num, n(64.0), "Behavior", "Furthest distance from the character (or camera) that still counts."),

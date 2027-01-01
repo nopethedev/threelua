@@ -50,6 +50,10 @@ impl Screen {
     pub fn size(&self) -> (u32, u32) {
         (self.config.width, self.config.height)
     }
+    pub fn set_vsync(&mut self, on: bool) {
+        self.config.present_mode = if on { PresentMode::AutoVsync } else { PresentMode::AutoNoVsync };
+        self.surface.configure(&self.gpu.device, &self.config);
+    }
     pub fn resize(&mut self, w: u32, h: u32) {
         if w > 0 && h > 0 && (w, h) != self.size() {
             let max = self.gpu.device.limits().max_texture_dimension_2d;

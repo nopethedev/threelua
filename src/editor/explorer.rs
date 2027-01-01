@@ -19,8 +19,8 @@ pub struct State {
 }
 /// Classes offered when inserting, by purpose.
 const GROUPS: &[(&str, &[&str])] = &[
-    ("Common", &["Part", "Script", "MeshPart", "PointLight", "ScreenGui", "Decal", "ParticleEmitter", "Sound"]),
-    ("3D", &["Part", "MeshPart", "SpawnLocation", "Model", "Folder", "Attachment", "Camera"]),
+    ("Common", &["Part", "Script", "MeshPart", "PointLight", "ScreenGui", "Decal", "ParticleEmitter", "Sound", "Animation"]),
+    ("3D", &["Part", "MeshPart", "SpawnLocation", "Model", "Character", "Folder", "Attachment", "Camera"]),
     ("Looks", &["PointLight", "SpotLight", "Lighting", "Sky", "Decal", "Texture", "SurfaceAppearance", "ParticleEmitter"]),
     ("Scripts", &["Script", "ModuleScript"]),
     ("Interface", &["ScreenGui", "BillboardGui", "Frame", "TextLabel", "TextButton", "TextBox", "ImageLabel", "ImageButton", "ScrollingFrame"]),
@@ -38,14 +38,17 @@ pub fn insert_list(ui: &mut Ui, search: &mut String, scene_too: bool) -> Option<
     let mut out = None;
     let s = Shades::from(ui);
     let mut row = |ui: &mut Ui, n: &'static str, first: bool| {
-        let Some(c) = class(n) else { return };
+        // Not a class: a whole model, ready to animate.
+        let character = n == "Character";
+        let Some(c) = class(if character { "Humanoid" } else { n }) else { return };
+        let tip = if character { "A figure like the player's, to animate or to use as an enemy or a shopkeeper.".to_string() } else { c.doc.replace('`', "") };
         let (r, resp) = ui.allocate_exact_size(vec2(ui.available_width(), 23.0), Sense::click());
         if resp.hovered() || (first && !q.is_empty()) {
             ui.painter().rect_filled(r, 4.0, ui.visuals().widgets.hovered.bg_fill);
         }
         theme::class_icon(ui.painter(), Rect::from_center_size(pos2(r.left() + 14.0, r.center().y), vec2(14.0, 14.0)), c, &s);
         ui.painter().text(pos2(r.left() + 30.0, r.center().y), Align2::LEFT_CENTER, n, egui::FontId::proportional(13.0), s.text);
-        if resp.on_hover_text(c.doc.replace('`', "")).clicked() || (first && enter && !q.is_empty()) {
+        if resp.on_hover_text(tip).clicked() || (first && enter && !q.is_empty()) {
             out = Some(n);
         }
     };
@@ -53,6 +56,7 @@ pub fn insert_list(ui: &mut Ui, search: &mut String, scene_too: bool) -> Option<
         ui.spacing_mut().item_spacing.y = 0.0;
         if !q.is_empty() {
             let mut v: Vec<&str> = schema().classes.iter().filter(|c| c.creatable && c.name.to_lowercase().contains(&q) && (scene_too || c.name != "Scene")).map(|c| c.name).collect();
+            v.extend("character".contains(&q).then_some("Character"));
             v.sort_by_key(|n| (!n.to_lowercase().starts_with(&q), n.len()));
             for (i, n) in v.iter().enumerate() {
                 row(ui, n, i == 0);

@@ -223,6 +223,12 @@ impl PType {
 }
 
 impl Value {
+    pub fn as_vec3(&self) -> Option<Vec3> {
+        match self {
+            Value::Vec3(v) => Some(*v),
+            _ => None,
+        }
+    }
     pub fn str(s: &str) -> Value {
         Value::Str(Arc::from(s))
     }

@@ -4,14 +4,17 @@
 use anyhow::{bail, Context, Result};
 use std::path::{Path, PathBuf};
 use threelua::app::{self, player};
-use threelua::{editor, play, project, project::Project, schema::P, template};
+use threelua::render::Quality;
+use threelua::{editor, play, project, project::{Bundle, Project}, mcp, template};
 
 const HELP: &str = "ThreeLua - 3D game engine scripted in Lua
 
   threelua new <folder>                  create a project
+           [--template player]           blank, base, player or demo
   threelua editor [folder]               open the editor
   threelua run <folder>                  play a project in a window
   threelua build <folder> [--out file]   make a standalone game executable
+           [--separate]                  keep the game files in a data folder beside it
            [--runtime threelua.exe]      (for another system, name its engine file)
   threelua check <folder>                find script and project mistakes
   threelua test <folder>                 run without a window and report errors
@@ -19,6 +22,7 @@ const HELP: &str = "ThreeLua - 3D game engine scripted in Lua
   threelua screenshot <folder>           render a picture without a window
            [--out shot.png] [--scene Name] [--seconds 1] [--size 1920x1080] [--quality High]
            [--camera x,y,z,pitch,yaw]
+  threelua mcp [folder]                  let an AI program work in the editor (MCP server)
   threelua docs <folder>                 write the Lua API reference
   threelua version
 
@@ -35,9 +39,9 @@ impl Args {
         let mut it = a.into_iter();
         while let Some(s) = it.next() {
             match s.strip_prefix("--") {
-                Some("fullscreen") => r.opts.push(("fullscreen".into(), "true".into())),
+                Some(o @ ("fullscreen" | "separate")) => r.opts.push((o.into(), "true".into())),
                 Some(o) => {
-                    let known = ["out", "runtime", "seconds", "scene", "size", "quality", "camera", "scale"];
+                    let known = ["out", "runtime", "seconds", "scene", "size", "quality", "camera", "scale", "template"];
                     if !known.contains(&o) {
                         bail!("unknown option --{o}");
                     }
@@ -106,26 +110,7 @@ fn play(project: Project, a: &Args) -> Result<()> {
 }
 /// Problems found without running anything.
 fn check(p: &Project) -> Vec<String> {
-    let mut out = vec![];
-    let d = &p.dom;
-    if d.find(d.scenes, &p.settings.start_scene).is_none() {
-        out.push(format!("the start scene \"{}\" does not exist", p.settings.start_scene));
-    }
-    d.walk(d.root, &mut |id, i| {
-        if let Some(s) = i.try_get(P::Source) {
-            let threelua::types::Value::Str(s) = s else { return };
-            if let Some((line, e)) = threelua::lua::check_syntax(s) {
-                out.push(format!("{}:{line}: {e}", d.path(id)));
-            }
-        }
-        for (def, v) in i.props() {
-            let threelua::types::Value::Str(s) = v else { continue };
-            if s.starts_with("assets/") && !matches!(def.id, P::Source | P::Text) && !p.files.exists(s) {
-                out.push(format!("{}.{}: the file {s} does not exist", d.path(id), def.id.name()));
-            }
-        }
-    });
-    out
+    editor::agent::check(&p.settings, &p.dom, &p.files)
 }
 fn real_main() -> Result<()> {
     let a = Args::parse(std::env::args().skip(1).collect());
@@ -138,7 +123,9 @@ fn real_main() -> Result<()> {
         "new" => {
             let f = a.folder()?;
             let name = f.file_name().context("name the new folder")?.to_string_lossy().to_string();
-            template::create_at(&f, &name)?;
+            let t = a.opt("template").unwrap_or("player");
+            let t = template::Template::parse(t).with_context(|| format!("there is no template {t}. Use blank, base, player or demo"))?;
+            template::create_as(&f, &name, t)?;
             println!("Created {}\n\n  threelua editor {0}\n  threelua run {0}", f.display());
         }
         "editor" => editor::window::run(a.free.get(1).map(PathBuf::from))?,
@@ -156,8 +143,9 @@ fn real_main() -> Result<()> {
             };
             let exe = rt.extension().is_some_and(|e| e.eq_ignore_ascii_case("exe"));
             let n = editor::file_name(&p.settings.name);
-            let out = a.opt("out").map(PathBuf::from).unwrap_or_else(|| f.join("build").join(if exe { format!("{n}.exe") } else { n }));
-            let size = project::publish(&f, &rt, &out)?;
+            let how = if a.opt("separate").is_some() { Bundle::Separate } else { Bundle::OneFile };
+            let out = a.opt("out").map(PathBuf::from).unwrap_or_else(|| editor::game_path(&f.join("build"), &n, exe, how));
+            let size = project::publish(&f, &rt, &out, how)?;
             println!("{} ({:.1} MB)", out.display(), size as f64 / 1e6);
         }
         "check" => {
@@ -185,6 +173,7 @@ fn real_main() -> Result<()> {
                 bail!("{errors} script errors");
             }
         }
+        "mcp" => mcp::run(a.free.get(1).map(PathBuf::from))?,
         "docs" => {
             let n = threelua::docs::write(&a.folder()?)?;
             println!("Wrote {n} pages");
@@ -200,7 +189,12 @@ fn real_main() -> Result<()> {
             for l in &h.log {
                 eprintln!("{}", play::format_log(l));
             }
-            let mut r = play::offscreen(a.opt("quality").unwrap_or(&p.settings.quality))?;
+            let mut r = {
+                if let Some(q) = a.opt("quality") {
+                    p.settings.quality = q.into();
+                }
+                play::offscreen(Quality::of(&p.settings))
+            }?;
             let t = std::time::Instant::now();
             let img = match a.opt("camera") {
                 Some(c) => {

@@ -108,6 +108,23 @@ Quick sound effects.
 |---|---|
 | `SoundService:Play(soundId: string, volume: number?, speed: number?)` | Plays a sound once without creating a Sound object. |
 
+## GameSettings
+
+The settings of the running game, for options menus. They start as the project settings and changes last until the game closes, so keep the player's choice with SaveService.
+
+| | |
+|---|---|
+| `GameSettings.Volume: number` | Loudness of everything, 0 to 1. |
+| `GameSettings.MouseSpeed: number` | How far the mouse turns the camera. 1 is normal. |
+| `GameSettings.InvertY: boolean` | Moving the mouse up looks down. |
+| `GameSettings.Fullscreen: boolean` | Fullscreen or a window. |
+| `GameSettings.VSync: boolean` | Waits for the screen, which prevents tearing. |
+| `GameSettings.MaxFps: number` | Frame rate limit. 0 means none. |
+| `GameSettings.ShowFps: boolean` | Shows the frame rate in a corner. |
+| `GameSettings.Quality: string` | "Low", "Medium", "High" or "Ultra". |
+| `GameSettings.RenderScale: number` | Resolution of the 3D picture, 0.25 to 2. 1 matches the window. |
+| `GameSettings.Shadows / AmbientOcclusion / Antialiasing: boolean` | Switches single effects off for slow computers. |
+
 ## CollectionService
 
 Finds objects by tag.

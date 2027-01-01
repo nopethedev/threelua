@@ -32,6 +32,8 @@ pub struct UiState {
     /// Centre of a proximity prompt in UI pixels, key, action, object, hold progress.
     pub prompt: Option<(Vec2, String, String, String, f32)>,
     pub time: f64,
+    /// Shown in the top right corner.
+    pub fps: Option<f32>,
 }
 pub struct Builder<'a> {
     pub text: &'a mut Text,
@@ -270,6 +272,15 @@ impl Builder<'_> {
         while let Some(b) = bars.pop() {
             self.fill(b.1, b.2, Vec4::new(0.45, 0.46, 0.48, 0.85), b.3);
         }
+    }
+    pub fn fps(&mut self, st: &UiState, canvas: Vec2) {
+        let Some(fps) = st.fps else { return };
+        let p = Place { xf: Affine2::IDENTITY, clip: Rect::new(Vec2::ZERO, canvas), depth: -1.0 };
+        let (f, t) = (font_index("MontserratBold"), format!("{fps:.0} fps"));
+        let w = self.text.width(f, &t) * 18.0 + 20.0;
+        let r = Rect::new(Vec2::new(canvas.x - w - 12.0, 12.0), Vec2::new(w, 30.0));
+        self.fill(p, r, Vec4::new(0.07, 0.08, 0.09, 0.7), 8.0);
+        self.line(p, f, &t, 18.0, Vec2::new(r.min.x + 10.0, r.center().y + 6.5), Vec4::ONE);
     }
     pub fn prompt(&mut self, st: &UiState, canvas: Vec2) {
         let Some((at, key, action, object, hold)) = &st.prompt else { return };

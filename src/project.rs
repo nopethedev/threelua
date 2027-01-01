@@ -69,6 +69,24 @@ pub struct Settings {
     pub render_scale: f32,
     pub hdr_output: bool,
     pub icon: String,
+    /// Players may drag the window edges.
+    pub resizable: bool,
+    /// Frames per second the game never exceeds. 0 means no limit.
+    pub max_fps: u32,
+    pub show_fps: bool,
+    /// F11 and Alt+Enter switch to fullscreen.
+    pub fullscreen_key: bool,
+    /// Stop the game while another window is in front.
+    pub pause_in_background: bool,
+    pub shadows: bool,
+    pub ambient_occlusion: bool,
+    pub antialiasing: bool,
+    /// Loudness of everything, 0 to 1.
+    pub volume: f32,
+    pub mute_in_background: bool,
+    /// Multiplies how far the mouse turns the camera.
+    pub mouse_speed: f32,
+    pub invert_y: bool,
 }
 impl Default for Settings {
     fn default() -> Self {
@@ -84,6 +102,18 @@ impl Default for Settings {
             render_scale: 1.0,
             hdr_output: false,
             icon: String::new(),
+            resizable: true,
+            max_fps: 0,
+            show_fps: false,
+            fullscreen_key: true,
+            pause_in_background: false,
+            shadows: true,
+            ambient_occlusion: true,
+            antialiasing: true,
+            volume: 1.0,
+            mute_in_background: false,
+            mouse_speed: 1.0,
+            invert_y: false,
         }
     }
 }
@@ -117,6 +147,13 @@ fn un_col(j: &J) -> Option<Vec3> {
     }
 }
 
+/// A single value as it appears in save files. References are lost.
+pub fn value_json(v: &Value) -> J {
+    to_json(v, &HashMap::new())
+}
+pub fn json_value(j: &J, ty: PType) -> Option<Value> {
+    from_json(j, ty)
+}
 fn to_json(v: &Value, ids: &HashMap<Id, String>) -> J {
     match v {
         Value::Nil => J::Null,
@@ -251,6 +288,8 @@ fn node_json(dom: &Dom, id: Id, ids: &HashMap<Id, String>) -> J {
         let j = match (d.id, v) {
             // One array entry per line keeps scripts readable in diffs.
             (P::Source, Value::Str(s)) => J::Array(s.split('\n').map(|l| J::String(l.into())).collect()),
+            // Keyframes are stored as real JSON, not as text inside JSON.
+            (P::Tracks, Value::Str(s)) => serde_json::from_str(s).unwrap_or(J::String(s.to_string())),
             _ => to_json(v, ids),
         };
         props.insert(d.id.name().into(), j);
@@ -320,6 +359,7 @@ fn node_from_json(
                     let l: Vec<&str> = lines.iter().map(|l| l.as_str().unwrap_or("")).collect();
                     Some(Value::str(&l.join("\n")))
                 }
+                (P::Tracks, J::Object(_)) => Some(Value::str(&v.to_string())),
                 _ => from_json(v, def.ty),
             };
             match value {
@@ -392,6 +432,8 @@ impl Project {
         let st = |j: &J, d: &str| j.as_str().unwrap_or(d).to_string();
         let w = &j["window"];
         let g = &j["graphics"];
+        let (a, m) = (&j["audio"], &j["input"]);
+        let yes = |j: &J, d: bool| j.as_bool().unwrap_or(d);
         let settings = Settings {
             name: st(&j["name"], &d.name),
             version: st(&j["version"], &d.version),
@@ -404,6 +446,18 @@ impl Project {
             render_scale: g["renderScale"].as_f64().unwrap_or(1.0).clamp(0.25, 2.0) as f32,
             hdr_output: g["hdrOutput"].as_bool().unwrap_or(false),
             icon: st(&j["icon"], ""),
+            resizable: yes(&w["resizable"], true),
+            max_fps: w["maxFps"].as_u64().unwrap_or(0).min(1000) as u32,
+            show_fps: yes(&w["showFps"], false),
+            fullscreen_key: yes(&w["fullscreenKey"], true),
+            pause_in_background: yes(&w["pauseInBackground"], false),
+            shadows: yes(&g["shadows"], true),
+            ambient_occlusion: yes(&g["ambientOcclusion"], true),
+            antialiasing: yes(&g["antialiasing"], true),
+            volume: a["volume"].as_f64().unwrap_or(1.0).clamp(0.0, 1.0) as f32,
+            mute_in_background: yes(&a["muteInBackground"], false),
+            mouse_speed: m["mouseSpeed"].as_f64().unwrap_or(1.0).clamp(0.05, 10.0) as f32,
+            invert_y: yes(&m["invertY"], false),
         };
         let mut warnings = vec![];
         let mut dom = Dom::new();
@@ -468,8 +522,16 @@ impl Project {
         let j = json!({
             "name": s.name, "version": s.version, "engine": env!("CARGO_PKG_VERSION"),
             "startScene": s.start_scene, "icon": s.icon, "scenes": scenes,
-            "window": { "width": s.width, "height": s.height, "fullscreen": s.fullscreen, "vsync": s.vsync },
-            "graphics": { "quality": s.quality, "renderScale": f(s.render_scale), "hdrOutput": s.hdr_output },
+            "window": {
+                "width": s.width, "height": s.height, "fullscreen": s.fullscreen, "vsync": s.vsync, "resizable": s.resizable,
+                "maxFps": s.max_fps, "showFps": s.show_fps, "fullscreenKey": s.fullscreen_key, "pauseInBackground": s.pause_in_background,
+            },
+            "graphics": {
+                "quality": s.quality, "renderScale": f(s.render_scale), "hdrOutput": s.hdr_output,
+                "shadows": s.shadows, "ambientOcclusion": s.ambient_occlusion, "antialiasing": s.antialiasing,
+            },
+            "audio": { "volume": f(s.volume), "muteInBackground": s.mute_in_background },
+            "input": { "mouseSpeed": f(s.mouse_speed), "invertY": s.invert_y },
             "players": players.get("Props").cloned().unwrap_or(json!({})),
         });
         write("project.json", &j)?;
@@ -491,8 +553,8 @@ impl Project {
 
 const MAGIC: &[u8; 8] = b"3LUAPAK1";
 
-/// Every file a published game needs, as one blob.
-pub fn pack_dir(dir: &Path) -> Result<Vec<u8>> {
+/// Every file a published game needs: its path inside the project and where it is now.
+fn game_files(dir: &Path) -> Result<Vec<(String, PathBuf)>> {
     fn collect(base: &Path, d: &Path, out: &mut Vec<(String, PathBuf)>) -> Result<()> {
         let mut entries: Vec<_> = std::fs::read_dir(d)?.collect::<std::io::Result<_>>()?;
         entries.sort_by_key(|e| e.file_name());
@@ -519,6 +581,11 @@ pub fn pack_dir(dir: &Path) -> Result<Vec<u8>> {
             collect(dir, &dir.join(sub), &mut files)?;
         }
     }
+    Ok(files)
+}
+/// The same files as one blob.
+pub fn pack_dir(dir: &Path) -> Result<Vec<u8>> {
+    let files = game_files(dir)?;
     let mut out = (files.len() as u32).to_le_bytes().to_vec();
     for (name, path) in files {
         let data = std::fs::read(&path)?;
@@ -549,26 +616,60 @@ pub fn unpack(b: &[u8]) -> Result<Files> {
     }
     Ok(Files::Pack(Arc::new(m)))
 }
-/// Joins a runtime executable and a project into one standalone game executable.
-pub fn publish(project: &Path, runtime: &Path, out: &Path) -> Result<u64> {
+/// How a published game is laid out.
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
+pub enum Bundle {
+    /// Everything inside one executable.
+    #[default]
+    OneFile,
+    /// The executable with the game's files in a `data` folder next to it.
+    Separate,
+}
+/// Folder next to the executable that holds the files of a `Separate` game.
+pub const DATA: &str = "data";
+/// Marks a `data` folder as written by `publish`, so the next publish may replace it.
+const MARK: &str = "README.txt";
+
+/// Turns a runtime executable and a project into a standalone game. `out` is the executable
+/// to write. Returns the size of everything written.
+pub fn publish(project: &Path, runtime: &Path, out: &Path, how: Bundle) -> Result<u64> {
     let mut exe = std::fs::read(runtime).with_context(|| format!("cannot read runtime {}", runtime.display()))?;
     if let Some(r) = payload_range(&exe) {
         exe.truncate(r.start); // publishing from a published game: replace, do not stack
     }
-    let pack = pack_dir(project)?;
+    let folder = out.parent().filter(|p| !p.as_os_str().is_empty()).unwrap_or(Path::new("."));
+    std::fs::create_dir_all(folder)?;
+    let mut size = 0;
+    let pack = match how {
+        Bundle::OneFile => pack_dir(project)?,
+        Bundle::Separate => {
+            let data = folder.join(DATA);
+            if data.exists() {
+                // Only ever replace a folder an earlier publish made.
+                if !data.join(MARK).is_file() {
+                    bail!("{} already exists and is not a published game, so it was left alone", data.display());
+                }
+                std::fs::remove_dir_all(&data).with_context(|| format!("cannot replace {}", data.display()))?;
+            }
+            for (name, from) in game_files(project)? {
+                let to = data.join(&name);
+                std::fs::create_dir_all(to.parent().unwrap())?;
+                size += std::fs::copy(&from, &to).with_context(|| format!("cannot copy {name}"))?;
+            }
+            std::fs::write(data.join(MARK), "Files of a game made with ThreeLua. Keep this folder next to the program.\n")?;
+            vec![] // an empty pack tells the executable to look in `data`
+        }
+    };
     exe.extend(&pack);
     exe.extend((pack.len() as u64).to_le_bytes());
     exe.extend(MAGIC);
-    if let Some(p) = out.parent() {
-        std::fs::create_dir_all(p)?;
-    }
     std::fs::write(out, &exe).with_context(|| format!("cannot write {}", out.display()))?;
     #[cfg(unix)]
     {
         use std::os::unix::fs::PermissionsExt;
         std::fs::set_permissions(out, std::fs::Permissions::from_mode(0o755))?;
     }
-    Ok(exe.len() as u64)
+    Ok(size + exe.len() as u64)
 }
 fn payload_range(exe: &[u8]) -> Option<std::ops::Range<usize>> {
     let n = exe.len();
@@ -579,7 +680,7 @@ fn payload_range(exe: &[u8]) -> Option<std::ops::Range<usize>> {
     let start = (n - 16).checked_sub(len)?;
     Some(start..n - 16)
 }
-/// The game embedded in an executable, if it is a published one.
+/// The game that belongs to an executable, if it is a published one.
 pub fn embedded(exe: &Path) -> Result<Option<Files>> {
     use std::io::{Read, Seek, SeekFrom};
     let mut fh = std::fs::File::open(exe)?;
@@ -594,6 +695,13 @@ pub fn embedded(exe: &Path) -> Result<Option<Files>> {
         return Ok(None);
     }
     let len = u64::from_le_bytes(tail[..8].try_into()?);
+    if len == 0 {
+        let data = exe.parent().unwrap_or(Path::new(".")).join(DATA);
+        if !data.join("project.json").is_file() {
+            bail!("the \"{DATA}\" folder with the game's files is missing. Keep it next to the program.");
+        }
+        return Ok(Some(Files::Dir(data)));
+    }
     let start = (n - 16).checked_sub(len).context("the game data is damaged")?;
     fh.seek(SeekFrom::Start(start))?;
     let mut b = vec![0; len as usize];
@@ -641,13 +749,32 @@ mod tests {
         let rt = dir.join("runtime.bin");
         std::fs::write(&rt, b"pretend this is an exe").unwrap();
         let out = dir.join("out/game.bin");
-        publish(&dir, &rt, &out).unwrap();
-        let n = publish(&dir, &out, &dir.join("out/game2.bin")).unwrap();
+        publish(&dir, &rt, &out, Bundle::OneFile).unwrap();
+        let n = publish(&dir, &out, &dir.join("out/game2.bin"), Bundle::OneFile).unwrap();
         assert_eq!(n, std::fs::metadata(&out).unwrap().len(), "republishing replaces the payload");
         let files = embedded(&out).unwrap().unwrap();
         let (r, _) = Project::load(files).unwrap();
         assert_eq!(r.dom.count(), q.dom.count());
         assert!(embedded(&rt).unwrap().is_none());
+
+        // The same game as an executable with its files beside it.
+        let (folder, asset) = (dir.join("sep"), dir.join("assets/a.txt"));
+        std::fs::write(&asset, "one").unwrap();
+        let exe = folder.join("game.bin");
+        publish(&dir, &out, &exe, Bundle::Separate).unwrap();
+        assert!(std::fs::metadata(&exe).unwrap().len() < n, "the files are not in the executable too");
+        assert_eq!(std::fs::read(folder.join("data/assets/a.txt")).unwrap(), b"one");
+        let (r, _) = Project::load(embedded(&exe).unwrap().unwrap()).unwrap();
+        assert_eq!(r.dom.count(), q.dom.count());
+        std::fs::remove_file(&asset).unwrap();
+        publish(&dir, &rt, &exe, Bundle::Separate).unwrap();
+        assert!(!folder.join("data/assets/a.txt").exists(), "publishing again removes files that are gone");
+        std::fs::remove_dir_all(folder.join("data")).unwrap();
+        assert!(embedded(&exe).err().unwrap().to_string().contains("missing"));
+        std::fs::create_dir_all(folder.join("data")).unwrap();
+        std::fs::write(folder.join("data/mine.txt"), "x").unwrap();
+        assert!(publish(&dir, &rt, &exe, Bundle::Separate).is_err(), "someone else's data folder is left alone");
+        assert!(folder.join("data/mine.txt").exists());
         std::fs::remove_dir_all(&dir).unwrap();
     }
 

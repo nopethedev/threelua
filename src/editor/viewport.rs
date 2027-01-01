@@ -284,7 +284,11 @@ impl Editor {
         let h = self.held();
         let last = h.last()?;
         let rot = if self.local_axes || self.tool == Tool::Scale && h.len() == 1 { last.cf.rot } else { Quat::IDENTITY };
-        let pos = if h.len() == 1 {
+        let pos = if h.len() == 1 && self.tool == Tool::Rotate {
+            // Doors turn around their hinge.
+            let pin = self.cur.get(last.id).and_then(|i| i.try_get(P::PivotOffset)?.as_vec3()).unwrap_or(Vec3::ZERO);
+            last.cf.pos + last.cf.rot * pin
+        } else if h.len() == 1 {
             last.cf.pos
         } else {
             let (a, b) = h.iter().fold((Vec3::MAX, Vec3::MIN), |(a, b), i| (a.min(i.cf.pos), b.max(i.cf.pos)));
@@ -535,8 +539,8 @@ impl Editor {
         let c = self.cam.cframe();
         if self.vp.flying {
             ui.ctx().set_cursor_icon(CursorIcon::None);
-            self.cam.yaw -= d.x * 0.22;
-            self.cam.pitch = (self.cam.pitch - d.y * 0.22).clamp(-89.0, 89.0);
+            self.cam.yaw -= d.x * 0.22 * self.prefs.look_speed;
+            self.cam.pitch = (self.cam.pitch - d.y * 0.22 * self.prefs.look_speed).clamp(-89.0, 89.0);
             let mut v = Vec3::ZERO;
             for (k, a) in [(Key::W, c.look()), (Key::S, -c.look()), (Key::D, c.right()), (Key::A, -c.right()), (Key::E, Vec3::Y), (Key::Q, Vec3::NEG_Y)] {
                 if i.key_down(k) {
@@ -547,7 +551,7 @@ impl Editor {
                 // Starts gently and speeds up while keys are held.
                 self.vp.fly_speed = (self.vp.fly_speed + i.stable_dt * 26.0).clamp(22.0, 130.0);
                 let k = if i.modifiers.shift { 0.25 } else { 1.0 };
-                self.cam.pos += v.normalize() * self.vp.fly_speed * k * i.stable_dt.min(0.1);
+                self.cam.pos += v.normalize() * self.vp.fly_speed * self.prefs.fly_speed * k * i.stable_dt.min(0.1);
             } else {
                 self.vp.fly_speed = 0.0;
             }

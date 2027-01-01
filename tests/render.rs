@@ -2,6 +2,7 @@
 //! With THREELUA_DOCS=1 the pictures for the documentation are written to docs/images.
 use image::RgbaImage;
 use std::path::{Path, PathBuf};
+use threelua::render::Quality;
 use threelua::play::{frame, offscreen, Headless};
 use threelua::project::{Files, Project};
 use threelua::render::Renderer;
@@ -84,7 +85,7 @@ fn lum(c: [f32; 3]) -> f32 {
 #[test]
 fn light_shadow_transparency_and_fog() {
     let mut s = Stage::new(r#"part("Box", Vector3.new(0, 4, 0), Vector3.new(4, 4, 4), Color3.new(0.9, 0.1, 0.1))"#, (640, 360));
-    let mut r = offscreen("High").unwrap();
+    let mut r = offscreen(Quality::named("High")).unwrap();
     let a = s.shot(&mut r);
     let (boxp, lit) = (s.at([0.0, 4.0, 2.0]), s.at([12.0, 0.0, 6.0]));
     let c = look(&a, boxp);
@@ -129,7 +130,7 @@ fn lamps_bloom_decals_particles_and_interface() {
         "#,
         (640, 360),
     );
-    let mut r = offscreen("High").unwrap();
+    let mut r = offscreen(Quality::named("High")).unwrap();
     let (near, behind) = (s.at([4.0, 0.0, 2.0]), s.at([-8.0, 0.0, 0.0]));
     let halo = { let p = s.at([0.0, 3.0, 0.0]); (p.0 + 16, p.1) };
     let dark = s.shot(&mut r);
@@ -186,7 +187,7 @@ fn lamps_bloom_decals_particles_and_interface() {
 fn every_quality_level_and_hdr_output() {
     let s = Stage::new(r#"local b = part("Sun", Vector3.new(0, 4, 0), Vector3.new(4, 4, 4), Color3.new(1, 1, 1)) b.Emissive = 20"#, (480, 270));
     for q in ["Low", "Medium", "High", "Ultra"] {
-        let mut r = offscreen(q).unwrap();
+        let mut r = offscreen(Quality::named(q)).unwrap();
         let c = look(&s.shot(&mut r), s.at([0.0, 4.0, 2.0]));
         assert!(lum(c) > 200.0, "{q}: {c:?}");
     }
@@ -231,7 +232,7 @@ fn sample(scene: &str, size: (u32, u32), quality: &str, secs: f32, name: &str) -
     let mut h = Headless::new(&p, Some(scene.into()), size).unwrap();
     h.run(secs);
     assert_eq!(h.errors(), 0);
-    let mut r = offscreen(quality).unwrap();
+    let mut r = offscreen(Quality::named(quality)).unwrap();
     let t = std::time::Instant::now();
     let i = h.picture(&mut r).unwrap();
     println!("{name}: {}x{} {quality} on {} in {} ms, {:?}", size.0, size.1, r.gpu.name(), t.elapsed().as_millis(), r.stats);
@@ -278,6 +279,6 @@ fn material_gallery() {
         "#,
         (1920, 1080),
     );
-    let mut r = offscreen("High").unwrap();
+    let mut r = offscreen(Quality::named("High")).unwrap();
     save(&s.shot(&mut r), "materials.png");
 }

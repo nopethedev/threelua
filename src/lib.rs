@@ -1,4 +1,5 @@
 //! ThreeLua: a 3D game engine in Rust, scripted in Lua.
+pub mod animation;
 pub mod api;
 pub mod app;
 pub mod art;
@@ -10,6 +11,7 @@ pub mod editor;
 pub mod engine;
 pub mod input;
 pub mod lua;
+pub mod mcp;
 pub mod mesh;
 pub mod particles;
 pub mod physics;

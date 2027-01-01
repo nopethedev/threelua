@@ -3,7 +3,7 @@ use super::{key, mouse, Screen};
 use crate::engine::{Engine, Level, LogLine, Options, World};
 use crate::input::InputEvent;
 use crate::play;
-use crate::project::Project;
+use crate::project::{Project, Settings};
 use crate::render::{Quality, Renderer};
 use anyhow::Result;
 use glam::Vec2;
@@ -95,6 +95,10 @@ struct Running {
     frames: u32,
     since: Instant,
     show_stats: bool,
+    /// The settings the window and renderer were last set up with.
+    applied: Settings,
+    /// When the next frame is due.
+    next: Instant,
 }
 
 pub fn run(s: Setup) -> Result<()> {
@@ -115,29 +119,35 @@ fn print(l: &LogLine) {
 impl App {
     fn start(&self, el: &ActiveEventLoop) -> Result<Running> {
         let p = &self.s.project;
-        let st = &p.settings;
+        let mut st = p.settings.clone();
+        st.fullscreen |= self.s.fullscreen;
+        if let Some(q) = &self.s.quality {
+            st.quality = q.clone();
+        }
+        let st = &st;
         let (w, h) = self.s.size.unwrap_or((st.width, st.height));
         let custom = (!st.icon.is_empty()).then(|| p.files.read(&st.icon).ok()).flatten();
         let custom = custom.and_then(|b| image::load_from_memory(&b).ok()).map(|i| i.to_rgba8());
         let mut attrs = Window::default_attributes()
             .with_title(&st.name)
+            .with_resizable(st.resizable)
             .with_inner_size(LogicalSize::new(w, h))
             .with_window_icon(custom.as_ref().and_then(super::icon).or_else(super::logo_icon));
         if self.s.size.is_some() {
             attrs = attrs.with_inner_size(PhysicalSize::new(w, h));
         }
-        if self.s.fullscreen || st.fullscreen {
+        if st.fullscreen {
             attrs = attrs.with_fullscreen(Some(Fullscreen::Borderless(None)));
         }
         let window = Arc::new(el.create_window(attrs)?);
         let screen = Screen::new(window, st.vsync, st.hdr_output)?;
-        let q = Quality::named(self.s.quality.as_deref().unwrap_or(&st.quality));
-        let r = Renderer::new(&screen.gpu, q, screen.format);
+        let r = Renderer::new(&screen.gpu, Quality::of(st), screen.format);
         println!("Graphics: {}{}", screen.gpu.name(), if r.hdr_out { ", HDR" } else { "" });
         let opts = Options { audio: true, studio: false, save_dir: save_dir(), scene: self.s.scene.clone() };
         let e = Engine::new(p, opts)?;
+        e.world.borrow_mut().settings = st.clone();
         let now = Instant::now();
-        Ok(Running { screen, r, e, cursor: Cursor::default(), last: now, frames: 0, since: now, show_stats: false })
+        Ok(Running { applied: st.clone(), next: now, screen, r, e, cursor: Cursor::default(), last: now, frames: 0, since: now, show_stats: false })
     }
     fn fail(&mut self, el: &ActiveEventLoop, e: anyhow::Error) {
         self.error = Some(e);
@@ -145,13 +155,47 @@ impl App {
     }
 }
 impl Running {
+    /// Follows settings a script changed.
+    fn apply(&mut self) {
+        let new = self.e.world.borrow().settings.clone();
+        if new == self.applied {
+            return;
+        }
+        if new.fullscreen != self.applied.fullscreen {
+            self.screen.window.set_fullscreen(new.fullscreen.then_some(Fullscreen::Borderless(None)));
+        }
+        if new.vsync != self.applied.vsync {
+            self.screen.set_vsync(new.vsync);
+        }
+        let q = Quality::of(&new);
+        if q != self.r.quality {
+            self.r = Renderer::new(&self.screen.gpu, q, self.screen.format);
+        }
+        self.applied = new;
+    }
     fn frame(&mut self) -> Result<bool> {
         let now = Instant::now();
         let dt = (now - self.last).as_secs_f32();
         self.last = now;
         let (w, h) = self.screen.size();
         self.e.world.borrow_mut().viewport = Vec2::new(w as f32, h as f32);
-        self.e.step(dt);
+        let asleep = {
+            let mut w = self.e.world.borrow_mut();
+            w.set_loudness();
+            !w.focused && w.settings.pause_in_background
+        };
+        if !asleep {
+            self.e.step(dt);
+        }
+        self.apply();
+        let fps = if asleep { 10 } else { self.applied.max_fps };
+        self.next = if fps == 0 {
+            now
+        } else {
+            // Counting from when this frame was due keeps the rate exact; a long stall starts over.
+            let step = std::time::Duration::from_secs_f64(1.0 / fps as f64);
+            (self.next + step).max(now)
+        };
         self.e.take_log().iter().for_each(print);
         let (grab, hide) = cursor_wishes(&self.e.world.borrow());
         self.cursor.update(&self.screen.window, grab, hide, self.e.pointing());
@@ -211,9 +255,9 @@ impl ApplicationHandler for App {
                 if down && !event.repeat {
                     let win = &r.screen.window;
                     let alt = r.e.world.borrow().input.down.contains("LeftAlt");
-                    if k == Some("F11") || (k == Some("Return") && alt) {
-                        let full = win.fullscreen().is_none();
-                        win.set_fullscreen(full.then_some(Fullscreen::Borderless(None)));
+                    if r.applied.fullscreen_key && (k == Some("F11") || (k == Some("Return") && alt)) {
+                        let mut w = r.e.world.borrow_mut();
+                        w.settings.fullscreen = !w.settings.fullscreen;
                     } else if k == Some("F9") {
                         r.show_stats = !r.show_stats;
                         win.set_title(&r.e.world.borrow().settings.name.clone());
@@ -239,7 +283,12 @@ impl ApplicationHandler for App {
                 r.e.push_input(InputEvent::Move(r.cursor.at * k));
             }
             WindowEvent::MouseWheel { delta, .. } => r.e.push_input(InputEvent::Wheel(wheel(delta))),
-            WindowEvent::Focused(false) => r.e.push_input(InputEvent::Blur),
+            WindowEvent::Focused(on) => {
+                r.e.world.borrow_mut().focused = on;
+                if !on {
+                    r.e.push_input(InputEvent::Blur);
+                }
+            }
             _ => {}
         }
     }
@@ -248,9 +297,14 @@ impl ApplicationHandler for App {
             r.e.push_input(InputEvent::Delta(Vec2::new(delta.0 as f32, delta.1 as f32)));
         }
     }
-    fn about_to_wait(&mut self, _: &ActiveEventLoop) {
+    fn about_to_wait(&mut self, el: &ActiveEventLoop) {
         if let Some(r) = &self.run {
-            r.screen.window.request_redraw();
+            if Instant::now() >= r.next {
+                r.screen.window.request_redraw();
+                el.set_control_flow(ControlFlow::Poll);
+            } else {
+                el.set_control_flow(ControlFlow::WaitUntil(r.next));
+            }
         }
     }
 }
