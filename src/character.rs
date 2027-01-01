@@ -28,8 +28,8 @@ const LIMBS: &[(&str, Vec3, Vec3, Vec3)] = &[
     // name, size, joint position relative to the root, offset of the part from that joint
     ("Head", Vec3::new(1.35, 1.35, 1.35), Vec3::new(0.0, 1.3, 0.0), Vec3::new(0.0, 0.55, 0.0)),
     ("Torso", Vec3::new(1.9, 1.9, 1.05), Vec3::new(0.0, 0.35, 0.0), Vec3::ZERO),
-    ("LeftArm", Vec3::new(0.7, 1.9, 0.7), Vec3::new(-1.3, 1.0, 0.0), Vec3::new(0.0, -0.7, 0.0)),
-    ("RightArm", Vec3::new(0.7, 1.9, 0.7), Vec3::new(1.3, 1.0, 0.0), Vec3::new(0.0, -0.7, 0.0)),
+    ("LeftArm", Vec3::new(0.74, 1.95, 0.74), Vec3::new(-1.26, 1.0, 0.0), Vec3::new(0.0, -0.7, 0.0)),
+    ("RightArm", Vec3::new(0.74, 1.95, 0.74), Vec3::new(1.26, 1.0, 0.0), Vec3::new(0.0, -0.7, 0.0)),
     ("LeftLeg", Vec3::new(0.82, 2.0, 0.82), Vec3::new(-0.5, -0.55, 0.0), Vec3::new(0.0, -0.95, 0.0)),
     ("RightLeg", Vec3::new(0.82, 2.0, 0.82), Vec3::new(0.5, -0.55, 0.0), Vec3::new(0.0, -0.95, 0.0)),
 ];

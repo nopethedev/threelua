@@ -354,8 +354,20 @@ pub fn translate(src: &str) -> Result<String, String> {
         match tr.t[i].kind {
             Kind::Keyword => match text.as_str() {
                 "while" | "for" => stack.push((Block::Pending, 0, None)),
+                // `for k, v in list do` works on plain tables, like in Luau.
+                "in" => {
+                    if let Some(b) = stack.last_mut().filter(|b| b.0 == Block::Pending) {
+                        b.1 = 1;
+                        tr.edits.push((r.end..r.end, " __iter(".into()));
+                    }
+                }
                 "do" => match stack.last_mut() {
-                    Some(b) if b.0 == Block::Pending => *b = (Block::Loop, r.end, None),
+                    Some(b) if b.0 == Block::Pending => {
+                        if b.1 == 1 {
+                            tr.edits.push((r.start..r.start, ") ".into()));
+                        }
+                        *b = (Block::Loop, r.end, None)
+                    }
                     _ => stack.push((Block::Other, r.end, None)),
                 },
                 "function" => stack.push((Block::Function, r.end, None)),
@@ -430,6 +442,7 @@ mod tests {
         let t = translate(src).unwrap();
         assert_eq!(t.matches('\n').count(), src.matches('\n').count(), "line count changed:\n{t}");
         let lua = mlua::Lua::new();
+        lua.load("function __iter(a, ...) if type(a) == 'table' then return pairs(a) end return a, ... end").exec().unwrap();
         match lua.load(&t).eval::<mlua::Value>() {
             Ok(v) => v.to_string().unwrap(),
             Err(e) => panic!("{e}\n---\n{t}"),
@@ -453,6 +466,12 @@ mod tests {
         assert_eq!(run("local i, n = 0, 0 repeat i += 1 if i == 2 then continue end n += i until i >= 4 return n"), "8");
         assert_eq!(run("local i = 0 while i < 5 do i += 1 if i < 3 then continue end return i end"), "3");
         assert_eq!(run("local continue = 5 return continue"), "5");
+    }
+    #[test]
+    fn table_loops() {
+        assert_eq!(run("local n = 0 for _, v in {1, 2, 3} do n += v end return n"), "6");
+        assert_eq!(run("local n = 0 for i, v in ipairs({4, 5}) do if i == 1 then continue end n += v end return n"), "5");
+        assert_eq!(run("local n = 0 for _, f in {function() for i = 1, 2 do n += i end end} do f() end return n"), "3");
     }
     #[test]
     fn strings() {

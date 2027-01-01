@@ -113,58 +113,66 @@ pub fn block() -> MeshData {
     }
     m.done()
 }
-pub fn ball() -> MeshData {
+fn ball(q: f32) -> MeshData {
     let mut m = MeshData::default();
-    let p: Vec<_> = (0..=24)
+    let n = |v: u32| ((v as f32 * q).round() as u32).max(3);
+    let k = n(24);
+    let p: Vec<_> = (0..=k)
         .map(|i| {
-            let (s, c) = (i as f32 / 24.0 * PI).sin_cos();
+            let (s, c) = (i as f32 / k as f32 * PI).sin_cos();
             (s * 0.5, c * 0.5, Vec2::new(s, c))
         })
         .collect();
-    m.lathe(&p, 40);
+    m.lathe(&p, n(40));
     m.done()
 }
-pub fn cylinder() -> MeshData {
+fn cylinder(q: f32) -> MeshData {
     let mut m = MeshData::default();
+    let n = |v: u32| ((v as f32 * q).round() as u32).max(3);
     let (o, up, dn) = (Vec2::X, Vec2::Y, Vec2::NEG_Y);
-    m.lathe(&[(0.0, 0.5, up), (0.5, 0.5, up)], 40);
-    m.lathe(&[(0.5, 0.5, o), (0.5, -0.5, o)], 40);
-    m.lathe(&[(0.5, -0.5, dn), (0.0, -0.5, dn)], 40);
+    m.lathe(&[(0.0, 0.5, up), (0.5, 0.5, up)], n(40));
+    m.lathe(&[(0.5, 0.5, o), (0.5, -0.5, o)], n(40));
+    m.lathe(&[(0.5, -0.5, dn), (0.0, -0.5, dn)], n(40));
     m.done()
 }
-pub fn cone() -> MeshData {
+fn cone(q: f32) -> MeshData {
     let mut m = MeshData::default();
-    let n = Vec2::new(1.0, 0.5).normalize();
-    let p: Vec<_> = (0..=6).map(|i| i as f32 / 6.0).map(|t| (t * 0.5, 0.5 - t, n)).collect();
-    m.lathe(&p, 40);
-    m.lathe(&[(0.5, -0.5, Vec2::NEG_Y), (0.0, -0.5, Vec2::NEG_Y)], 40);
+    let n = |v: u32| ((v as f32 * q).round() as u32).max(3);
+    let slope = Vec2::new(1.0, 0.5).normalize();
+    let p: Vec<_> = (0..=6).map(|i| i as f32 / 6.0).map(|t| (t * 0.5, 0.5 - t, slope)).collect();
+    m.lathe(&p, n(40));
+    m.lathe(&[(0.5, -0.5, Vec2::NEG_Y), (0.0, -0.5, Vec2::NEG_Y)], n(40));
     m.done()
 }
 /// Radius 0.5 and height 2 before squashing, so Size (2, 4, 2) gives perfectly round ends.
-pub fn capsule() -> MeshData {
+fn capsule(q: f32) -> MeshData {
     let mut m = MeshData::default();
+    let n = |v: u32| ((v as f32 * q).round() as u32).max(3);
     let mut p = vec![];
-    for i in 0..=12 {
-        let (s, c) = (i as f32 / 12.0 * PI * 0.5).sin_cos();
+    let k = n(12);
+    for i in 0..=k {
+        let (s, c) = (i as f32 / k as f32 * PI * 0.5).sin_cos();
         p.push((s * 0.5, 0.25 + c * 0.25, Vec2::new(s, c)));
     }
-    for i in 0..=12 {
-        let (s, c) = (PI * 0.5 + i as f32 / 12.0 * PI * 0.5).sin_cos();
+    for i in 0..=k {
+        let (s, c) = (PI * 0.5 + i as f32 / k as f32 * PI * 0.5).sin_cos();
         p.push((s * 0.5, -0.25 + c * 0.25, Vec2::new(s, c)));
     }
-    m.lathe(&p, 32);
+    m.lathe(&p, n(36));
     m.done()
 }
 /// Lies flat; the hole points up.
-pub fn torus() -> MeshData {
+fn torus(q: f32) -> MeshData {
     let mut m = MeshData::default();
-    let p: Vec<_> = (0..=20)
+    let n = |v: u32| ((v as f32 * q).round() as u32).max(3);
+    let k = n(20);
+    let p: Vec<_> = (0..=k)
         .map(|i| {
-            let (s, c) = (i as f32 / 20.0 * TAU).sin_cos();
+            let (s, c) = (i as f32 / k as f32 * TAU).sin_cos();
             (0.36 + s * 0.14, c * 0.5, Vec2::new(s, c))
         })
         .collect();
-    m.lathe(&p, 48);
+    m.lathe(&p, n(48));
     m.done()
 }
 /// Slope rises from the front (-Z) to the back (+Z), like Roblox's WedgePart.
@@ -185,13 +193,17 @@ pub fn wedge() -> MeshData {
     m.done()
 }
 pub fn primitive(shape: &str) -> MeshData {
+    primitive_detail(shape, 1.0)
+}
+/// `q` scales the number of segments of round shapes.
+pub fn primitive_detail(shape: &str, q: f32) -> MeshData {
     match shape {
-        "Ball" => ball(),
-        "Cylinder" => cylinder(),
+        "Ball" => ball(q),
+        "Cylinder" => cylinder(q),
         "Wedge" => wedge(),
-        "Cone" => cone(),
-        "Capsule" => capsule(),
-        "Torus" => torus(),
+        "Cone" => cone(q),
+        "Capsule" => capsule(q),
+        "Torus" => torus(q),
         _ => block(),
     }
 }

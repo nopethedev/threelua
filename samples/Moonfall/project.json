@@ -1,0 +1,25 @@
+{
+  "name": "Moonfall",
+  "version": "1.0.0",
+  "startScene": "Menu",
+  "icon": "",
+  "scenes": [
+    "Menu",
+    "Scene1",
+    "Scene2"
+  ],
+  "window": {
+    "width": 1280,
+    "height": 720,
+    "fullscreen": false,
+    "vsync": true
+  },
+  "graphics": {
+    "quality": "High",
+    "renderScale": 1,
+    "hdrOutput": false
+  },
+  "players": {
+    "RespawnTime": 1.5
+  }
+}

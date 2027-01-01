@@ -1,0 +1,4964 @@
+{
+  "Class": "Scene",
+  "Name": "Scene2",
+  "Props": {
+    "FallHeight": -45
+  },
+  "Attributes": {
+    "Intro": "Find the shards, then bring them to the shrine"
+  },
+  "Children": [
+    {
+      "Class": "Model",
+      "Name": "ShoreIsland",
+      "Children": [
+        {
+          "Class": "MeshPart",
+          "Name": "Top",
+          "Props": {
+            "MeshId": "assets/island2_top.obj",
+            "Position": [
+              0.792,
+              -1.7,
+              -0.376
+            ],
+            "Size": [
+              54.519,
+              3.4,
+              52.944
+            ],
+            "Anchored": true,
+            "Material": "Grass",
+            "Color": "#4C6B54",
+            "CollisionFidelity": "Precise"
+          }
+        },
+        {
+          "Class": "MeshPart",
+          "Name": "Rock",
+          "Props": {
+            "MeshId": "assets/island2_rock.obj",
+            "Position": [
+              0.753,
+              -17.212,
+              -0.59
+            ],
+            "Size": [
+              54.795,
+              27.625,
+              52.759
+            ],
+            "Anchored": true,
+            "Material": "Slate",
+            "Color": "#5E6068",
+            "CollisionFidelity": "Precise"
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Model",
+      "Name": "CrystalIsland",
+      "Children": [
+        {
+          "Class": "MeshPart",
+          "Name": "Top",
+          "Props": {
+            "MeshId": "assets/island1_top.obj",
+            "Position": [
+              -0.0,
+              1.4,
+              -62.527
+            ],
+            "Size": [
+              46.003,
+              3.2,
+              49.051
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              75,
+              0
+            ],
+            "Material": "Grass",
+            "Color": "#4C6B54",
+            "CollisionFidelity": "Precise"
+          }
+        },
+        {
+          "Class": "MeshPart",
+          "Name": "Rock",
+          "Props": {
+            "MeshId": "assets/island1_rock.obj",
+            "Position": [
+              0.0,
+              -12.95,
+              -62.512
+            ],
+            "Size": [
+              44.621,
+              25.5,
+              47.578
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              75,
+              0
+            ],
+            "Material": "Slate",
+            "Color": "#5E6068",
+            "CollisionFidelity": "Precise"
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Model",
+      "Name": "ShrineIsland",
+      "Children": [
+        {
+          "Class": "MeshPart",
+          "Name": "Top",
+          "Props": {
+            "MeshId": "assets/island2_top.obj",
+            "Position": [
+              0.742,
+              10.25,
+              -138.527
+            ],
+            "Size": [
+              56.616,
+              3.5,
+              54.98
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              10,
+              0
+            ],
+            "Material": "Grass",
+            "Color": "#4C6B54",
+            "CollisionFidelity": "Precise"
+          }
+        },
+        {
+          "Class": "MeshPart",
+          "Name": "Rock",
+          "Props": {
+            "MeshId": "assets/island2_rock.obj",
+            "Position": [
+              0.663,
+              -5.844,
+              -138.739
+            ],
+            "Size": [
+              56.902,
+              28.688,
+              54.788
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              10,
+              0
+            ],
+            "Material": "Slate",
+            "Color": "#5E6068",
+            "CollisionFidelity": "Precise"
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Model",
+      "Name": "Far1",
+      "Children": [
+        {
+          "Class": "MeshPart",
+          "Name": "Top",
+          "Props": {
+            "MeshId": "assets/island1_top.obj",
+            "Position": [
+              -89.449,
+              -11.7,
+              -110.148
+            ],
+            "Size": [
+              49.837,
+              3.4,
+              53.139
+            ],
+            "Anchored": true,
+            "Material": "Grass",
+            "Color": "#4C6B54",
+            "CollisionFidelity": "Precise"
+          }
+        },
+        {
+          "Class": "MeshPart",
+          "Name": "Rock",
+          "Props": {
+            "MeshId": "assets/island1_rock.obj",
+            "Position": [
+              -89.464,
+              -27.212,
+              -110.143
+            ],
+            "Size": [
+              48.339,
+              27.625,
+              51.542
+            ],
+            "Anchored": true,
+            "Material": "Slate",
+            "Color": "#5E6068",
+            "CollisionFidelity": "Precise"
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Model",
+      "Name": "Pine",
+      "Children": [
+        {
+          "Class": "Part",
+          "Name": "Trunk",
+          "Props": {
+            "Position": [
+              -77.0,
+              -8.536,
+              -110.0
+            ],
+            "Size": [
+              1.152,
+              3.84,
+              1.152
+            ],
+            "Anchored": true,
+            "Shape": "Cylinder",
+            "Material": "Wood",
+            "Color": "#7A5636"
+          }
+        },
+        {
+          "Class": "MeshPart",
+          "Name": "Leaves",
+          "Props": {
+            "MeshId": "assets/pine.obj",
+            "Position": [
+              -77.129,
+              -2.484,
+              -109.979
+            ],
+            "Size": [
+              8.948,
+              10.312,
+              8.974
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              357.828,
+              0
+            ],
+            "Material": "Grass",
+            "Color": "#2E4A3C",
+            "CanCollide": false,
+            "CanQuery": false
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Model",
+      "Name": "Pine",
+      "Children": [
+        {
+          "Class": "Part",
+          "Name": "Trunk",
+          "Props": {
+            "Position": [
+              -85.901,
+              -8.536,
+              -97.663
+            ],
+            "Size": [
+              1.152,
+              3.84,
+              1.152
+            ],
+            "Anchored": true,
+            "Shape": "Cylinder",
+            "Material": "Wood",
+            "Color": "#7A5636"
+          }
+        },
+        {
+          "Class": "MeshPart",
+          "Name": "Leaves",
+          "Props": {
+            "MeshId": "assets/pine.obj",
+            "Position": [
+              -85.787,
+              -2.484,
+              -97.599
+            ],
+            "Size": [
+              8.948,
+              10.312,
+              8.974
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              139.265,
+              0
+            ],
+            "Material": "Grass",
+            "Color": "#2E4A3C",
+            "CanCollide": false,
+            "CanQuery": false
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Model",
+      "Name": "Pine",
+      "Children": [
+        {
+          "Class": "Part",
+          "Name": "Trunk",
+          "Props": {
+            "Position": [
+              -100.415,
+              -8.536,
+              -102.22
+            ],
+            "Size": [
+              1.152,
+              3.84,
+              1.152
+            ],
+            "Anchored": true,
+            "Shape": "Cylinder",
+            "Material": "Wood",
+            "Color": "#7A5636"
+          }
+        },
+        {
+          "Class": "MeshPart",
+          "Name": "Leaves",
+          "Props": {
+            "MeshId": "assets/pine.obj",
+            "Position": [
+              -100.539,
+              -2.484,
+              -102.261
+            ],
+            "Size": [
+              8.948,
+              10.312,
+              8.974
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              329.96,
+              0
+            ],
+            "Material": "Grass",
+            "Color": "#2E4A3C",
+            "CanCollide": false,
+            "CanQuery": false
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Model",
+      "Name": "Pine",
+      "Children": [
+        {
+          "Class": "Part",
+          "Name": "Trunk",
+          "Props": {
+            "Position": [
+              -100.667,
+              -8.536,
+              -117.43
+            ],
+            "Size": [
+              1.152,
+              3.84,
+              1.152
+            ],
+            "Anchored": true,
+            "Shape": "Cylinder",
+            "Material": "Wood",
+            "Color": "#7A5636"
+          }
+        },
+        {
+          "Class": "MeshPart",
+          "Name": "Leaves",
+          "Props": {
+            "MeshId": "assets/pine.obj",
+            "Position": [
+              -100.794,
+              -2.484,
+              -117.461
+            ],
+            "Size": [
+              8.948,
+              10.312,
+              8.974
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              334.993,
+              0
+            ],
+            "Material": "Grass",
+            "Color": "#2E4A3C",
+            "CanCollide": false,
+            "CanQuery": false
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Model",
+      "Name": "Pine",
+      "Children": [
+        {
+          "Class": "Part",
+          "Name": "Trunk",
+          "Props": {
+            "Position": [
+              -86.312,
+              -8.536,
+              -122.466
+            ],
+            "Size": [
+              1.152,
+              3.84,
+              1.152
+            ],
+            "Anchored": true,
+            "Shape": "Cylinder",
+            "Material": "Wood",
+            "Color": "#7A5636"
+          }
+        },
+        {
+          "Class": "MeshPart",
+          "Name": "Leaves",
+          "Props": {
+            "MeshId": "assets/pine.obj",
+            "Position": [
+              -86.415,
+              -2.484,
+              -122.385
+            ],
+            "Size": [
+              8.948,
+              10.312,
+              8.974
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              26.861,
+              0
+            ],
+            "Material": "Grass",
+            "Color": "#2E4A3C",
+            "CanCollide": false,
+            "CanQuery": false
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Model",
+      "Name": "Far2",
+      "Children": [
+        {
+          "Class": "MeshPart",
+          "Name": "Top",
+          "Props": {
+            "MeshId": "assets/island2_top.obj",
+            "Position": [
+              94.924,
+              2.4,
+              -90.805
+            ],
+            "Size": [
+              50.326,
+              3.2,
+              48.871
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              70,
+              0
+            ],
+            "Material": "Grass",
+            "Color": "#4C6B54",
+            "CollisionFidelity": "Precise"
+          }
+        },
+        {
+          "Class": "MeshPart",
+          "Name": "Rock",
+          "Props": {
+            "MeshId": "assets/island2_rock.obj",
+            "Position": [
+              94.726,
+              -11.95,
+              -90.839
+            ],
+            "Size": [
+              50.58,
+              25.5,
+              48.701
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              70,
+              0
+            ],
+            "Material": "Slate",
+            "Color": "#5E6068",
+            "CollisionFidelity": "Precise"
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Model",
+      "Name": "Pine",
+      "Children": [
+        {
+          "Class": "Part",
+          "Name": "Trunk",
+          "Props": {
+            "Position": [
+              101.484,
+              5.386,
+              -79.902
+            ],
+            "Size": [
+              1.0979999999999999,
+              3.6599999999999997,
+              1.0979999999999999
+            ],
+            "Anchored": true,
+            "Shape": "Cylinder",
+            "Material": "Wood",
+            "Color": "#7A5636"
+          }
+        },
+        {
+          "Class": "MeshPart",
+          "Name": "Leaves",
+          "Props": {
+            "MeshId": "assets/pine.obj",
+            "Position": [
+              101.394,
+              11.154,
+              -79.816
+            ],
+            "Size": [
+              8.528,
+              9.828,
+              8.553
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              32.509,
+              0
+            ],
+            "Material": "Grass",
+            "Color": "#2E4A3C",
+            "CanCollide": false,
+            "CanQuery": false
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Model",
+      "Name": "Pine",
+      "Children": [
+        {
+          "Class": "Part",
+          "Name": "Trunk",
+          "Props": {
+            "Position": [
+              87.462,
+              5.386,
+              -80.663
+            ],
+            "Size": [
+              1.0979999999999999,
+              3.6599999999999997,
+              1.0979999999999999
+            ],
+            "Anchored": true,
+            "Shape": "Cylinder",
+            "Material": "Wood",
+            "Color": "#7A5636"
+          }
+        },
+        {
+          "Class": "MeshPart",
+          "Name": "Leaves",
+          "Props": {
+            "MeshId": "assets/pine.obj",
+            "Position": [
+              87.439,
+              11.154,
+              -80.786
+            ],
+            "Size": [
+              8.528,
+              9.828,
+              8.553
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              269.095,
+              0
+            ],
+            "Material": "Grass",
+            "Color": "#2E4A3C",
+            "CanCollide": false,
+            "CanQuery": false
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Model",
+      "Name": "Pine",
+      "Children": [
+        {
+          "Class": "Part",
+          "Name": "Trunk",
+          "Props": {
+            "Position": [
+              83.763,
+              5.386,
+              -94.209
+            ],
+            "Size": [
+              1.0979999999999999,
+              3.6599999999999997,
+              1.0979999999999999
+            ],
+            "Anchored": true,
+            "Shape": "Cylinder",
+            "Material": "Wood",
+            "Color": "#7A5636"
+          }
+        },
+        {
+          "Class": "MeshPart",
+          "Name": "Leaves",
+          "Props": {
+            "MeshId": "assets/pine.obj",
+            "Position": [
+              83.796,
+              11.154,
+              -94.089
+            ],
+            "Size": [
+              8.528,
+              9.828,
+              8.553
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              94.251,
+              0
+            ],
+            "Material": "Grass",
+            "Color": "#2E4A3C",
+            "CanCollide": false,
+            "CanQuery": false
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Model",
+      "Name": "Pine",
+      "Children": [
+        {
+          "Class": "Part",
+          "Name": "Trunk",
+          "Props": {
+            "Position": [
+              95.451,
+              5.386,
+              -101.992
+            ],
+            "Size": [
+              1.0979999999999999,
+              3.6599999999999997,
+              1.0979999999999999
+            ],
+            "Anchored": true,
+            "Shape": "Cylinder",
+            "Material": "Wood",
+            "Color": "#7A5636"
+          }
+        },
+        {
+          "Class": "MeshPart",
+          "Name": "Leaves",
+          "Props": {
+            "MeshId": "assets/pine.obj",
+            "Position": [
+              95.548,
+              11.154,
+              -101.913
+            ],
+            "Size": [
+              8.528,
+              9.828,
+              8.553
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              129.439,
+              0
+            ],
+            "Material": "Grass",
+            "Color": "#2E4A3C",
+            "CanCollide": false,
+            "CanQuery": false
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Model",
+      "Name": "Pine",
+      "Children": [
+        {
+          "Class": "Part",
+          "Name": "Trunk",
+          "Props": {
+            "Position": [
+              106.522,
+              5.386,
+              -93.353
+            ],
+            "Size": [
+              1.0979999999999999,
+              3.6599999999999997,
+              1.0979999999999999
+            ],
+            "Anchored": true,
+            "Shape": "Cylinder",
+            "Material": "Wood",
+            "Color": "#7A5636"
+          }
+        },
+        {
+          "Class": "MeshPart",
+          "Name": "Leaves",
+          "Props": {
+            "MeshId": "assets/pine.obj",
+            "Position": [
+              106.604,
+              11.154,
+              -93.447
+            ],
+            "Size": [
+              8.528,
+              9.828,
+              8.553
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              217.212,
+              0
+            ],
+            "Material": "Grass",
+            "Color": "#2E4A3C",
+            "CanCollide": false,
+            "CanQuery": false
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Model",
+      "Name": "Far3",
+      "Children": [
+        {
+          "Class": "MeshPart",
+          "Name": "Top",
+          "Props": {
+            "MeshId": "assets/island1_top.obj",
+            "Position": [
+              -70.677,
+              23.9,
+              -220.315
+            ],
+            "Size": [
+              65.171,
+              4.2,
+              69.489
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              140,
+              0
+            ],
+            "Material": "Grass",
+            "Color": "#4C6B54",
+            "CollisionFidelity": "Precise"
+          }
+        },
+        {
+          "Class": "MeshPart",
+          "Name": "Rock",
+          "Props": {
+            "MeshId": "assets/island1_rock.obj",
+            "Position": [
+              -70.657,
+              3.738,
+              -220.307
+            ],
+            "Size": [
+              63.213,
+              36.125,
+              67.402
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              140,
+              0
+            ],
+            "Material": "Slate",
+            "Color": "#5E6068",
+            "CollisionFidelity": "Precise"
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Model",
+      "Name": "Pine",
+      "Children": [
+        {
+          "Class": "Part",
+          "Name": "Trunk",
+          "Props": {
+            "Position": [
+              -77.074,
+              27.776,
+              -204.542
+            ],
+            "Size": [
+              1.3679999999999999,
+              4.56,
+              1.3679999999999999
+            ],
+            "Anchored": true,
+            "Shape": "Cylinder",
+            "Material": "Wood",
+            "Color": "#7A5636"
+          }
+        },
+        {
+          "Class": "MeshPart",
+          "Name": "Leaves",
+          "Props": {
+            "MeshId": "assets/pine.obj",
+            "Position": [
+              -76.994,
+              34.963,
+              -204.675
+            ],
+            "Size": [
+              10.626,
+              12.245,
+              10.657
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              227.401,
+              0
+            ],
+            "Material": "Grass",
+            "Color": "#2E4A3C",
+            "CanCollide": false,
+            "CanQuery": false
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Model",
+      "Name": "Pine",
+      "Children": [
+        {
+          "Class": "Part",
+          "Name": "Trunk",
+          "Props": {
+            "Position": [
+              -86.9,
+              27.776,
+              -221.839
+            ],
+            "Size": [
+              1.3679999999999999,
+              4.56,
+              1.3679999999999999
+            ],
+            "Anchored": true,
+            "Shape": "Cylinder",
+            "Material": "Wood",
+            "Color": "#7A5636"
+          }
+        },
+        {
+          "Class": "MeshPart",
+          "Name": "Leaves",
+          "Props": {
+            "MeshId": "assets/pine.obj",
+            "Position": [
+              -86.842,
+              34.963,
+              -221.695
+            ],
+            "Size": [
+              10.626,
+              12.245,
+              10.657
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              100.644,
+              0
+            ],
+            "Material": "Grass",
+            "Color": "#2E4A3C",
+            "CanCollide": false,
+            "CanQuery": false
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Model",
+      "Name": "Pine",
+      "Children": [
+        {
+          "Class": "Part",
+          "Name": "Trunk",
+          "Props": {
+            "Position": [
+              -73.584,
+              27.776,
+              -236.618
+            ],
+            "Size": [
+              1.3679999999999999,
+              4.56,
+              1.3679999999999999
+            ],
+            "Anchored": true,
+            "Shape": "Cylinder",
+            "Material": "Wood",
+            "Color": "#7A5636"
+          }
+        },
+        {
+          "Class": "MeshPart",
+          "Name": "Leaves",
+          "Props": {
+            "MeshId": "assets/pine.obj",
+            "Position": [
+              -73.679,
+              34.963,
+              -236.495
+            ],
+            "Size": [
+              10.626,
+              12.245,
+              10.657
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              40.564,
+              0
+            ],
+            "Material": "Grass",
+            "Color": "#2E4A3C",
+            "CanCollide": false,
+            "CanQuery": false
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Model",
+      "Name": "Pine",
+      "Children": [
+        {
+          "Class": "Part",
+          "Name": "Trunk",
+          "Props": {
+            "Position": [
+              -55.36,
+              27.776,
+              -228.641
+            ],
+            "Size": [
+              1.3679999999999999,
+              4.56,
+              1.3679999999999999
+            ],
+            "Anchored": true,
+            "Shape": "Cylinder",
+            "Material": "Wood",
+            "Color": "#7A5636"
+          }
+        },
+        {
+          "Class": "MeshPart",
+          "Name": "Leaves",
+          "Props": {
+            "MeshId": "assets/pine.obj",
+            "Position": [
+              -55.236,
+              34.963,
+              -228.547
+            ],
+            "Size": [
+              10.626,
+              12.245,
+              10.657
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              131.468,
+              0
+            ],
+            "Material": "Grass",
+            "Color": "#2E4A3C",
+            "CanCollide": false,
+            "CanQuery": false
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Model",
+      "Name": "Pine",
+      "Children": [
+        {
+          "Class": "Part",
+          "Name": "Trunk",
+          "Props": {
+            "Position": [
+              -57.184,
+              27.776,
+              -208.831
+            ],
+            "Size": [
+              1.3679999999999999,
+              4.56,
+              1.3679999999999999
+            ],
+            "Anchored": true,
+            "Shape": "Cylinder",
+            "Material": "Wood",
+            "Color": "#7A5636"
+          }
+        },
+        {
+          "Class": "MeshPart",
+          "Name": "Leaves",
+          "Props": {
+            "MeshId": "assets/pine.obj",
+            "Position": [
+              -57.031,
+              34.963,
+              -208.86
+            ],
+            "Size": [
+              10.626,
+              12.245,
+              10.657
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              179.24,
+              0
+            ],
+            "Material": "Grass",
+            "Color": "#2E4A3C",
+            "CanCollide": false,
+            "CanQuery": false
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Model",
+      "Name": "Far4",
+      "Children": [
+        {
+          "Class": "MeshPart",
+          "Name": "Top",
+          "Props": {
+            "MeshId": "assets/island2_top.obj",
+            "Position": [
+              84.272,
+              15.7,
+              -228.946
+            ],
+            "Size": [
+              79.682,
+              4.6,
+              77.379
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              210,
+              0
+            ],
+            "Material": "Grass",
+            "Color": "#4C6B54",
+            "CollisionFidelity": "Precise"
+          }
+        },
+        {
+          "Class": "MeshPart",
+          "Name": "Rock",
+          "Props": {
+            "MeshId": "assets/island2_rock.obj",
+            "Position": [
+              84.479,
+              -6.788,
+              -228.703
+            ],
+            "Size": [
+              80.085,
+              40.375,
+              77.11
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              210,
+              0
+            ],
+            "Material": "Slate",
+            "Color": "#5E6068",
+            "CollisionFidelity": "Precise"
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Model",
+      "Name": "Pine",
+      "Children": [
+        {
+          "Class": "Part",
+          "Name": "Trunk",
+          "Props": {
+            "Position": [
+              66.19,
+              19.932,
+              -227.319
+            ],
+            "Size": [
+              1.4759999999999998,
+              4.919999999999999,
+              1.4759999999999998
+            ],
+            "Anchored": true,
+            "Shape": "Cylinder",
+            "Material": "Wood",
+            "Color": "#7A5636"
+          }
+        },
+        {
+          "Class": "MeshPart",
+          "Name": "Leaves",
+          "Props": {
+            "MeshId": "assets/pine.obj",
+            "Position": [
+              66.05,
+              27.686,
+              -227.41
+            ],
+            "Size": [
+              11.464,
+              13.212,
+              11.498
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              315.412,
+              0
+            ],
+            "Material": "Grass",
+            "Color": "#2E4A3C",
+            "CanCollide": false,
+            "CanQuery": false
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Model",
+      "Name": "Pine",
+      "Children": [
+        {
+          "Class": "Part",
+          "Name": "Trunk",
+          "Props": {
+            "Position": [
+              76.524,
+              19.932,
+              -247.005
+            ],
+            "Size": [
+              1.4759999999999998,
+              4.919999999999999,
+              1.4759999999999998
+            ],
+            "Anchored": true,
+            "Shape": "Cylinder",
+            "Material": "Wood",
+            "Color": "#7A5636"
+          }
+        },
+        {
+          "Class": "MeshPart",
+          "Name": "Leaves",
+          "Props": {
+            "MeshId": "assets/pine.obj",
+            "Position": [
+              76.674,
+              27.686,
+              -246.93
+            ],
+            "Size": [
+              11.464,
+              13.212,
+              11.498
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              141.869,
+              0
+            ],
+            "Material": "Grass",
+            "Color": "#2E4A3C",
+            "CanCollide": false,
+            "CanQuery": false
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Model",
+      "Name": "Pine",
+      "Children": [
+        {
+          "Class": "Part",
+          "Name": "Trunk",
+          "Props": {
+            "Position": [
+              98.465,
+              19.932,
+              -243.405
+            ],
+            "Size": [
+              1.4759999999999998,
+              4.919999999999999,
+              1.4759999999999998
+            ],
+            "Anchored": true,
+            "Shape": "Cylinder",
+            "Material": "Wood",
+            "Color": "#7A5636"
+          }
+        },
+        {
+          "Class": "MeshPart",
+          "Name": "Leaves",
+          "Props": {
+            "MeshId": "assets/pine.obj",
+            "Position": [
+              98.404,
+              27.686,
+              -243.249
+            ],
+            "Size": [
+              11.464,
+              13.212,
+              11.498
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              57.263,
+              0
+            ],
+            "Material": "Grass",
+            "Color": "#2E4A3C",
+            "CanCollide": false,
+            "CanQuery": false
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Model",
+      "Name": "Pine",
+      "Children": [
+        {
+          "Class": "Part",
+          "Name": "Trunk",
+          "Props": {
+            "Position": [
+              101.967,
+              19.932,
+              -221.449
+            ],
+            "Size": [
+              1.4759999999999998,
+              4.919999999999999,
+              1.4759999999999998
+            ],
+            "Anchored": true,
+            "Shape": "Cylinder",
+            "Material": "Wood",
+            "Color": "#7A5636"
+          }
+        },
+        {
+          "Class": "MeshPart",
+          "Name": "Leaves",
+          "Props": {
+            "MeshId": "assets/pine.obj",
+            "Position": [
+              101.801,
+              27.686,
+              -221.468
+            ],
+            "Size": [
+              11.464,
+              13.212,
+              11.498
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              341.985,
+              0
+            ],
+            "Material": "Grass",
+            "Color": "#2E4A3C",
+            "CanCollide": false,
+            "CanQuery": false
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Model",
+      "Name": "Pine",
+      "Children": [
+        {
+          "Class": "Part",
+          "Name": "Trunk",
+          "Props": {
+            "Position": [
+              82.235,
+              19.932,
+              -211.202
+            ],
+            "Size": [
+              1.4759999999999998,
+              4.919999999999999,
+              1.4759999999999998
+            ],
+            "Anchored": true,
+            "Shape": "Cylinder",
+            "Material": "Wood",
+            "Color": "#7A5636"
+          }
+        },
+        {
+          "Class": "MeshPart",
+          "Name": "Leaves",
+          "Props": {
+            "MeshId": "assets/pine.obj",
+            "Position": [
+              82.273,
+              27.686,
+              -211.365
+            ],
+            "Size": [
+              11.464,
+              13.212,
+              11.498
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              245.372,
+              0
+            ],
+            "Material": "Grass",
+            "Color": "#2E4A3C",
+            "CanCollide": false,
+            "CanQuery": false
+          }
+        }
+      ]
+    },
+    {
+      "Class": "SpawnLocation",
+      "Name": "Spawn",
+      "Props": {
+        "Position": [
+          0,
+          0.25,
+          13
+        ],
+        "Size": [
+          7,
+          0.5,
+          7
+        ],
+        "Material": "Marble",
+        "Color": "#B8BCC6"
+      }
+    },
+    {
+      "Class": "MeshPart",
+      "Name": "Crystal",
+      "Props": {
+        "MeshId": "assets/crystal.obj",
+        "Position": [
+          -10.874,
+          2.275,
+          -7.335
+        ],
+        "Size": [
+          4.658,
+          5.25,
+          4.067
+        ],
+        "Anchored": true,
+        "Material": "Ice",
+        "Color": "#58D6E8",
+        "Emissive": 0.35,
+        "Roughness": 0.12,
+        "CanCollide": true
+      },
+      "Children": [
+        {
+          "Class": "PointLight",
+          "Name": "Light",
+          "Props": {
+            "Brightness": 3.2,
+            "Range": 24.0,
+            "Color": "#58D6E8",
+            "Shadows": true
+          }
+        }
+      ]
+    },
+    {
+      "Class": "MeshPart",
+      "Name": "Crystal",
+      "Props": {
+        "MeshId": "assets/crystal.obj",
+        "Position": [
+          11.647,
+          2.987,
+          -4.302
+        ],
+        "Size": [
+          6.055,
+          6.825,
+          5.288
+        ],
+        "Anchored": true,
+        "Rotation": [
+          0,
+          70,
+          0
+        ],
+        "Material": "Ice",
+        "Color": "#7CE3B1",
+        "Emissive": 0.35,
+        "Roughness": 0.12,
+        "CanCollide": true
+      },
+      "Children": [
+        {
+          "Class": "PointLight",
+          "Name": "Light",
+          "Props": {
+            "Brightness": 3.2,
+            "Range": 29.400000000000002,
+            "Color": "#7CE3B1",
+            "Shadows": true
+          }
+        }
+      ]
+    },
+    {
+      "Class": "MeshPart",
+      "Name": "Crystal",
+      "Props": {
+        "MeshId": "assets/crystal.obj",
+        "Position": [
+          -15.249,
+          1.8,
+          8.141
+        ],
+        "Size": [
+          3.726,
+          4.2,
+          3.254
+        ],
+        "Anchored": true,
+        "Rotation": [
+          0,
+          140,
+          0
+        ],
+        "Material": "Ice",
+        "Color": "#F2B04E",
+        "Emissive": 0.35,
+        "Roughness": 0.12,
+        "CanCollide": true
+      },
+      "Children": [
+        {
+          "Class": "PointLight",
+          "Name": "Light",
+          "Props": {
+            "Brightness": 3.2,
+            "Range": 20.4,
+            "Color": "#F2B04E",
+            "Shadows": false
+          }
+        }
+      ]
+    },
+    {
+      "Class": "MeshPart",
+      "Name": "Crystal",
+      "Props": {
+        "MeshId": "assets/crystal.obj",
+        "Position": [
+          15.049,
+          1.895,
+          11.296
+        ],
+        "Size": [
+          3.913,
+          4.41,
+          3.417
+        ],
+        "Anchored": true,
+        "Rotation": [
+          0,
+          210,
+          0
+        ],
+        "Material": "Ice",
+        "Color": "#58D6E8",
+        "Emissive": 0.35,
+        "Roughness": 0.12,
+        "CanCollide": true
+      },
+      "Children": [
+        {
+          "Class": "PointLight",
+          "Name": "Light",
+          "Props": {
+            "Brightness": 3.2,
+            "Range": 21.12,
+            "Color": "#58D6E8",
+            "Shadows": false
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Model",
+      "Name": "Pine",
+      "Children": [
+        {
+          "Class": "Part",
+          "Name": "Trunk",
+          "Props": {
+            "Position": [
+              -19,
+              1.59,
+              -2
+            ],
+            "Size": [
+              1.17,
+              3.9,
+              1.17
+            ],
+            "Anchored": true,
+            "Shape": "Cylinder",
+            "Material": "Wood",
+            "Color": "#7A5636"
+          }
+        },
+        {
+          "Class": "MeshPart",
+          "Name": "Leaves",
+          "Props": {
+            "MeshId": "assets/pine.obj",
+            "Position": [
+              -18.877,
+              7.736,
+              -1.949
+            ],
+            "Size": [
+              9.088,
+              10.473,
+              9.114
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              145.951,
+              0
+            ],
+            "Material": "Grass",
+            "Color": "#35574A",
+            "CanCollide": false,
+            "CanQuery": false
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Model",
+      "Name": "Pine",
+      "Children": [
+        {
+          "Class": "Part",
+          "Name": "Trunk",
+          "Props": {
+            "Position": [
+              -17,
+              1.33,
+              -12
+            ],
+            "Size": [
+              0.99,
+              3.3,
+              0.99
+            ],
+            "Anchored": true,
+            "Shape": "Cylinder",
+            "Material": "Wood",
+            "Color": "#7A5636"
+          }
+        },
+        {
+          "Class": "MeshPart",
+          "Name": "Leaves",
+          "Props": {
+            "MeshId": "assets/pine.obj",
+            "Position": [
+              -17.007,
+              6.531,
+              -12.112
+            ],
+            "Size": [
+              7.69,
+              8.862,
+              7.712
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              261.786,
+              0
+            ],
+            "Material": "Grass",
+            "Color": "#35574A",
+            "CanCollide": false,
+            "CanQuery": false
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Model",
+      "Name": "Pine",
+      "Children": [
+        {
+          "Class": "Part",
+          "Name": "Trunk",
+          "Props": {
+            "Position": [
+              19,
+              1.72,
+              -12
+            ],
+            "Size": [
+              1.26,
+              4.2,
+              1.26
+            ],
+            "Anchored": true,
+            "Shape": "Cylinder",
+            "Material": "Wood",
+            "Color": "#7A5636"
+          }
+        },
+        {
+          "Class": "MeshPart",
+          "Name": "Leaves",
+          "Props": {
+            "MeshId": "assets/pine.obj",
+            "Position": [
+              19.136,
+              8.339,
+              -11.954
+            ],
+            "Size": [
+              9.787,
+              11.278,
+              9.815
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              149.825,
+              0
+            ],
+            "Material": "Grass",
+            "Color": "#35574A",
+            "CanCollide": false,
+            "CanQuery": false
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Model",
+      "Name": "Pine",
+      "Children": [
+        {
+          "Class": "Part",
+          "Name": "Trunk",
+          "Props": {
+            "Position": [
+              20,
+              1.2,
+              3
+            ],
+            "Size": [
+              0.8999999999999999,
+              3.0,
+              0.8999999999999999
+            ],
+            "Anchored": true,
+            "Shape": "Cylinder",
+            "Material": "Wood",
+            "Color": "#7A5636"
+          }
+        },
+        {
+          "Class": "MeshPart",
+          "Name": "Leaves",
+          "Props": {
+            "MeshId": "assets/pine.obj",
+            "Position": [
+              20.086,
+              5.928,
+              3.056
+            ],
+            "Size": [
+              6.99,
+              8.056,
+              7.011
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              135.398,
+              0
+            ],
+            "Material": "Grass",
+            "Color": "#35574A",
+            "CanCollide": false,
+            "CanQuery": false
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Model",
+      "Name": "Pine",
+      "Children": [
+        {
+          "Class": "Part",
+          "Name": "Trunk",
+          "Props": {
+            "Position": [
+              7,
+              1.33,
+              20
+            ],
+            "Size": [
+              0.99,
+              3.3,
+              0.99
+            ],
+            "Anchored": true,
+            "Shape": "Cylinder",
+            "Material": "Wood",
+            "Color": "#7A5636"
+          }
+        },
+        {
+          "Class": "MeshPart",
+          "Name": "Leaves",
+          "Props": {
+            "MeshId": "assets/pine.obj",
+            "Position": [
+              6.936,
+              6.531,
+              20.092
+            ],
+            "Size": [
+              7.69,
+              8.862,
+              7.712
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              43.527,
+              0
+            ],
+            "Material": "Grass",
+            "Color": "#35574A",
+            "CanCollide": false,
+            "CanQuery": false
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Model",
+      "Name": "Pine",
+      "Children": [
+        {
+          "Class": "Part",
+          "Name": "Trunk",
+          "Props": {
+            "Position": [
+              -8,
+              1.46,
+              20
+            ],
+            "Size": [
+              1.08,
+              3.5999999999999996,
+              1.08
+            ],
+            "Anchored": true,
+            "Shape": "Cylinder",
+            "Material": "Wood",
+            "Color": "#7A5636"
+          }
+        },
+        {
+          "Class": "MeshPart",
+          "Name": "Leaves",
+          "Props": {
+            "MeshId": "assets/pine.obj",
+            "Position": [
+              -7.92,
+              7.134,
+              20.093
+            ],
+            "Size": [
+              8.389,
+              9.667,
+              8.413
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              119.277,
+              0
+            ],
+            "Material": "Grass",
+            "Color": "#35574A",
+            "CanCollide": false,
+            "CanQuery": false
+          }
+        }
+      ]
+    },
+    {
+      "Class": "MeshPart",
+      "Name": "Rock",
+      "Props": {
+        "MeshId": "assets/rock2.obj",
+        "Position": [
+          -6.103,
+          0.37,
+          -17.0
+        ],
+        "Size": [
+          3.339,
+          2.393,
+          3.198
+        ],
+        "Anchored": true,
+        "Rotation": [
+          0,
+          302.08,
+          0
+        ],
+        "Material": "Slate",
+        "Color": "#6B6E78"
+      }
+    },
+    {
+      "Class": "MeshPart",
+      "Name": "Rock",
+      "Props": {
+        "MeshId": "assets/rock1.obj",
+        "Position": [
+          5.994,
+          0.351,
+          -20.114
+        ],
+        "Size": [
+          2.288,
+          1.988,
+          2.301
+        ],
+        "Anchored": true,
+        "Rotation": [
+          0,
+          70.467,
+          0
+        ],
+        "Material": "Slate",
+        "Color": "#6B6E78"
+      }
+    },
+    {
+      "Class": "MeshPart",
+      "Name": "Rock",
+      "Props": {
+        "MeshId": "assets/rock1.obj",
+        "Position": [
+          -20.104,
+          0.525,
+          4.863
+        ],
+        "Size": [
+          3.432,
+          2.947,
+          3.452
+        ],
+        "Anchored": true,
+        "Rotation": [
+          0,
+          104.34,
+          0
+        ],
+        "Material": "Slate",
+        "Color": "#6B6E78"
+      }
+    },
+    {
+      "Class": "Part",
+      "Name": "Pond",
+      "Props": {
+        "Position": [
+          6,
+          0.05,
+          5
+        ],
+        "Size": [
+          13,
+          0.5,
+          9
+        ],
+        "Anchored": true,
+        "Shape": "Cylinder",
+        "Material": "Water",
+        "Color": "#1F5F73",
+        "CanCollide": false
+      }
+    },
+    {
+      "Class": "Part",
+      "Name": "PondBed",
+      "Props": {
+        "Position": [
+          6,
+          -0.32,
+          5
+        ],
+        "Size": [
+          13.6,
+          0.7,
+          9.6
+        ],
+        "Anchored": true,
+        "Shape": "Cylinder",
+        "Material": "Sand",
+        "Color": "#8A8570"
+      }
+    },
+    {
+      "Class": "Part",
+      "Name": "GlowTile1",
+      "Props": {
+        "Position": [
+          2.2,
+          0.4,
+          -27.5
+        ],
+        "Size": [
+          4.4,
+          0.7,
+          4.4
+        ],
+        "Anchored": true,
+        "Material": "SmoothPlastic",
+        "Color": "#58D6E8",
+        "Emissive": 0.35
+      },
+      "Attributes": {
+        "Note": 0
+      },
+      "Children": [
+        {
+          "Class": "PointLight",
+          "Name": "Light",
+          "Props": {
+            "Brightness": 2.5,
+            "Range": 12,
+            "Color": "#58D6E8",
+            "Enabled": false
+          }
+        },
+        {
+          "Class": "Script",
+          "Name": "Script",
+          "Props": {
+            "Source": [
+              "-- Dark until stepped on, then it lights up and stays solid for a moment.",
+              "local tile = script.Parent",
+              "local home = tile.Position",
+              "local busy = false",
+              "local function isPlayer(part)",
+              "    return Players:GetPlayerFromCharacter(part.Parent) ~= nil",
+              "end",
+              "",
+              "tile.Touched:Connect(function(hit)",
+              "    if busy or not isPlayer(hit) then return end",
+              "    busy = true",
+              "    SoundService:Play(\"threelua://blip\", 0.35, 0.8 + tile:GetAttribute(\"Note\") * 0.12)",
+              "    TweenService:Create(tile, { Emissive = 3 }, 0.15):Play()",
+              "    tile.Light.Enabled = true",
+              "    task.wait(1.6)",
+              "    TweenService:Create(tile, { Position = home - Vector3.new(0, 14, 0), Transparency = 1 }, 0.6, \"Quad\", \"In\"):Play()",
+              "    tile.Light.Enabled = false",
+              "    task.wait(2.2)",
+              "    tile.Position = home",
+              "    tile.Emissive = 0.35",
+              "    TweenService:Create(tile, { Transparency = 0 }, 0.4):Play()",
+              "    busy = false",
+              "end)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Part",
+      "Name": "GlowTile2",
+      "Props": {
+        "Position": [
+          -2.2,
+          0.9,
+          -29.7
+        ],
+        "Size": [
+          4.4,
+          0.7,
+          4.4
+        ],
+        "Anchored": true,
+        "Material": "SmoothPlastic",
+        "Color": "#58D6E8",
+        "Emissive": 0.35
+      },
+      "Attributes": {
+        "Note": 1
+      },
+      "Children": [
+        {
+          "Class": "PointLight",
+          "Name": "Light",
+          "Props": {
+            "Brightness": 2.5,
+            "Range": 12,
+            "Color": "#58D6E8",
+            "Enabled": false
+          }
+        },
+        {
+          "Class": "Script",
+          "Name": "Script",
+          "Props": {
+            "Source": [
+              "-- Dark until stepped on, then it lights up and stays solid for a moment.",
+              "local tile = script.Parent",
+              "local home = tile.Position",
+              "local busy = false",
+              "local function isPlayer(part)",
+              "    return Players:GetPlayerFromCharacter(part.Parent) ~= nil",
+              "end",
+              "",
+              "tile.Touched:Connect(function(hit)",
+              "    if busy or not isPlayer(hit) then return end",
+              "    busy = true",
+              "    SoundService:Play(\"threelua://blip\", 0.35, 0.8 + tile:GetAttribute(\"Note\") * 0.12)",
+              "    TweenService:Create(tile, { Emissive = 3 }, 0.15):Play()",
+              "    tile.Light.Enabled = true",
+              "    task.wait(1.6)",
+              "    TweenService:Create(tile, { Position = home - Vector3.new(0, 14, 0), Transparency = 1 }, 0.6, \"Quad\", \"In\"):Play()",
+              "    tile.Light.Enabled = false",
+              "    task.wait(2.2)",
+              "    tile.Position = home",
+              "    tile.Emissive = 0.35",
+              "    TweenService:Create(tile, { Transparency = 0 }, 0.4):Play()",
+              "    busy = false",
+              "end)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Part",
+      "Name": "GlowTile3",
+      "Props": {
+        "Position": [
+          2.2,
+          1.4,
+          -31.9
+        ],
+        "Size": [
+          4.4,
+          0.7,
+          4.4
+        ],
+        "Anchored": true,
+        "Material": "SmoothPlastic",
+        "Color": "#58D6E8",
+        "Emissive": 0.35
+      },
+      "Attributes": {
+        "Note": 2
+      },
+      "Children": [
+        {
+          "Class": "PointLight",
+          "Name": "Light",
+          "Props": {
+            "Brightness": 2.5,
+            "Range": 12,
+            "Color": "#58D6E8",
+            "Enabled": false
+          }
+        },
+        {
+          "Class": "Script",
+          "Name": "Script",
+          "Props": {
+            "Source": [
+              "-- Dark until stepped on, then it lights up and stays solid for a moment.",
+              "local tile = script.Parent",
+              "local home = tile.Position",
+              "local busy = false",
+              "local function isPlayer(part)",
+              "    return Players:GetPlayerFromCharacter(part.Parent) ~= nil",
+              "end",
+              "",
+              "tile.Touched:Connect(function(hit)",
+              "    if busy or not isPlayer(hit) then return end",
+              "    busy = true",
+              "    SoundService:Play(\"threelua://blip\", 0.35, 0.8 + tile:GetAttribute(\"Note\") * 0.12)",
+              "    TweenService:Create(tile, { Emissive = 3 }, 0.15):Play()",
+              "    tile.Light.Enabled = true",
+              "    task.wait(1.6)",
+              "    TweenService:Create(tile, { Position = home - Vector3.new(0, 14, 0), Transparency = 1 }, 0.6, \"Quad\", \"In\"):Play()",
+              "    tile.Light.Enabled = false",
+              "    task.wait(2.2)",
+              "    tile.Position = home",
+              "    tile.Emissive = 0.35",
+              "    TweenService:Create(tile, { Transparency = 0 }, 0.4):Play()",
+              "    busy = false",
+              "end)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Part",
+      "Name": "GlowTile4",
+      "Props": {
+        "Position": [
+          -2.2,
+          1.9,
+          -34.1
+        ],
+        "Size": [
+          4.4,
+          0.7,
+          4.4
+        ],
+        "Anchored": true,
+        "Material": "SmoothPlastic",
+        "Color": "#58D6E8",
+        "Emissive": 0.35
+      },
+      "Attributes": {
+        "Note": 3
+      },
+      "Children": [
+        {
+          "Class": "PointLight",
+          "Name": "Light",
+          "Props": {
+            "Brightness": 2.5,
+            "Range": 12,
+            "Color": "#58D6E8",
+            "Enabled": false
+          }
+        },
+        {
+          "Class": "Script",
+          "Name": "Script",
+          "Props": {
+            "Source": [
+              "-- Dark until stepped on, then it lights up and stays solid for a moment.",
+              "local tile = script.Parent",
+              "local home = tile.Position",
+              "local busy = false",
+              "local function isPlayer(part)",
+              "    return Players:GetPlayerFromCharacter(part.Parent) ~= nil",
+              "end",
+              "",
+              "tile.Touched:Connect(function(hit)",
+              "    if busy or not isPlayer(hit) then return end",
+              "    busy = true",
+              "    SoundService:Play(\"threelua://blip\", 0.35, 0.8 + tile:GetAttribute(\"Note\") * 0.12)",
+              "    TweenService:Create(tile, { Emissive = 3 }, 0.15):Play()",
+              "    tile.Light.Enabled = true",
+              "    task.wait(1.6)",
+              "    TweenService:Create(tile, { Position = home - Vector3.new(0, 14, 0), Transparency = 1 }, 0.6, \"Quad\", \"In\"):Play()",
+              "    tile.Light.Enabled = false",
+              "    task.wait(2.2)",
+              "    tile.Position = home",
+              "    tile.Emissive = 0.35",
+              "    TweenService:Create(tile, { Transparency = 0 }, 0.4):Play()",
+              "    busy = false",
+              "end)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Part",
+      "Name": "GlowTile5",
+      "Props": {
+        "Position": [
+          2.2,
+          2.4,
+          -36.3
+        ],
+        "Size": [
+          4.4,
+          0.7,
+          4.4
+        ],
+        "Anchored": true,
+        "Material": "SmoothPlastic",
+        "Color": "#58D6E8",
+        "Emissive": 0.35
+      },
+      "Attributes": {
+        "Note": 4
+      },
+      "Children": [
+        {
+          "Class": "PointLight",
+          "Name": "Light",
+          "Props": {
+            "Brightness": 2.5,
+            "Range": 12,
+            "Color": "#58D6E8",
+            "Enabled": false
+          }
+        },
+        {
+          "Class": "Script",
+          "Name": "Script",
+          "Props": {
+            "Source": [
+              "-- Dark until stepped on, then it lights up and stays solid for a moment.",
+              "local tile = script.Parent",
+              "local home = tile.Position",
+              "local busy = false",
+              "local function isPlayer(part)",
+              "    return Players:GetPlayerFromCharacter(part.Parent) ~= nil",
+              "end",
+              "",
+              "tile.Touched:Connect(function(hit)",
+              "    if busy or not isPlayer(hit) then return end",
+              "    busy = true",
+              "    SoundService:Play(\"threelua://blip\", 0.35, 0.8 + tile:GetAttribute(\"Note\") * 0.12)",
+              "    TweenService:Create(tile, { Emissive = 3 }, 0.15):Play()",
+              "    tile.Light.Enabled = true",
+              "    task.wait(1.6)",
+              "    TweenService:Create(tile, { Position = home - Vector3.new(0, 14, 0), Transparency = 1 }, 0.6, \"Quad\", \"In\"):Play()",
+              "    tile.Light.Enabled = false",
+              "    task.wait(2.2)",
+              "    tile.Position = home",
+              "    tile.Emissive = 0.35",
+              "    TweenService:Create(tile, { Transparency = 0 }, 0.4):Play()",
+              "    busy = false",
+              "end)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Part",
+      "Name": "GlowTile6",
+      "Props": {
+        "Position": [
+          -2.2,
+          2.9,
+          -38.5
+        ],
+        "Size": [
+          4.4,
+          0.7,
+          4.4
+        ],
+        "Anchored": true,
+        "Material": "SmoothPlastic",
+        "Color": "#58D6E8",
+        "Emissive": 0.35
+      },
+      "Attributes": {
+        "Note": 5
+      },
+      "Children": [
+        {
+          "Class": "PointLight",
+          "Name": "Light",
+          "Props": {
+            "Brightness": 2.5,
+            "Range": 12,
+            "Color": "#58D6E8",
+            "Enabled": false
+          }
+        },
+        {
+          "Class": "Script",
+          "Name": "Script",
+          "Props": {
+            "Source": [
+              "-- Dark until stepped on, then it lights up and stays solid for a moment.",
+              "local tile = script.Parent",
+              "local home = tile.Position",
+              "local busy = false",
+              "local function isPlayer(part)",
+              "    return Players:GetPlayerFromCharacter(part.Parent) ~= nil",
+              "end",
+              "",
+              "tile.Touched:Connect(function(hit)",
+              "    if busy or not isPlayer(hit) then return end",
+              "    busy = true",
+              "    SoundService:Play(\"threelua://blip\", 0.35, 0.8 + tile:GetAttribute(\"Note\") * 0.12)",
+              "    TweenService:Create(tile, { Emissive = 3 }, 0.15):Play()",
+              "    tile.Light.Enabled = true",
+              "    task.wait(1.6)",
+              "    TweenService:Create(tile, { Position = home - Vector3.new(0, 14, 0), Transparency = 1 }, 0.6, \"Quad\", \"In\"):Play()",
+              "    tile.Light.Enabled = false",
+              "    task.wait(2.2)",
+              "    tile.Position = home",
+              "    tile.Emissive = 0.35",
+              "    TweenService:Create(tile, { Transparency = 0 }, 0.4):Play()",
+              "    busy = false",
+              "end)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "Class": "MeshPart",
+      "Name": "Crystal",
+      "Props": {
+        "MeshId": "assets/crystal.obj",
+        "Position": [
+          -8.799,
+          6.7,
+          -54.536
+        ],
+        "Size": [
+          7.453,
+          8.4,
+          6.508
+        ],
+        "Anchored": true,
+        "Material": "Ice",
+        "Color": "#7CE3B1",
+        "Emissive": 0.35,
+        "Roughness": 0.12,
+        "CanCollide": true
+      },
+      "Children": [
+        {
+          "Class": "PointLight",
+          "Name": "Light",
+          "Props": {
+            "Brightness": 3.2,
+            "Range": 34.8,
+            "Color": "#7CE3B1",
+            "Shadows": true
+          }
+        }
+      ]
+    },
+    {
+      "Class": "MeshPart",
+      "Name": "Crystal",
+      "Props": {
+        "MeshId": "assets/crystal.obj",
+        "Position": [
+          9.754,
+          6.225,
+          -70.436
+        ],
+        "Size": [
+          6.521,
+          7.35,
+          5.694
+        ],
+        "Anchored": true,
+        "Rotation": [
+          0,
+          50,
+          0
+        ],
+        "Material": "Ice",
+        "Color": "#F2B04E",
+        "Emissive": 0.35,
+        "Roughness": 0.12,
+        "CanCollide": true
+      },
+      "Children": [
+        {
+          "Class": "PointLight",
+          "Name": "Light",
+          "Props": {
+            "Brightness": 3.2,
+            "Range": 31.2,
+            "Color": "#F2B04E",
+            "Shadows": true
+          }
+        }
+      ]
+    },
+    {
+      "Class": "MeshPart",
+      "Name": "Crystal",
+      "Props": {
+        "MeshId": "assets/crystal.obj",
+        "Position": [
+          12.684,
+          5.037,
+          -56.059
+        ],
+        "Size": [
+          4.192,
+          4.725,
+          3.661
+        ],
+        "Anchored": true,
+        "Rotation": [
+          0,
+          100,
+          0
+        ],
+        "Material": "Ice",
+        "Color": "#58D6E8",
+        "Emissive": 0.35,
+        "Roughness": 0.12,
+        "CanCollide": true
+      },
+      "Children": [
+        {
+          "Class": "PointLight",
+          "Name": "Light",
+          "Props": {
+            "Brightness": 3.2,
+            "Range": 22.2,
+            "Color": "#58D6E8",
+            "Shadows": false
+          }
+        }
+      ]
+    },
+    {
+      "Class": "MeshPart",
+      "Name": "Crystal",
+      "Props": {
+        "MeshId": "assets/crystal.obj",
+        "Position": [
+          -12.304,
+          5.512,
+          -71.75
+        ],
+        "Size": [
+          5.124,
+          5.775,
+          4.474
+        ],
+        "Anchored": true,
+        "Rotation": [
+          0,
+          150,
+          0
+        ],
+        "Material": "Ice",
+        "Color": "#58D6E8",
+        "Emissive": 0.35,
+        "Roughness": 0.12,
+        "CanCollide": true
+      },
+      "Children": [
+        {
+          "Class": "PointLight",
+          "Name": "Light",
+          "Props": {
+            "Brightness": 3.2,
+            "Range": 25.8,
+            "Color": "#58D6E8",
+            "Shadows": false
+          }
+        }
+      ]
+    },
+    {
+      "Class": "MeshPart",
+      "Name": "Crystal",
+      "Props": {
+        "MeshId": "assets/crystal.obj",
+        "Position": [
+          0.997,
+          4.8,
+          -75.714
+        ],
+        "Size": [
+          3.726,
+          4.2,
+          3.254
+        ],
+        "Anchored": true,
+        "Rotation": [
+          0,
+          200,
+          0
+        ],
+        "Material": "Ice",
+        "Color": "#7CE3B1",
+        "Emissive": 0.35,
+        "Roughness": 0.12,
+        "CanCollide": true
+      },
+      "Children": [
+        {
+          "Class": "PointLight",
+          "Name": "Light",
+          "Props": {
+            "Brightness": 3.2,
+            "Range": 20.4,
+            "Color": "#7CE3B1",
+            "Shadows": false
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Model",
+      "Name": "Pine",
+      "Children": [
+        {
+          "Class": "Part",
+          "Name": "Trunk",
+          "Props": {
+            "Position": [
+              -17,
+              4.59,
+              -62
+            ],
+            "Size": [
+              1.17,
+              3.9,
+              1.17
+            ],
+            "Anchored": true,
+            "Shape": "Cylinder",
+            "Material": "Wood",
+            "Color": "#7A5636"
+          }
+        },
+        {
+          "Class": "MeshPart",
+          "Name": "Leaves",
+          "Props": {
+            "MeshId": "assets/pine.obj",
+            "Position": [
+              -16.89,
+              10.736,
+              -61.925
+            ],
+            "Size": [
+              9.088,
+              10.473,
+              9.114
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              134.0,
+              0
+            ],
+            "Material": "Grass",
+            "Color": "#35574A",
+            "CanCollide": false,
+            "CanQuery": false
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Model",
+      "Name": "Pine",
+      "Children": [
+        {
+          "Class": "Part",
+          "Name": "Trunk",
+          "Props": {
+            "Position": [
+              17,
+              4.46,
+              -64
+            ],
+            "Size": [
+              1.08,
+              3.5999999999999996,
+              1.08
+            ],
+            "Anchored": true,
+            "Shape": "Cylinder",
+            "Material": "Wood",
+            "Color": "#7A5636"
+          }
+        },
+        {
+          "Class": "MeshPart",
+          "Name": "Leaves",
+          "Props": {
+            "MeshId": "assets/pine.obj",
+            "Position": [
+              17.109,
+              10.134,
+              -63.944
+            ],
+            "Size": [
+              8.389,
+              9.667,
+              8.413
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              141.444,
+              0
+            ],
+            "Material": "Grass",
+            "Color": "#35574A",
+            "CanCollide": false,
+            "CanQuery": false
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Model",
+      "Name": "Pine",
+      "Children": [
+        {
+          "Class": "Part",
+          "Name": "Trunk",
+          "Props": {
+            "Position": [
+              -6,
+              4.33,
+              -80
+            ],
+            "Size": [
+              0.99,
+              3.3,
+              0.99
+            ],
+            "Anchored": true,
+            "Shape": "Cylinder",
+            "Material": "Wood",
+            "Color": "#7A5636"
+          }
+        },
+        {
+          "Class": "MeshPart",
+          "Name": "Leaves",
+          "Props": {
+            "MeshId": "assets/pine.obj",
+            "Position": [
+              -6.11,
+              9.531,
+              -79.978
+            ],
+            "Size": [
+              7.69,
+              8.862,
+              7.712
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              359.565,
+              0
+            ],
+            "Material": "Grass",
+            "Color": "#35574A",
+            "CanCollide": false,
+            "CanQuery": false
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Part",
+      "Name": "Checkpoint",
+      "Props": {
+        "Position": [
+          0,
+          3.15,
+          -46
+        ],
+        "Size": [
+          6,
+          0.3,
+          6
+        ],
+        "Anchored": true,
+        "Shape": "Cylinder",
+        "Material": "Metal",
+        "Color": "#8D949C"
+      },
+      "Children": [
+        {
+          "Class": "Script",
+          "Name": "Script",
+          "Props": {
+            "Source": [
+              "-- Touching the pad moves the spawn point here.",
+              "local pad = script.Parent",
+              "local used = false",
+              "local function isPlayer(part)",
+              "    return Players:GetPlayerFromCharacter(part.Parent) ~= nil",
+              "end",
+              "",
+              "pad.Touched:Connect(function(hit)",
+              "    if used or not isPlayer(hit) then return end",
+              "    used = true",
+              "    workspace.Spawn.Position = pad.Position",
+              "    TweenService:Create(pad, { Color = Color3.fromRGB(245, 190, 85), Emissive = 1.2 }, 0.5):Play()",
+              "    SoundService:Play(\"threelua://powerup\", 0.4)",
+              "    shared.say(\"Checkpoint reached\", 2)",
+              "end)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Part",
+      "Name": "SpinnerPost",
+      "Props": {
+        "Position": [
+          0,
+          4,
+          -62
+        ],
+        "Size": [
+          1.6,
+          2.4,
+          1.6
+        ],
+        "Anchored": true,
+        "Shape": "Cylinder",
+        "Material": "Metal",
+        "Color": "#4A5058"
+      }
+    },
+    {
+      "Class": "Part",
+      "Name": "Spinner",
+      "Props": {
+        "Position": [
+          0,
+          4.3,
+          -62
+        ],
+        "Size": [
+          26,
+          0.9,
+          0.9
+        ],
+        "Anchored": true,
+        "Material": "Neon",
+        "Color": "#FF7A52"
+      },
+      "Attributes": {
+        "Speed": -95
+      },
+      "Children": [
+        {
+          "Class": "Script",
+          "Name": "Script",
+          "Props": {
+            "Source": [
+              "-- A spinning bar that knocks you off your feet.",
+              "local bar = script.Parent",
+              "local speed = bar:GetAttribute(\"Speed\")",
+              "local function isPlayer(part)",
+              "    return Players:GetPlayerFromCharacter(part.Parent) ~= nil",
+              "end",
+              "",
+              "bar.Touched:Connect(function(hit)",
+              "    local humanoid = isPlayer(hit) and hit.Parent:FindFirstChildOfClass(\"Humanoid\")",
+              "    if humanoid then",
+              "        humanoid:TakeDamage(20)",
+              "        hit:ApplyImpulse((hit.Position - bar.Position).Unit * hit:GetMass() * 60)",
+              "        SoundService:Play(\"threelua://hit\", 0.5)",
+              "    end",
+              "end)",
+              "",
+              "while true do",
+              "    local dt = RunService.Heartbeat:Wait()",
+              "    bar.Rotation += Vector3.new(0, speed * dt, 0)",
+              "end"
+            ]
+          }
+        },
+        {
+          "Class": "PointLight",
+          "Name": "Light",
+          "Props": {
+            "Brightness": 2.4,
+            "Range": 18,
+            "Color": "#FF7A52"
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Part",
+      "Name": "Ferry",
+      "Props": {
+        "Position": [
+          -4,
+          3.4,
+          -90
+        ],
+        "Size": [
+          6,
+          0.9,
+          6
+        ],
+        "Anchored": true,
+        "Material": "DiamondPlate",
+        "Color": "#AEB6BF"
+      },
+      "Attributes": {
+        "Travel": {
+          "Vector3": [
+            8,
+            4.2,
+            -6
+          ]
+        },
+        "Seconds": 2.6
+      },
+      "Children": [
+        {
+          "Class": "PointLight",
+          "Name": "Light",
+          "Props": {
+            "Brightness": 0.8,
+            "Range": 9,
+            "Color": "#9FE3FF"
+          }
+        },
+        {
+          "Class": "Script",
+          "Name": "Script",
+          "Props": {
+            "Source": [
+              "-- Glides between two points for ever. Characters standing on it ride along.",
+              "local platform = script.Parent",
+              "local goal = platform.Position + platform:GetAttribute(\"Travel\")",
+              "local info = TweenInfo.new(platform:GetAttribute(\"Seconds\"), \"Sine\", \"InOut\", -1, true)",
+              "TweenService:Create(platform, info, { Position = goal }):Play()"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Part",
+      "Name": "Ferry2",
+      "Props": {
+        "Position": [
+          5,
+          8.2,
+          -104
+        ],
+        "Size": [
+          6,
+          0.9,
+          6
+        ],
+        "Anchored": true,
+        "Material": "DiamondPlate",
+        "Color": "#AEB6BF"
+      },
+      "Attributes": {
+        "Travel": {
+          "Vector3": [
+            -10,
+            3.0,
+            -3
+          ]
+        },
+        "Seconds": 2.6
+      },
+      "Children": [
+        {
+          "Class": "PointLight",
+          "Name": "Light",
+          "Props": {
+            "Brightness": 0.8,
+            "Range": 9,
+            "Color": "#9FE3FF"
+          }
+        },
+        {
+          "Class": "Script",
+          "Name": "Script",
+          "Props": {
+            "Source": [
+              "-- Glides between two points for ever. Characters standing on it ride along.",
+              "local platform = script.Parent",
+              "local goal = platform.Position + platform:GetAttribute(\"Travel\")",
+              "local info = TweenInfo.new(platform:GetAttribute(\"Seconds\"), \"Sine\", \"InOut\", -1, true)",
+              "TweenService:Create(platform, info, { Position = goal }):Play()"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Part",
+      "Name": "ShrineStep1",
+      "Props": {
+        "Position": [
+          0,
+          12.2,
+          -140
+        ],
+        "Size": [
+          20,
+          0.6,
+          20
+        ],
+        "Anchored": true,
+        "Shape": "Cylinder",
+        "Material": "Marble",
+        "Color": "#B8BCC6"
+      }
+    },
+    {
+      "Class": "Part",
+      "Name": "ShrineStep2",
+      "Props": {
+        "Position": [
+          0,
+          12.8,
+          -140
+        ],
+        "Size": [
+          16,
+          0.6,
+          16
+        ],
+        "Anchored": true,
+        "Shape": "Cylinder",
+        "Material": "Marble",
+        "Color": "#B8BCC6"
+      }
+    },
+    {
+      "Class": "Part",
+      "Name": "ShrineStep3",
+      "Props": {
+        "Position": [
+          0,
+          13.4,
+          -140
+        ],
+        "Size": [
+          12,
+          0.6,
+          12
+        ],
+        "Anchored": true,
+        "Shape": "Cylinder",
+        "Material": "Marble",
+        "Color": "#B8BCC6"
+      }
+    },
+    {
+      "Class": "Model",
+      "Name": "Pillar",
+      "Children": [
+        {
+          "Class": "Part",
+          "Name": "Shaft",
+          "Props": {
+            "Position": [
+              7.116,
+              17.4,
+              -135.926
+            ],
+            "Size": [
+              1.3,
+              9.4,
+              1.3
+            ],
+            "Anchored": true,
+            "Shape": "Cylinder",
+            "Material": "Marble",
+            "Color": "#B8BCC6"
+          }
+        },
+        {
+          "Class": "Part",
+          "Name": "Flame",
+          "Props": {
+            "Position": [
+              7.116,
+              22.8,
+              -135.926
+            ],
+            "Size": [
+              0.9,
+              1.1,
+              0.9
+            ],
+            "Anchored": true,
+            "Shape": "Ball",
+            "Material": "Neon",
+            "Color": "#FFC36B",
+            "CastShadow": false
+          },
+          "Children": [
+            {
+              "Class": "PointLight",
+              "Name": "Light",
+              "Props": {
+                "Brightness": 1.8,
+                "Range": 15,
+                "Color": "#FFC36B"
+              }
+            },
+            {
+              "Class": "ParticleEmitter",
+              "Name": "Fire",
+              "Props": {
+                "Image": "threelua://dot",
+                "Rate": 26,
+                "Lifetime": [
+                  0.4,
+                  0.8
+                ],
+                "Speed": [
+                  2,
+                  3.5
+                ],
+                "SpreadAngle": 12,
+                "ParticleSize": [
+                  [
+                    0,
+                    0.9
+                  ],
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "ParticleColor": [
+                  [
+                    0,
+                    "#FFD98A"
+                  ],
+                  [
+                    1,
+                    "#FF7A2E"
+                  ]
+                ],
+                "LightEmission": 1,
+                "Brightness": 1.6
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Class": "Model",
+      "Name": "Pillar",
+      "Children": [
+        {
+          "Class": "Part",
+          "Name": "Shaft",
+          "Props": {
+            "Position": [
+              0.03,
+              17.4,
+              -131.8
+            ],
+            "Size": [
+              1.3,
+              9.4,
+              1.3
+            ],
+            "Anchored": true,
+            "Shape": "Cylinder",
+            "Material": "Marble",
+            "Color": "#B8BCC6"
+          }
+        },
+        {
+          "Class": "Part",
+          "Name": "Flame",
+          "Props": {
+            "Position": [
+              0.03,
+              22.8,
+              -131.8
+            ],
+            "Size": [
+              0.9,
+              1.1,
+              0.9
+            ],
+            "Anchored": true,
+            "Shape": "Ball",
+            "Material": "Neon",
+            "Color": "#FFC36B",
+            "CastShadow": false
+          },
+          "Children": [
+            {
+              "Class": "PointLight",
+              "Name": "Light",
+              "Props": {
+                "Brightness": 1.8,
+                "Range": 15,
+                "Color": "#FFC36B"
+              }
+            },
+            {
+              "Class": "ParticleEmitter",
+              "Name": "Fire",
+              "Props": {
+                "Image": "threelua://dot",
+                "Rate": 26,
+                "Lifetime": [
+                  0.4,
+                  0.8
+                ],
+                "Speed": [
+                  2,
+                  3.5
+                ],
+                "SpreadAngle": 12,
+                "ParticleSize": [
+                  [
+                    0,
+                    0.9
+                  ],
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "ParticleColor": [
+                  [
+                    0,
+                    "#FFD98A"
+                  ],
+                  [
+                    1,
+                    "#FF7A2E"
+                  ]
+                ],
+                "LightEmission": 1,
+                "Brightness": 1.6
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Class": "Model",
+      "Name": "Pillar",
+      "Children": [
+        {
+          "Class": "Part",
+          "Name": "Shaft",
+          "Props": {
+            "Position": [
+              -7.086,
+              17.4,
+              -135.874
+            ],
+            "Size": [
+              1.3,
+              9.4,
+              1.3
+            ],
+            "Anchored": true,
+            "Shape": "Cylinder",
+            "Material": "Marble",
+            "Color": "#B8BCC6"
+          }
+        },
+        {
+          "Class": "Part",
+          "Name": "Flame",
+          "Props": {
+            "Position": [
+              -7.086,
+              22.8,
+              -135.874
+            ],
+            "Size": [
+              0.9,
+              1.1,
+              0.9
+            ],
+            "Anchored": true,
+            "Shape": "Ball",
+            "Material": "Neon",
+            "Color": "#FFC36B",
+            "CastShadow": false
+          },
+          "Children": [
+            {
+              "Class": "PointLight",
+              "Name": "Light",
+              "Props": {
+                "Brightness": 1.8,
+                "Range": 15,
+                "Color": "#FFC36B"
+              }
+            },
+            {
+              "Class": "ParticleEmitter",
+              "Name": "Fire",
+              "Props": {
+                "Image": "threelua://dot",
+                "Rate": 26,
+                "Lifetime": [
+                  0.4,
+                  0.8
+                ],
+                "Speed": [
+                  2,
+                  3.5
+                ],
+                "SpreadAngle": 12,
+                "ParticleSize": [
+                  [
+                    0,
+                    0.9
+                  ],
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "ParticleColor": [
+                  [
+                    0,
+                    "#FFD98A"
+                  ],
+                  [
+                    1,
+                    "#FF7A2E"
+                  ]
+                ],
+                "LightEmission": 1,
+                "Brightness": 1.6
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Class": "Model",
+      "Name": "Pillar",
+      "Children": [
+        {
+          "Class": "Part",
+          "Name": "Shaft",
+          "Props": {
+            "Position": [
+              -7.116,
+              17.4,
+              -144.074
+            ],
+            "Size": [
+              1.3,
+              9.4,
+              1.3
+            ],
+            "Anchored": true,
+            "Shape": "Cylinder",
+            "Material": "Marble",
+            "Color": "#B8BCC6"
+          }
+        },
+        {
+          "Class": "Part",
+          "Name": "Flame",
+          "Props": {
+            "Position": [
+              -7.116,
+              22.8,
+              -144.074
+            ],
+            "Size": [
+              0.9,
+              1.1,
+              0.9
+            ],
+            "Anchored": true,
+            "Shape": "Ball",
+            "Material": "Neon",
+            "Color": "#FFC36B",
+            "CastShadow": false
+          },
+          "Children": [
+            {
+              "Class": "PointLight",
+              "Name": "Light",
+              "Props": {
+                "Brightness": 1.8,
+                "Range": 15,
+                "Color": "#FFC36B"
+              }
+            },
+            {
+              "Class": "ParticleEmitter",
+              "Name": "Fire",
+              "Props": {
+                "Image": "threelua://dot",
+                "Rate": 26,
+                "Lifetime": [
+                  0.4,
+                  0.8
+                ],
+                "Speed": [
+                  2,
+                  3.5
+                ],
+                "SpreadAngle": 12,
+                "ParticleSize": [
+                  [
+                    0,
+                    0.9
+                  ],
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "ParticleColor": [
+                  [
+                    0,
+                    "#FFD98A"
+                  ],
+                  [
+                    1,
+                    "#FF7A2E"
+                  ]
+                ],
+                "LightEmission": 1,
+                "Brightness": 1.6
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Class": "Model",
+      "Name": "Pillar",
+      "Children": [
+        {
+          "Class": "Part",
+          "Name": "Shaft",
+          "Props": {
+            "Position": [
+              -0.031,
+              17.4,
+              -148.2
+            ],
+            "Size": [
+              1.3,
+              9.4,
+              1.3
+            ],
+            "Anchored": true,
+            "Shape": "Cylinder",
+            "Material": "Marble",
+            "Color": "#B8BCC6"
+          }
+        },
+        {
+          "Class": "Part",
+          "Name": "Flame",
+          "Props": {
+            "Position": [
+              -0.031,
+              22.8,
+              -148.2
+            ],
+            "Size": [
+              0.9,
+              1.1,
+              0.9
+            ],
+            "Anchored": true,
+            "Shape": "Ball",
+            "Material": "Neon",
+            "Color": "#FFC36B",
+            "CastShadow": false
+          },
+          "Children": [
+            {
+              "Class": "PointLight",
+              "Name": "Light",
+              "Props": {
+                "Brightness": 1.8,
+                "Range": 15,
+                "Color": "#FFC36B"
+              }
+            },
+            {
+              "Class": "ParticleEmitter",
+              "Name": "Fire",
+              "Props": {
+                "Image": "threelua://dot",
+                "Rate": 26,
+                "Lifetime": [
+                  0.4,
+                  0.8
+                ],
+                "Speed": [
+                  2,
+                  3.5
+                ],
+                "SpreadAngle": 12,
+                "ParticleSize": [
+                  [
+                    0,
+                    0.9
+                  ],
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "ParticleColor": [
+                  [
+                    0,
+                    "#FFD98A"
+                  ],
+                  [
+                    1,
+                    "#FF7A2E"
+                  ]
+                ],
+                "LightEmission": 1,
+                "Brightness": 1.6
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Class": "Model",
+      "Name": "Pillar",
+      "Children": [
+        {
+          "Class": "Part",
+          "Name": "Shaft",
+          "Props": {
+            "Position": [
+              7.086,
+              17.4,
+              -144.127
+            ],
+            "Size": [
+              1.3,
+              9.4,
+              1.3
+            ],
+            "Anchored": true,
+            "Shape": "Cylinder",
+            "Material": "Marble",
+            "Color": "#B8BCC6"
+          }
+        },
+        {
+          "Class": "Part",
+          "Name": "Flame",
+          "Props": {
+            "Position": [
+              7.086,
+              22.8,
+              -144.127
+            ],
+            "Size": [
+              0.9,
+              1.1,
+              0.9
+            ],
+            "Anchored": true,
+            "Shape": "Ball",
+            "Material": "Neon",
+            "Color": "#FFC36B",
+            "CastShadow": false
+          },
+          "Children": [
+            {
+              "Class": "PointLight",
+              "Name": "Light",
+              "Props": {
+                "Brightness": 1.8,
+                "Range": 15,
+                "Color": "#FFC36B"
+              }
+            },
+            {
+              "Class": "ParticleEmitter",
+              "Name": "Fire",
+              "Props": {
+                "Image": "threelua://dot",
+                "Rate": 26,
+                "Lifetime": [
+                  0.4,
+                  0.8
+                ],
+                "Speed": [
+                  2,
+                  3.5
+                ],
+                "SpreadAngle": 12,
+                "ParticleSize": [
+                  [
+                    0,
+                    0.9
+                  ],
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "ParticleColor": [
+                  [
+                    0,
+                    "#FFD98A"
+                  ],
+                  [
+                    1,
+                    "#FF7A2E"
+                  ]
+                ],
+                "LightEmission": 1,
+                "Brightness": 1.6
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Class": "Part",
+      "Name": "Moon",
+      "Props": {
+        "Position": [
+          0,
+          18.4,
+          -140
+        ],
+        "Size": [
+          7,
+          7,
+          7
+        ],
+        "Anchored": true,
+        "Shape": "Ball",
+        "Material": "SmoothPlastic",
+        "Color": "#FFFFFF",
+        "Roughness": 0.9,
+        "Emissive": 0.12
+      },
+      "Children": [
+        {
+          "Class": "PointLight",
+          "Name": "Glow",
+          "Props": {
+            "Brightness": 0,
+            "Range": 60,
+            "Color": "#FFF2D2",
+            "Shadows": true
+          }
+        },
+        {
+          "Class": "SurfaceAppearance",
+          "Name": "Surface",
+          "Props": {
+            "ColorMap": "assets/moon.png"
+          }
+        },
+        {
+          "Class": "ProximityPrompt",
+          "Name": "Prompt",
+          "Props": {
+            "ActionText": "Restore the moon",
+            "ObjectText": "Broken moon",
+            "MaxActivationDistance": 12,
+            "HoldDuration": 1.2
+          }
+        },
+        {
+          "Class": "Script",
+          "Name": "Script",
+          "Props": {
+            "Source": [
+              "-- The goal of the game. Needs every shard of this level.",
+              "local moon = script.Parent",
+              "moon.Prompt.Triggered:Connect(function()",
+              "    local found, total = shared.shards()",
+              "    if found < total then",
+              "        shared.say(`The moon is missing {total - found} shards`, 3)",
+              "        return",
+              "    end",
+              "    moon.Prompt.Enabled = false",
+              "    SoundService:Play(\"threelua://win\", 0.8)",
+              "    TweenService:Create(moon, TweenInfo.new(5, \"Sine\", \"InOut\"), { Position = moon.Position + Vector3.new(0, 26, 0), Emissive = 1.6 }):Play()",
+              "    TweenService:Create(moon.Glow, { Brightness = 9 }, 4):Play()",
+              "    TweenService:Create(Lighting, { AmbientBrightness = 3 }, 5):Play()",
+              "    task.wait(3)",
+              "    workspace.HUD.Win.Visible = true",
+              "    SaveService:Set(\"finished\", true)",
+              "end)",
+              "while true do",
+              "    moon.Rotation += Vector3.new(0, 12 * RunService.Heartbeat:Wait(), 0)",
+              "end"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "Class": "MeshPart",
+      "Name": "Crystal",
+      "Props": {
+        "MeshId": "assets/crystal.obj",
+        "Position": [
+          -14.709,
+          14.275,
+          -127.792
+        ],
+        "Size": [
+          4.658,
+          5.25,
+          4.067
+        ],
+        "Anchored": true,
+        "Rotation": [
+          0,
+          -105,
+          0
+        ],
+        "Material": "Ice",
+        "Color": "#58D6E8",
+        "Emissive": 0.35,
+        "Roughness": 0.12,
+        "CanCollide": true
+      },
+      "Children": [
+        {
+          "Class": "PointLight",
+          "Name": "Light",
+          "Props": {
+            "Brightness": 3.2,
+            "Range": 24.0,
+            "Color": "#58D6E8",
+            "Shadows": false
+          }
+        }
+      ]
+    },
+    {
+      "Class": "MeshPart",
+      "Name": "Crystal",
+      "Props": {
+        "MeshId": "assets/crystal.obj",
+        "Position": [
+          15.571,
+          14.75,
+          -131.989
+        ],
+        "Size": [
+          5.59,
+          6.3,
+          4.881
+        ],
+        "Anchored": true,
+        "Rotation": [
+          0,
+          112,
+          0
+        ],
+        "Material": "Ice",
+        "Color": "#7CE3B1",
+        "Emissive": 0.35,
+        "Roughness": 0.12,
+        "CanCollide": true
+      },
+      "Children": [
+        {
+          "Class": "PointLight",
+          "Name": "Light",
+          "Props": {
+            "Brightness": 3.2,
+            "Range": 27.6,
+            "Color": "#7CE3B1",
+            "Shadows": false
+          }
+        }
+      ]
+    },
+    {
+      "Class": "MeshPart",
+      "Name": "Crystal",
+      "Props": {
+        "MeshId": "assets/crystal.obj",
+        "Position": [
+          13.651,
+          14.275,
+          -150.078
+        ],
+        "Size": [
+          4.658,
+          5.25,
+          4.067
+        ],
+        "Anchored": true,
+        "Rotation": [
+          0,
+          98,
+          0
+        ],
+        "Material": "Ice",
+        "Color": "#F2B04E",
+        "Emissive": 0.35,
+        "Roughness": 0.12,
+        "CanCollide": true
+      },
+      "Children": [
+        {
+          "Class": "PointLight",
+          "Name": "Light",
+          "Props": {
+            "Brightness": 3.2,
+            "Range": 24.0,
+            "Color": "#F2B04E",
+            "Shadows": false
+          }
+        }
+      ]
+    },
+    {
+      "Class": "MeshPart",
+      "Name": "Crystal",
+      "Props": {
+        "MeshId": "assets/crystal.obj",
+        "Position": [
+          -15.658,
+          14.988,
+          -145.686
+        ],
+        "Size": [
+          6.055,
+          6.825,
+          5.288
+        ],
+        "Anchored": true,
+        "Rotation": [
+          0,
+          -112,
+          0
+        ],
+        "Material": "Ice",
+        "Color": "#58D6E8",
+        "Emissive": 0.35,
+        "Roughness": 0.12,
+        "CanCollide": true
+      },
+      "Children": [
+        {
+          "Class": "PointLight",
+          "Name": "Light",
+          "Props": {
+            "Brightness": 3.2,
+            "Range": 29.400000000000002,
+            "Color": "#58D6E8",
+            "Shadows": false
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Model",
+      "Name": "Pine",
+      "Children": [
+        {
+          "Class": "Part",
+          "Name": "Trunk",
+          "Props": {
+            "Position": [
+              -20,
+              13.59,
+              -136
+            ],
+            "Size": [
+              1.17,
+              3.9,
+              1.17
+            ],
+            "Anchored": true,
+            "Shape": "Cylinder",
+            "Material": "Wood",
+            "Color": "#7A5636"
+          }
+        },
+        {
+          "Class": "MeshPart",
+          "Name": "Leaves",
+          "Props": {
+            "MeshId": "assets/pine.obj",
+            "Position": [
+              -19.904,
+              19.736,
+              -136.092
+            ],
+            "Size": [
+              9.088,
+              10.473,
+              9.114
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              212.104,
+              0
+            ],
+            "Material": "Grass",
+            "Color": "#35574A",
+            "CanCollide": false,
+            "CanQuery": false
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Model",
+      "Name": "Pine",
+      "Children": [
+        {
+          "Class": "Part",
+          "Name": "Trunk",
+          "Props": {
+            "Position": [
+              20,
+              13.72,
+              -142
+            ],
+            "Size": [
+              1.26,
+              4.2,
+              1.26
+            ],
+            "Anchored": true,
+            "Shape": "Cylinder",
+            "Material": "Wood",
+            "Color": "#7A5636"
+          }
+        },
+        {
+          "Class": "MeshPart",
+          "Name": "Leaves",
+          "Props": {
+            "MeshId": "assets/pine.obj",
+            "Position": [
+              20.112,
+              20.339,
+              -141.911
+            ],
+            "Size": [
+              9.787,
+              11.278,
+              9.815
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              129.855,
+              0
+            ],
+            "Material": "Grass",
+            "Color": "#35574A",
+            "CanCollide": false,
+            "CanQuery": false
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Model",
+      "Name": "Pine",
+      "Children": [
+        {
+          "Class": "Part",
+          "Name": "Trunk",
+          "Props": {
+            "Position": [
+              -10,
+              13.85,
+              -158
+            ],
+            "Size": [
+              1.3499999999999999,
+              4.5,
+              1.3499999999999999
+            ],
+            "Anchored": true,
+            "Shape": "Cylinder",
+            "Material": "Wood",
+            "Color": "#7A5636"
+          }
+        },
+        {
+          "Class": "MeshPart",
+          "Name": "Leaves",
+          "Props": {
+            "MeshId": "assets/pine.obj",
+            "Position": [
+              -9.851,
+              20.942,
+              -157.962
+            ],
+            "Size": [
+              10.486,
+              12.084,
+              10.516
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              154.099,
+              0
+            ],
+            "Material": "Grass",
+            "Color": "#35574A",
+            "CanCollide": false,
+            "CanQuery": false
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Model",
+      "Name": "Pine",
+      "Children": [
+        {
+          "Class": "Part",
+          "Name": "Trunk",
+          "Props": {
+            "Position": [
+              10,
+              13.46,
+              -159
+            ],
+            "Size": [
+              1.08,
+              3.5999999999999996,
+              1.08
+            ],
+            "Anchored": true,
+            "Shape": "Cylinder",
+            "Material": "Wood",
+            "Color": "#7A5636"
+          }
+        },
+        {
+          "Class": "MeshPart",
+          "Name": "Leaves",
+          "Props": {
+            "MeshId": "assets/pine.obj",
+            "Position": [
+              10.043,
+              19.134,
+              -158.885
+            ],
+            "Size": [
+              8.389,
+              9.667,
+              8.413
+            ],
+            "Anchored": true,
+            "Rotation": [
+              0,
+              99.056,
+              0
+            ],
+            "Material": "Grass",
+            "Color": "#35574A",
+            "CanCollide": false,
+            "CanQuery": false
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Folder",
+      "Name": "ShardSpots",
+      "Children": [
+        {
+          "Class": "Part",
+          "Name": "Spot1",
+          "Props": {
+            "Position": [
+              -8,
+              2.2,
+              -3
+            ],
+            "Size": [
+              0.6,
+              0.6,
+              0.6
+            ],
+            "Anchored": true,
+            "Transparency": 1,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CastShadow": false
+          }
+        },
+        {
+          "Class": "Part",
+          "Name": "Spot2",
+          "Props": {
+            "Position": [
+              9,
+              2.2,
+              -9
+            ],
+            "Size": [
+              0.6,
+              0.6,
+              0.6
+            ],
+            "Anchored": true,
+            "Transparency": 1,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CastShadow": false
+          }
+        },
+        {
+          "Class": "Part",
+          "Name": "Spot3",
+          "Props": {
+            "Position": [
+              6,
+              2.4,
+              5
+            ],
+            "Size": [
+              0.6,
+              0.6,
+              0.6
+            ],
+            "Anchored": true,
+            "Transparency": 1,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CastShadow": false
+          }
+        },
+        {
+          "Class": "Part",
+          "Name": "Spot4",
+          "Props": {
+            "Position": [
+              2.2,
+              4.4,
+              -33
+            ],
+            "Size": [
+              0.6,
+              0.6,
+              0.6
+            ],
+            "Anchored": true,
+            "Transparency": 1,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CastShadow": false
+          }
+        },
+        {
+          "Class": "Part",
+          "Name": "Spot5",
+          "Props": {
+            "Position": [
+              -9,
+              5.6,
+              -62
+            ],
+            "Size": [
+              0.6,
+              0.6,
+              0.6
+            ],
+            "Anchored": true,
+            "Transparency": 1,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CastShadow": false
+          }
+        },
+        {
+          "Class": "Part",
+          "Name": "Spot6",
+          "Props": {
+            "Position": [
+              9,
+              5.6,
+              -62
+            ],
+            "Size": [
+              0.6,
+              0.6,
+              0.6
+            ],
+            "Anchored": true,
+            "Transparency": 1,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CastShadow": false
+          }
+        },
+        {
+          "Class": "Part",
+          "Name": "Spot7",
+          "Props": {
+            "Position": [
+              0,
+              5.4,
+              -76
+            ],
+            "Size": [
+              0.6,
+              0.6,
+              0.6
+            ],
+            "Anchored": true,
+            "Transparency": 1,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CastShadow": false
+          }
+        },
+        {
+          "Class": "Part",
+          "Name": "Spot8",
+          "Props": {
+            "Position": [
+              0,
+              8.6,
+              -93
+            ],
+            "Size": [
+              0.6,
+              0.6,
+              0.6
+            ],
+            "Anchored": true,
+            "Transparency": 1,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CastShadow": false
+          }
+        },
+        {
+          "Class": "Part",
+          "Name": "Spot9",
+          "Props": {
+            "Position": [
+              0,
+              12.4,
+              -106
+            ],
+            "Size": [
+              0.6,
+              0.6,
+              0.6
+            ],
+            "Anchored": true,
+            "Transparency": 1,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CastShadow": false
+          }
+        },
+        {
+          "Class": "Part",
+          "Name": "Spot10",
+          "Props": {
+            "Position": [
+              0,
+              14.4,
+              -122
+            ],
+            "Size": [
+              0.6,
+              0.6,
+              0.6
+            ],
+            "Anchored": true,
+            "Transparency": 1,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CastShadow": false
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Folder",
+      "Name": "ShardSpawner",
+      "Children": [
+        {
+          "Class": "Script",
+          "Name": "Script",
+          "Props": {
+            "Source": [
+              "-- Puts a copy of Storage.Shard on every marker in the ShardSpots folder.",
+              "for _, spot in workspace.ShardSpots:GetChildren() do",
+              "    if spot:IsA(\"BasePart\") then",
+              "        local shard = Storage.Shard:Clone()",
+              "        shard.Position = spot.Position",
+              "        shard.Parent = workspace",
+              "    end",
+              "end"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "Class": "BindableEvent",
+      "Name": "GotShard"
+    },
+    {
+      "Class": "ScreenGui",
+      "Name": "HUD",
+      "Children": [
+        {
+          "Class": "Frame",
+          "Name": "Counter",
+          "Props": {
+            "Position": [
+              0,
+              28,
+              0,
+              28
+            ],
+            "Size": [
+              0,
+              190,
+              0,
+              68
+            ],
+            "BackgroundColor3": "#20242A",
+            "BackgroundTransparency": 0.2
+          },
+          "Children": [
+            {
+              "Class": "UICorner",
+              "Name": "Corner",
+              "Props": {
+                "CornerRadius": [
+                  0,
+                  18
+                ]
+              }
+            },
+            {
+              "Class": "UIScale",
+              "Name": "Pop"
+            },
+            {
+              "Class": "ImageLabel",
+              "Name": "Icon",
+              "Props": {
+                "Image": "threelua://moon",
+                "Position": [
+                  0,
+                  16,
+                  0.5,
+                  0
+                ],
+                "AnchorPoint": [
+                  0,
+                  0.5
+                ],
+                "Size": [
+                  0,
+                  40,
+                  0,
+                  40
+                ]
+              }
+            },
+            {
+              "Class": "TextLabel",
+              "Name": "Amount",
+              "Props": {
+                "Position": [
+                  0,
+                  68,
+                  0,
+                  0
+                ],
+                "Size": [
+                  1,
+                  -82,
+                  1,
+                  0
+                ],
+                "BackgroundTransparency": 1,
+                "Font": "MontserratBold",
+                "TextSize": 28,
+                "TextColor3": "#F6F1E6",
+                "TextXAlignment": "Left",
+                "Text": "0 / 0"
+              }
+            }
+          ]
+        },
+        {
+          "Class": "TextLabel",
+          "Name": "Toast",
+          "Props": {
+            "AnchorPoint": [
+              0.5,
+              1
+            ],
+            "Position": [
+              0.5,
+              0,
+              1,
+              -90
+            ],
+            "Size": [
+              0,
+              860,
+              0,
+              64
+            ],
+            "BackgroundColor3": "#20242A",
+            "BackgroundTransparency": 0.15,
+            "TextColor3": "#F6F1E6",
+            "Font": "InterSemiBold",
+            "TextSize": 24,
+            "Visible": false,
+            "Text": ""
+          },
+          "Children": [
+            {
+              "Class": "UICorner",
+              "Name": "Corner",
+              "Props": {
+                "CornerRadius": [
+                  0,
+                  16
+                ]
+              }
+            },
+            {
+              "Class": "UIPadding",
+              "Name": "Pad",
+              "Props": {
+                "PaddingLeft": [
+                  0,
+                  22
+                ],
+                "PaddingRight": [
+                  0,
+                  22
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "Class": "Frame",
+          "Name": "Pause",
+          "Props": {
+            "Size": [
+              1,
+              0,
+              1,
+              0
+            ],
+            "BackgroundColor3": "#0E1114",
+            "BackgroundTransparency": 0.45,
+            "Visible": false,
+            "Active": true,
+            "ZIndex": 10
+          },
+          "Children": [
+            {
+              "Class": "Frame",
+              "Name": "Panel",
+              "Props": {
+                "AnchorPoint": [
+                  0.5,
+                  0.5
+                ],
+                "Position": [
+                  0.5,
+                  0,
+                  0.5,
+                  0
+                ],
+                "Size": [
+                  0,
+                  380,
+                  0,
+                  368
+                ],
+                "BackgroundColor3": "#F6F1E6"
+              },
+              "Children": [
+                {
+                  "Class": "UICorner",
+                  "Name": "Corner",
+                  "Props": {
+                    "CornerRadius": [
+                      0,
+                      22
+                    ]
+                  }
+                },
+                {
+                  "Class": "UIPadding",
+                  "Name": "Pad",
+                  "Props": {
+                    "PaddingTop": [
+                      0,
+                      34
+                    ],
+                    "PaddingBottom": [
+                      0,
+                      34
+                    ],
+                    "PaddingLeft": [
+                      0,
+                      40
+                    ],
+                    "PaddingRight": [
+                      0,
+                      40
+                    ]
+                  }
+                },
+                {
+                  "Class": "UIListLayout",
+                  "Name": "List",
+                  "Props": {
+                    "Padding": [
+                      0,
+                      14
+                    ],
+                    "HorizontalAlignment": "Center"
+                  }
+                },
+                {
+                  "Class": "TextLabel",
+                  "Name": "Title",
+                  "Props": {
+                    "Text": "Paused",
+                    "Size": [
+                      0,
+                      300,
+                      0,
+                      60
+                    ],
+                    "Font": "MontserratBlack",
+                    "TextSize": 40,
+                    "TextColor3": "#20242A",
+                    "BackgroundTransparency": 1,
+                    "LayoutOrder": 0
+                  }
+                },
+                {
+                  "Class": "TextButton",
+                  "Name": "Resume",
+                  "Props": {
+                    "Text": "Resume",
+                    "Size": [
+                      0,
+                      300,
+                      0,
+                      62
+                    ],
+                    "LayoutOrder": 1,
+                    "Font": "MontserratBold",
+                    "TextSize": 24,
+                    "BackgroundColor3": "#F5BE55",
+                    "TextColor3": "#20242A",
+                    "BackgroundTransparency": 0
+                  },
+                  "Children": [
+                    {
+                      "Class": "UICorner",
+                      "Name": "Corner",
+                      "Props": {
+                        "CornerRadius": [
+                          0,
+                          14
+                        ]
+                      }
+                    },
+                    {
+                      "Class": "Script",
+                      "Name": "Script",
+                      "Props": {
+                        "Source": [
+                          "script.Parent.Activated:Connect(function()",
+                          "    script.Parent.Parent.Parent.Visible = false",
+                          "end)"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "Class": "TextButton",
+                  "Name": "Restart",
+                  "Props": {
+                    "Text": "Restart level",
+                    "Size": [
+                      0,
+                      300,
+                      0,
+                      62
+                    ],
+                    "LayoutOrder": 2,
+                    "Font": "MontserratBold",
+                    "TextSize": 24,
+                    "BackgroundColor3": "#F6F1E6",
+                    "TextColor3": "#20242A",
+                    "BackgroundTransparency": 0.06
+                  },
+                  "Children": [
+                    {
+                      "Class": "UICorner",
+                      "Name": "Corner",
+                      "Props": {
+                        "CornerRadius": [
+                          0,
+                          14
+                        ]
+                      }
+                    },
+                    {
+                      "Class": "Script",
+                      "Name": "Script",
+                      "Props": {
+                        "Source": [
+                          "script.Parent.Activated:Connect(function()",
+                          "    Scenes:Reload()",
+                          "end)"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "Class": "TextButton",
+                  "Name": "Menu",
+                  "Props": {
+                    "Text": "Back to menu",
+                    "Size": [
+                      0,
+                      300,
+                      0,
+                      62
+                    ],
+                    "LayoutOrder": 3,
+                    "Font": "MontserratBold",
+                    "TextSize": 24,
+                    "BackgroundColor3": "#F6F1E6",
+                    "TextColor3": "#20242A",
+                    "BackgroundTransparency": 0.06
+                  },
+                  "Children": [
+                    {
+                      "Class": "UICorner",
+                      "Name": "Corner",
+                      "Props": {
+                        "CornerRadius": [
+                          0,
+                          14
+                        ]
+                      }
+                    },
+                    {
+                      "Class": "Script",
+                      "Name": "Script",
+                      "Props": {
+                        "Source": [
+                          "script.Parent.Activated:Connect(function()",
+                          "    Scenes:Load(\"Menu\")",
+                          "end)"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Class": "Script",
+          "Name": "Script",
+          "Props": {
+            "Source": [
+              "-- Runs the whole HUD. It listens to the GotShard event that every shard fires.",
+              "local hud = script.Parent",
+              "local total = #workspace.ShardSpots:GetChildren()",
+              "local found = 0",
+              "",
+              "local function refresh()",
+              "    hud.Counter.Amount.Text = `{found} / {total}`",
+              "end",
+              "refresh()",
+              "",
+              "function shared.say(text, seconds)",
+              "    local toast = hud.Toast",
+              "    toast.Text = text",
+              "    toast.Visible = true",
+              "    toast.Position = UDim2.new(0.5, 0, 1, -40)",
+              "    TweenService:Create(toast, { Position = UDim2.new(0.5, 0, 1, -90) }, 0.35, \"Back\"):Play()",
+              "    task.delay(seconds or 3, function()",
+              "        if toast.Text == text then toast.Visible = false end",
+              "    end)",
+              "end",
+              "function shared.shards()",
+              "    return found, total",
+              "end",
+              "",
+              "workspace.GotShard.Event:Connect(function()",
+              "    found += 1",
+              "    refresh()",
+              "    local scale = hud.Counter.Pop",
+              "    scale.Scale = 1.2",
+              "    TweenService:Create(scale, { Scale = 1 }, 0.35, \"Back\"):Play()",
+              "    if found == total then",
+              "        shared.say(\"That is all of them. The portal is open!\", 4)",
+              "    end",
+              "end)",
+              "",
+              "Input.InputBegan:Connect(function(input, processed)",
+              "    if input.KeyCode == Enum.KeyCode.Escape and not processed then",
+              "        hud.Pause.Visible = not hud.Pause.Visible",
+              "    end",
+              "end)",
+              "",
+              "task.wait(0.6)",
+              "shared.say(workspace:GetAttribute(\"Intro\"), 6)"
+            ]
+          }
+        },
+        {
+          "Class": "Frame",
+          "Name": "Win",
+          "Props": {
+            "Size": [
+              1,
+              0,
+              1,
+              0
+            ],
+            "BackgroundTransparency": 1,
+            "Visible": false
+          },
+          "Children": [
+            {
+              "Class": "TextLabel",
+              "Name": "Title",
+              "Props": {
+                "Text": "The moon is whole again",
+                "AnchorPoint": [
+                  0.5,
+                  0.5
+                ],
+                "Position": [
+                  0.5,
+                  0,
+                  0.24,
+                  0
+                ],
+                "Size": [
+                  0,
+                  1200,
+                  0,
+                  110
+                ],
+                "Font": "MontserratBlack",
+                "TextSize": 72,
+                "TextColor3": "#F6F1E6",
+                "BackgroundTransparency": 1,
+                "TextStrokeTransparency": 0.6
+              }
+            },
+            {
+              "Class": "TextButton",
+              "Name": "Menu",
+              "Props": {
+                "Text": "Back to menu",
+                "Size": [
+                  0,
+                  300,
+                  0,
+                  62
+                ],
+                "LayoutOrder": 0,
+                "Font": "MontserratBold",
+                "TextSize": 24,
+                "BackgroundColor3": "#F5BE55",
+                "TextColor3": "#20242A",
+                "BackgroundTransparency": 0,
+                "AnchorPoint": [
+                  0.5,
+                  0.5
+                ],
+                "Position": [
+                  0.5,
+                  0,
+                  0.38,
+                  0
+                ]
+              },
+              "Children": [
+                {
+                  "Class": "UICorner",
+                  "Name": "Corner",
+                  "Props": {
+                    "CornerRadius": [
+                      0,
+                      14
+                    ]
+                  }
+                },
+                {
+                  "Class": "Script",
+                  "Name": "Script",
+                  "Props": {
+                    "Source": [
+                      "script.Parent.Activated:Connect(function()",
+                      "    Scenes:Load(\"Menu\")",
+                      "end)"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Class": "Camera",
+      "Name": "Camera",
+      "Props": {
+        "Position": [
+          -16,
+          9,
+          24
+        ],
+        "Rotation": [
+          -8,
+          -36,
+          0
+        ],
+        "CameraDistance": 17
+      }
+    },
+    {
+      "Class": "Lighting",
+      "Name": "Lighting",
+      "Props": {
+        "ClockTime": 23.2,
+        "SunAngle": 10,
+        "FogColor": "#7C93AD",
+        "FogDensity": 0.004,
+        "FogHeightFalloff": 0.02,
+        "AmbientBrightness": 2.2,
+        "Exposure": 0.6,
+        "BloomIntensity": 0.7
+      },
+      "Children": [
+        {
+          "Class": "Sky",
+          "Name": "Sky",
+          "Props": {
+            "CloudCover": 0.3
+          }
+        }
+      ]
+    },
+    {
+      "Class": "Sound",
+      "Name": "Wind",
+      "Props": {
+        "SoundId": "threelua://wind",
+        "Looped": true,
+        "Playing": true,
+        "Volume": 0.12
+      }
+    }
+  ]
+}

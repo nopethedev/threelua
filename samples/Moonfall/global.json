@@ -1,0 +1,18 @@
+{
+  "Class": "Global",
+  "Name": "Global",
+  "Children": [
+    {
+      "Class": "Script",
+      "Name": "Announcer",
+      "Props": {
+        "Source": [
+          "-- Global scripts keep running while scenes change.",
+          "Scenes.SceneLoaded:Connect(function(scene)",
+          "    print(`Entered {scene.Name}`)",
+          "end)"
+        ]
+      }
+    }
+  ]
+}

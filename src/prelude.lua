@@ -308,6 +308,29 @@ function Runtime.end_scene()
 	tsort(keep, before)
 	heap = keep
 end
+-- What `for ... in x do` calls: lists and dictionaries loop directly, functions pass through.
+function G.__iter(a, ...)
+	if type(a) == "userdata" and N.typeof(a) == "Instance" then
+		error("cannot loop over an Instance. Use `for _, child in object:GetChildren() do`", 2)
+	end
+	if type(a) ~= "table" then return a, ... end
+	local mt = getmetatable(a)
+	if mt and mt.__iter then return mt.__iter(a) end
+	if mt and mt.__call then return a, ... end
+	local i, n, k = 0, #a, nil
+	return function()
+		while i < n do
+			i = i + 1
+			if a[i] ~= nil then return i, a[i] end
+		end
+		local v
+		repeat
+			k, v = next(a, k)
+		until k == nil or not (math.type(k) == "integer" and k >= 1 and k <= n)
+		return k, v
+	end
+end
+
 function G.require(m)
 	if N.typeof(m) ~= "Instance" or not m:IsA("ModuleScript") then
 		error("require expects a ModuleScript, got " .. N.typeof(m), 2)

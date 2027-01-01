@@ -1,0 +1,114 @@
+{
+  "Class": "Storage",
+  "Name": "Storage",
+  "Children": [
+    {
+      "Class": "MeshPart",
+      "Name": "Shard",
+      "Props": {
+        "MeshId": "assets/shard.obj",
+        "Position": [
+          -0.25,
+          0.0,
+          0.0
+        ],
+        "Size": [
+          1.487,
+          2.136,
+          0.377
+        ],
+        "Anchored": true,
+        "Color": "#FFCB57",
+        "Material": "SmoothPlastic",
+        "Metallic": 0.6,
+        "Roughness": 0.25,
+        "Emissive": 0.5,
+        "CanCollide": false,
+        "CastShadow": true
+      },
+      "Children": [
+        {
+          "Class": "PointLight",
+          "Name": "Glow",
+          "Props": {
+            "Brightness": 1.1,
+            "Range": 11,
+            "Color": "#FFD27A"
+          }
+        },
+        {
+          "Class": "ParticleEmitter",
+          "Name": "Sparkle",
+          "Props": {
+            "Image": "threelua://spark",
+            "Rate": 5,
+            "Lifetime": [
+              0.6,
+              1.2
+            ],
+            "Speed": [
+              0.6,
+              1.6
+            ],
+            "SpreadAngle": 180,
+            "ParticleSize": [
+              [
+                0,
+                0.5
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "ParticleColor": [
+              [
+                0,
+                "#FFE3A3"
+              ],
+              [
+                1,
+                "#FFC04D"
+              ]
+            ],
+            "LightEmission": 1,
+            "Brightness": 2.5
+          }
+        },
+        {
+          "Class": "Script",
+          "Name": "Script",
+          "Props": {
+            "Source": [
+              "-- Every shard carries this script. Cloning the prefab clones its behaviour too.",
+              "local shard = script.Parent",
+              "local home = shard.Position",
+              "local taken = false",
+              "local function isPlayer(part)",
+              "    return Players:GetPlayerFromCharacter(part.Parent) ~= nil",
+              "end",
+              "",
+              "shard.Touched:Connect(function(hit)",
+              "    if taken or not isPlayer(hit) then return end",
+              "    taken = true",
+              "    shard.Sparkle.Enabled = false",
+              "    shard.Sparkle:Emit(26)",
+              "    SoundService:Play(\"threelua://coin\", 0.6, 0.94 + math.random() * 0.12)",
+              "    workspace.GotShard:Fire()",
+              "    TweenService:Create(shard, { Size = shard.Size * 0.05, Transparency = 1 }, 0.3, \"Back\", \"In\"):Play()",
+              "    Debris:AddItem(shard, 1.5)",
+              "end)",
+              "",
+              "local t = math.random() * 6",
+              "while not taken do",
+              "    t += RunService.Heartbeat:Wait()",
+              "    shard.Position = home + Vector3.new(0, math.sin(t * 2.2) * 0.3, 0)",
+              "    shard.Rotation = Vector3.new(0, t * 90 % 360, 0)",
+              "end"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

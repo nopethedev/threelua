@@ -138,7 +138,7 @@ impl Physics {
                 let r = h.x.min(h.z);
                 SharedShape::capsule_y(h.y - r, r)
             }
-            "Torus" if i.bool(P::Anchored) => tri(&mesh::torus()),
+            "Torus" if i.bool(P::Anchored) => tri(&mesh::primitive("Torus")),
             "Block" | "" => boxed(),
             o => hull(&mesh::primitive(o)),
         }
